@@ -159,6 +159,8 @@
   /* 同花顺 / 东财 两列名次整体居中，和本地页保持一致 */
   thead th:first-child, thead th:nth-child(2),
   tbody td:first-child, tbody td:nth-child(2) { text-align: center; }
+  /* 明细表八列统一居中：表头与单元格对齐同一中心线 */
+  #snapCard thead th, #snapCard tbody td { text-align: center; }
   tbody tr:nth-child(even) { background: #fafbfd; }
   tbody tr:hover { background: #f0f5ff; }
   .num { text-align: right; }
@@ -370,8 +372,8 @@
       <div class="tablewrap">
         <table>
           <colgroup>
-            <col style="width:8%"><col style="width:8%"><col style="width:11%"><col style="width:12%">
-            <col style="width:10%"><col style="width:10%"><col style="width:12%"><col style="width:29%">
+            <col style="width:9%"><col style="width:9%"><col style="width:12%"><col style="width:13%">
+            <col style="width:11%"><col style="width:11%"><col style="width:12%"><col style="width:23%">
           </colgroup>
           <thead>
             <tr>
