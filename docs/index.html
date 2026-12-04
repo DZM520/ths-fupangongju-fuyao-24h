@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>同花顺热榜 · 排名变化</title>
+<title>聚焦 · 热榜排名变化</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root {
@@ -153,17 +153,22 @@
     padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
   }
   tbody td { padding: 7px 8px; border-bottom: 1px solid #f1f3f7; white-space: nowrap; }
+  /* 同花顺 / 东财 两列名次整体居中，和本地页保持一致 */
+  thead th:first-child, thead th:nth-child(2),
+  tbody td:first-child, tbody td:nth-child(2) { text-align: center; }
   tbody tr:nth-child(even) { background: #fafbfd; }
   tbody tr:hover { background: #f0f5ff; }
   .num { text-align: right; }
   .rk { display: inline-flex; justify-content: center; min-width: 22px; font-weight: 600; }
-  .rk.top {
-    color: var(--up); background: rgba(226,65,63,.09);
-    border-radius: 6px; padding: 1px 0;
-  }
-  /* 东财人气榜名次：与同花顺名次并列展示，冷色区分 */
-  .rk.em { color: #0277bd; font-weight: 600; }
-  .rk.em.top { color: #01579b; background: rgba(2,119,189,.10); border-radius: 6px; padding: 1px 0; }
+  /* 同花顺与东财的名次用同一套样式：前十标红、前三加方框 */
+  .rk.top10 { color: var(--up); }
+  .rk.top3 { color: var(--up); border: 1px solid rgba(226,65,63,.55); border-radius: 6px; padding: 0 4px; }
+  .rk.em { color: inherit; font-weight: 600; }
+  /* 「较上一档」名次变化小标 */
+  .rk-delta { font-size: 9.5px; font-weight: 700; margin-left: 2px; }
+  .rk-delta.up { color: var(--up); }
+  .rk-delta.down { color: var(--down); }
+  .rk-delta.new { color: #c8811a; font-weight: 600; font-size: 9px; }
   /* 概念（涨停原因）：定宽截断，悬停看全文 */
   .concept-cell {
     max-width: 220px; white-space: nowrap; overflow: hidden;
@@ -268,7 +273,7 @@
   <header>
     <div class="head-top">
       <div>
-        <h1>同花顺热榜 · 排名变化</h1>
+        <h1>聚焦 · 热榜排名变化</h1>
         <div class="sub">热榜名次走势（Bump Chart）· 支持单股聚焦与任意历史区间 · 红涨绿跌 · 每只股票颜色固定不变</div>
       </div>
       <div class="meta">
@@ -336,7 +341,7 @@
         <table>
           <thead>
             <tr>
-              <th>#</th><th>东财</th><th>代码</th><th>名称</th>
+              <th>同花顺</th><th>东财</th><th>代码</th><th>名称</th>
               <th class="num">现价</th><th class="num">涨幅</th><th class="num">热度</th><th>概念</th><th>市场</th>
             </tr>
           </thead>
@@ -357,7 +362,7 @@
     </div>
   </div>
 
-  <div class="footer">数据来源：同花顺热榜 · 每小时自动记录 · docs/bump.json + docs/records/</div>
+  <div class="footer">数据来源：同花顺热榜（聚焦） · 每小时自动记录 · docs/bump.json + docs/records/</div>
   </main>
 </div>
 
@@ -851,13 +856,26 @@ async function selectSnap(id) {
           iEm = f.indexOf('em'), iReason = f.indexOf('reason');
     const cell = (v) => v == null || v === '' ? '-' : v;
     const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // 上一档（时间上更早的一档）的同花顺名次，用来算名次变化
+    const pm = await prevRankMap(prevTimeIdOf(id));
+    const rkCls = (n) => 'rk' + (n <= 3 ? ' top10 top3' : (n <= 10 ? ' top10' : ''));
+    const rkDelta = (code, rank) => {
+      if (!pm || !Number.isFinite(rank)) return '';
+      if (!pm.has(code)) return '<span class="rk-delta new" title="上一档未上榜">新</span>';
+      const d = pm.get(code) - rank;   // >0 表示名次前进
+      if (!d) return '';
+      return '<span class="rk-delta ' + (d > 0 ? 'up' : 'down') + '" title="较上一档' +
+        (d > 0 ? '上升 ' + d + ' 名' : '下降 ' + Math.abs(d) + ' 名') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d) + '</span>';
+    };
     document.getElementById('snapBody').innerHTML = (cur.rows || []).map((r) => {
       const p = fmtPct(r[iChg]);
       const em = iEm >= 0 ? r[iEm] : null;
       const reason = iReason >= 0 ? r[iReason] : '';
+      const rk = Number(r[iR]);
+      const emNum = em != null && em !== '' ? Number(em) : null;
       return '<tr>' +
-        '<td><span class="rk' + (r[iR] <= 3 ? ' top' : '') + '">' + cell(r[iR]) + '</span></td>' +
-        '<td><span class="rk em' + (em != null && em <= 3 ? ' top' : '') + '">' + cell(em) + '</span></td>' +
+        '<td><span class="' + (Number.isFinite(rk) ? rkCls(rk) : 'rk') + '">' + cell(r[iR]) + '</span>' + rkDelta(String(r[iC]), rk) + '</td>' +
+        '<td><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span></td>' +
         '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
         '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
         '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
@@ -867,6 +885,29 @@ async function selectSnap(id) {
     }).join('');
     info.textContent = fullTime(cur.time) + ' · 共 ' + (cur.rows || []).length + ' 只';
   } catch (e) { info.textContent = '加载失败：' + e.message; }
+}
+/* 时间上更早一档的 id（times 按升序排好） */
+function prevTimeIdOf(id) {
+  if (!feed || !feed.times) return null;
+  const arr = [...feed.times].sort((a, b) => String(a.time).localeCompare(String(b.time)));
+  const i = arr.findIndex((t) => t.id === id);
+  return i > 0 ? arr[i - 1].id : null;
+}
+/* 某一档的 代码 -> 同花顺名次 */
+async function prevRankMap(id) {
+  if (!id) return null;
+  try {
+    const d = await fetchRecord(id);
+    const f = d.fields || DEF_FIELDS;
+    const iR = f.indexOf('rank'), iC = f.indexOf('code');
+    const m = new Map();
+    (d.rows || []).forEach((r) => {
+      const c = String(r[iC]);
+      const n = Number(r[iR]);
+      if (!m.has(c) && Number.isFinite(n)) m.set(c, n);
+    });
+    return m;
+  } catch (e) { return null; }
 }
 const snapTree = document.getElementById('snapTree');
 if (snapTree) snapTree.addEventListener('click', (ev) => {
@@ -1002,7 +1043,9 @@ if (limitLatest) limitLatest.addEventListener('click', () => { if (limitIndex &&
     await loadFeed();
     document.getElementById('snapCard').hidden = false;
     buildSnapTree();
-    selectSnap(feed.times[0].id);
+    // times.json 顺序不保证，取时间最新的一档
+    const newest = [...feed.times].sort((a, b) => String(b.time).localeCompare(String(a.time)))[0];
+    selectSnap(newest.id);
     await rebuild();
   } catch (e) {
     const el = document.getElementById('meta-updated');
