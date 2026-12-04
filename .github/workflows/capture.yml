@@ -57,5 +57,11 @@ jobs:
             echo "没有变化（可能本小时已抓过），跳过提交"
           else
             git commit -m "capture: $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M%z)"
+            # 并发保护：push 前先 rebase 到远端最新，避免非快进被拒（保留每次抓取）
+            if ! git pull --rebase origin main; then
+              echo "rebase 冲突：另一并发任务已写入相同数据，放弃本次重复提交"
+              git rebase --abort 2>/dev/null || true
+              exit 0
+            fi
             git push
           fi
