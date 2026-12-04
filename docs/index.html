@@ -161,6 +161,14 @@
     color: var(--up); background: rgba(226,65,63,.09);
     border-radius: 6px; padding: 1px 0;
   }
+  /* 东财人气榜名次：与同花顺名次并列展示，冷色区分 */
+  .rk.em { color: #0277bd; font-weight: 600; }
+  .rk.em.top { color: #01579b; background: rgba(2,119,189,.10); border-radius: 6px; padding: 1px 0; }
+  /* 概念（涨停原因）：定宽截断，悬停看全文 */
+  .concept-cell {
+    max-width: 220px; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; color: #5b6472; font-size: 12px;
+  }
 
   /* ---- 并列双窗口 + 视图切换 ---- */
   .panels { display: grid; gap: 20px; align-items: stretch; }
@@ -328,8 +336,8 @@
         <table>
           <thead>
             <tr>
-              <th>#</th><th>代码</th><th>名称</th>
-              <th class="num">现价</th><th class="num">涨幅</th><th class="num">热度</th><th>市场</th>
+              <th>#</th><th>东财</th><th>代码</th><th>名称</th>
+              <th class="num">现价</th><th class="num">涨幅</th><th class="num">热度</th><th>概念</th><th>市场</th>
             </tr>
           </thead>
           <tbody id="snapBody"></tbody>
@@ -356,7 +364,7 @@
 <script>
 const UP = '#e2413f', DOWN = '#149968', MUTED = '#b6bcc8';
 const LABEL_W = 142;   // 图表右侧留给「股票名 + 涨幅」的宽度
-const DEF_FIELDS = ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex'];
+const DEF_FIELDS = ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex', 'em', 'reason'];
 
 let chart = null;
 let curN = 20;
@@ -839,16 +847,22 @@ async function selectSnap(id) {
     const cur = await fetchRecord(id);
     const f = cur.fields || DEF_FIELDS;
     const iR = f.indexOf('rank'), iC = f.indexOf('code'), iN = f.indexOf('name'),
-          iP = f.indexOf('price'), iChg = f.indexOf('chg'), iH = f.indexOf('heat'), iEx = f.indexOf('ex');
-    const cell = (v) => v == null ? '-' : v;
+          iP = f.indexOf('price'), iChg = f.indexOf('chg'), iH = f.indexOf('heat'), iEx = f.indexOf('ex'),
+          iEm = f.indexOf('em'), iReason = f.indexOf('reason');
+    const cell = (v) => v == null || v === '' ? '-' : v;
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     document.getElementById('snapBody').innerHTML = (cur.rows || []).map((r) => {
       const p = fmtPct(r[iChg]);
+      const em = iEm >= 0 ? r[iEm] : null;
+      const reason = iReason >= 0 ? r[iReason] : '';
       return '<tr>' +
         '<td><span class="rk' + (r[iR] <= 3 ? ' top' : '') + '">' + cell(r[iR]) + '</span></td>' +
+        '<td><span class="rk em' + (em != null && em <= 3 ? ' top' : '') + '">' + cell(em) + '</span></td>' +
         '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
         '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
         '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
         '<td class="num">' + fmtHeat(r[iH]) + '</td>' +
+        '<td class="concept-cell" title="' + esc(reason) + '">' + (reason ? esc(reason) : '-') + '</td>' +
         '<td>' + (r[iEx] || '') + '</td></tr>';
     }).join('');
     info.textContent = fullTime(cur.time) + ' · 共 ' + (cur.rows || []).length + ' 只';
