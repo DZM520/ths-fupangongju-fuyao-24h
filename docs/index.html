@@ -184,6 +184,11 @@
     max-width: 220px; white-space: nowrap; overflow: hidden;
     text-overflow: ellipsis; color: #5b6472; font-size: 12px;
   }
+  /* 交易所小标：跟在代码后面，不再单独占一列 */
+  .exch {
+    display: inline-block; margin-left: 4px; padding: 0 3px; border-radius: 3px;
+    font-size: 10px; line-height: 14px; color: var(--muted); background: #eef1f6;
+  }
 
   /* ---- 并列双窗口 + 视图切换 ---- */
   .panels { display: grid; gap: 20px; align-items: stretch; }
@@ -272,9 +277,8 @@
     #snapCard col { width: auto !important; }
     #snapCard th:nth-child(1), #snapCard td:nth-child(1),
     #snapCard th:nth-child(2), #snapCard td:nth-child(2) { width: 44px; }
-    /* 收起「现价」「市场」，和本地手机端一致 */
-    #snapCard th:nth-child(5), #snapCard td:nth-child(5),
-    #snapCard th:nth-child(9), #snapCard td:nth-child(9) { display: none; }
+    /* 收起「现价」，和本地手机端一致 */
+    #snapCard th:nth-child(5), #snapCard td:nth-child(5) { display: none; }
     #snapCard .concept-cell { max-width: 96px; }
     #snapCard thead th, #snapCard tbody td { padding: 7px 5px; }
     .rk-delta { right: -5px; top: 58%; font-size: 8px; }
@@ -366,13 +370,13 @@
       <div class="tablewrap">
         <table>
           <colgroup>
-            <col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:11%">
-            <col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:28%"><col style="width:6%">
+            <col style="width:8%"><col style="width:8%"><col style="width:11%"><col style="width:12%">
+            <col style="width:10%"><col style="width:10%"><col style="width:12%"><col style="width:29%">
           </colgroup>
           <thead>
             <tr>
               <th class="sortable" data-col="rank">同花顺</th><th class="sortable" data-col="em">东财</th><th class="sortable" data-col="code">代码</th><th class="sortable" data-col="name">名称</th>
-              <th class="num sortable" data-col="price">现价</th><th class="num sortable" data-col="chg">涨幅</th><th class="num sortable" data-col="heat">热度</th><th class="sortable" data-col="reason">概念</th><th class="sortable" data-col="ex">市场</th>
+              <th class="num sortable" data-col="price">现价</th><th class="num sortable" data-col="chg">涨幅</th><th class="num sortable" data-col="heat">热度</th><th class="sortable" data-col="reason">概念</th>
             </tr>
           </thead>
           <tbody id="snapBody"></tbody>
@@ -947,12 +951,11 @@ function paintSnapBody() {
       rkDelta(pm && pm.ths, code, rk) + '</span></td>' +
       '<td><span class="rk-wrap"><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span>' +
       rkDelta(pm && pm.em, code, emNum) + '</span></td>' +
-      '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
+      '<td>' + (r[iC] || '-') + (r[iEx] ? '<span class="exch">' + esc(r[iEx]) + '</span>' : '') + '</td><td>' + (r[iN] || '-') + '</td>' +
       '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
       '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
       '<td class="num">' + fmtHeat(r[iH]) + '</td>' +
-      '<td class="concept-cell" title="' + esc(reason) + '">' + (reason ? esc(reason) : '-') + '</td>' +
-      '<td>' + (r[iEx] || '') + '</td></tr>';
+      '<td class="concept-cell" title="' + esc(reason) + '">' + (reason ? esc(reason) : '-') + '</td></tr>';
   }).join('');
   // 表头箭头
   document.querySelectorAll('#snapCard thead th.sortable').forEach((th) => {
