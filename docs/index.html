@@ -175,7 +175,7 @@
   thead th.sorted { color: var(--accent); }
   thead th.sorted::after { content: attr(data-arrow); font-size: 10px; }
   /* 「较上一档」名次变化小标（绝对定位，不挤占列宽） */
-  .rk-delta { position: absolute; right: -7px; bottom: -4px; font-size: 8.5px; line-height: 1; font-weight: 700; letter-spacing: -.2px; }
+  .rk-delta { position: absolute; right: -8px; top: 56%; transform: translateY(-50%); font-size: 8.5px; line-height: 1; font-weight: 700; letter-spacing: -.2px; }
   .rk-delta.up { color: var(--up); }
   .rk-delta.down { color: var(--down); }
   .rk-delta.new { color: #c8811a; font-weight: 600; font-size: 9px; }
@@ -262,6 +262,22 @@
       background:var(--card);border:1px solid var(--border);border-left:none;
       color:var(--muted);font-size:13px;opacity:.75;transition:opacity .2s}
     .drawer-handle:hover{opacity:1;color:var(--accent)}
+  }
+
+  /* ---- 手机端（≤700px）：明细表收列、名次小标收紧 ---- */
+  @media (max-width: 700px) {
+    .tablewrap { max-height: 62vh; }
+    /* 有列被隐藏，固定百分比会挤坏 → 回内容自适应，名次两列给紧凑定宽 */
+    #snapCard table { table-layout: auto; }
+    #snapCard col { width: auto !important; }
+    #snapCard th:nth-child(1), #snapCard td:nth-child(1),
+    #snapCard th:nth-child(2), #snapCard td:nth-child(2) { width: 44px; }
+    /* 收起「现价」「市场」，和本地手机端一致 */
+    #snapCard th:nth-child(5), #snapCard td:nth-child(5),
+    #snapCard th:nth-child(9), #snapCard td:nth-child(9) { display: none; }
+    #snapCard .concept-cell { max-width: 96px; }
+    #snapCard thead th, #snapCard tbody td { padding: 7px 5px; }
+    .rk-delta { right: -5px; top: 58%; font-size: 8px; }
   }
 </style>
 </head>
