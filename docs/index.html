@@ -164,6 +164,11 @@
   .rk.top10 { color: var(--up); }
   .rk.top3 { color: var(--up); border: 1px solid rgba(226,65,63,.55); border-radius: 6px; padding: 0 4px; }
   .rk.em { color: inherit; font-weight: 600; }
+  /* 可排序表头：点击升序 → 降序 → 原始顺序 */
+  thead th.sortable { cursor: pointer; user-select: none; }
+  thead th.sortable:hover { color: var(--accent); }
+  thead th.sorted { color: var(--accent); }
+  thead th.sorted::after { content: attr(data-arrow); font-size: 10px; }
   /* 「较上一档」名次变化小标 */
   .rk-delta { font-size: 9.5px; font-weight: 700; margin-left: 2px; }
   .rk-delta.up { color: var(--up); }
@@ -341,8 +346,8 @@
         <table>
           <thead>
             <tr>
-              <th>同花顺</th><th>东财</th><th>代码</th><th>名称</th>
-              <th class="num">现价</th><th class="num">涨幅</th><th class="num">热度</th><th>概念</th><th>市场</th>
+              <th class="sortable" data-col="rank">同花顺</th><th class="sortable" data-col="em">东财</th><th class="sortable" data-col="code">代码</th><th class="sortable" data-col="name">名称</th>
+              <th class="num sortable" data-col="price">现价</th><th class="num sortable" data-col="chg">涨幅</th><th class="num sortable" data-col="heat">热度</th><th class="sortable" data-col="reason">概念</th><th class="sortable" data-col="ex">市场</th>
             </tr>
           </thead>
           <tbody id="snapBody"></tbody>
@@ -858,34 +863,86 @@ async function selectSnap(id) {
     const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     // 上一档（时间上更早的一档）的同花顺名次，用来算名次变化
     const pm = await prevRankMap(prevTimeIdOf(id));
-    const rkCls = (n) => 'rk' + (n <= 3 ? ' top10 top3' : (n <= 10 ? ' top10' : ''));
-    const rkDelta = (code, rank) => {
-      if (!pm || !Number.isFinite(rank)) return '';
-      if (!pm.has(code)) return '<span class="rk-delta new" title="上一档未上榜">新</span>';
-      const d = pm.get(code) - rank;   // >0 表示名次前进
-      if (!d) return '';
-      return '<span class="rk-delta ' + (d > 0 ? 'up' : 'down') + '" title="较上一档' +
-        (d > 0 ? '上升 ' + d + ' 名' : '下降 ' + Math.abs(d) + ' 名') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d) + '</span>';
-    };
-    document.getElementById('snapBody').innerHTML = (cur.rows || []).map((r) => {
-      const p = fmtPct(r[iChg]);
-      const em = iEm >= 0 ? r[iEm] : null;
-      const reason = iReason >= 0 ? r[iReason] : '';
-      const rk = Number(r[iR]);
-      const emNum = em != null && em !== '' ? Number(em) : null;
-      return '<tr>' +
-        '<td><span class="' + (Number.isFinite(rk) ? rkCls(rk) : 'rk') + '">' + cell(r[iR]) + '</span>' + rkDelta(String(r[iC]), rk) + '</td>' +
-        '<td><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span></td>' +
-        '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
-        '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
-        '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
-        '<td class="num">' + fmtHeat(r[iH]) + '</td>' +
-        '<td class="concept-cell" title="' + esc(reason) + '">' + (reason ? esc(reason) : '-') + '</td>' +
-        '<td>' + (r[iEx] || '') + '</td></tr>';
-    }).join('');
+    snapState = { fields: f, rows: cur.rows || [], pm, idx: { iR, iC, iN, iP, iChg, iH, iEx, iEm, iReason } };
+    paintSnapBody();
     info.textContent = fullTime(cur.time) + ' · 共 ' + (cur.rows || []).length + ' 只';
   } catch (e) { info.textContent = '加载失败：' + e.message; }
 }
+/* 当前档数据 + 排序状态（表头点击：升序 → 降序 → 回原始顺序） */
+let snapState = null;
+let snapSort = { col: null, dir: 0 };
+function paintSnapBody() {
+  const bodyEl = document.getElementById('snapBody');
+  if (!bodyEl || !snapState) return;
+  const { fields: f, rows, pm, idx } = snapState;
+  const { iR, iC, iN, iP, iChg, iH, iEx, iEm, iReason } = idx;
+  const cell = (v) => v == null || v === '' ? '-' : v;
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rkCls = (n) => 'rk' + (n <= 3 ? ' top10 top3' : (n <= 10 ? ' top10' : ''));
+  const rkDelta = (code, rank) => {
+    if (!pm || !Number.isFinite(rank)) return '';
+    if (!pm.has(code)) return '<span class="rk-delta new" title="上一档未上榜">新</span>';
+    const d = pm.get(code) - rank;   // >0 表示名次前进
+    if (!d) return '';
+    return '<span class="rk-delta ' + (d > 0 ? 'up' : 'down') + '" title="较上一档' +
+      (d > 0 ? '上升 ' + d + ' 名' : '下降 ' + Math.abs(d) + ' 名') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d) + '</span>';
+  };
+  // 排序：空值永远垫底；数字列按数值、文本列按本地化比较
+  let list = rows.slice();
+  if (snapSort.col && snapSort.dir) {
+    const key = snapSort.col, dir = snapSort.dir;
+    const numCols = ['rank', 'em', 'price', 'chg', 'heat'];
+    const num = numCols.indexOf(key) >= 0;
+    const val = (r) => {
+      const i = f.indexOf(key);
+      return i >= 0 ? r[i] : null;
+    };
+    list.sort((a, b) => {
+      let x = val(a), y = val(b);
+      const xe = x == null || x === '', ye = y == null || y === '';
+      if (xe && ye) return 0;
+      if (xe) return 1;              // 空的永远在后面（升降序都如此）
+      if (ye) return -1;
+      if (num) { x = Number(x); y = Number(y); }
+      else { x = String(x); y = String(y); }
+      if (x < y) return -1 * dir;
+      if (x > y) return 1 * dir;
+      return 0;
+    });
+  }
+  bodyEl.innerHTML = list.map((r) => {
+    const p = fmtPct(r[iChg]);
+    const em = iEm >= 0 ? r[iEm] : null;
+    const reason = iReason >= 0 ? r[iReason] : '';
+    const rk = Number(r[iR]);
+    const emNum = em != null && em !== '' ? Number(em) : null;
+    return '<tr>' +
+      '<td><span class="' + (Number.isFinite(rk) ? rkCls(rk) : 'rk') + '">' + cell(r[iR]) + '</span>' + rkDelta(String(r[iC]), rk) + '</td>' +
+      '<td><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span></td>' +
+      '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
+      '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
+      '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
+      '<td class="num">' + fmtHeat(r[iH]) + '</td>' +
+      '<td class="concept-cell" title="' + esc(reason) + '">' + (reason ? esc(reason) : '-') + '</td>' +
+      '<td>' + (r[iEx] || '') + '</td></tr>';
+  }).join('');
+  // 表头箭头
+  document.querySelectorAll('#snapCard thead th.sortable').forEach((th) => {
+    const on = th.dataset.col === snapSort.col && snapSort.dir !== 0;
+    th.classList.toggle('sorted', !!on);
+    th.dataset.arrow = on ? (snapSort.dir > 0 ? ' ▲' : ' ▼') : '';
+  });
+}
+const snapHead = document.querySelector('#snapCard thead');
+if (snapHead) snapHead.addEventListener('click', (ev) => {
+  const th = ev.target.closest('th.sortable');
+  if (!th || !snapState) return;
+  const col = th.dataset.col;
+  if (snapSort.col !== col) snapSort = { col, dir: 1 };          // 第一次：升序
+  else if (snapSort.dir === 1) snapSort = { col, dir: -1 };      // 第二次：降序
+  else snapSort = { col: null, dir: 0 };                          // 第三次：回原始顺序
+  paintSnapBody();
+});
 /* 时间上更早一档的 id（times 按升序排好） */
 function prevTimeIdOf(id) {
   if (!feed || !feed.times) return null;
