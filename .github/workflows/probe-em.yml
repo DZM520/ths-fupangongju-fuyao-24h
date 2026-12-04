@@ -1,0 +1,11 @@
+name: probe-em
+on:
+  workflow_dispatch: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe EastMoney hot API from GitHub runner
+        run: |
+          node -e "(async()=>{const b=JSON.stringify({appId:'appId01',globalId:'786e4c21-70dc-435a-93bb-38',marketType:'',pageNo:1,pageSize:100});const t=Date.now();try{const r=await fetch('https://emappdata.eastmoney.com/stockrank/getAllCurrentList',{method:'POST',headers:{'Content-Type':'application/json','User-Agent':'Mozilla/5.0','Referer':'https://quote.eastmoney.com/'},body:b});const j=await r.json();console.log('EM_RESULT http='+r.status+' status='+j.status+' count='+((j.data||[]).length)+' ms='+(Date.now()-t));}catch(e){console.log('EM_RESULT ERROR '+e.message+' ms='+(Date.now()-t));}})()"
