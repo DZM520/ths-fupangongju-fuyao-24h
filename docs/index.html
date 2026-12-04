@@ -147,6 +147,9 @@
 
   /* ---- 表格 ---- */
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  /* 榜单明细：固定列宽，相邻列间距一致；名次列窄且居中 */
+  #snapCard table { table-layout: fixed; }
+  #snapCard .concept-cell { max-width: none; }
   thead th {
     position: sticky; top: 0; z-index: 1; background: #fafbfd;
     text-align: left; font-weight: 600; color: var(--muted); font-size: 12px;
@@ -159,8 +162,10 @@
   tbody tr:nth-child(even) { background: #fafbfd; }
   tbody tr:hover { background: #f0f5ff; }
   .num { text-align: right; }
-  .rk { display: inline-flex; justify-content: center; min-width: 22px; font-weight: 600; }
-  /* 同花顺与东财的名次用同一套样式：前十标红、前三加方框 */
+  /* 同花顺与东财的名次用同一套样式：前十标红、前三加方框；
+     小标绝对定位在数字右下角，既不占列宽也不动居中 */
+  .rk-wrap { position: relative; display: inline-flex; justify-content: center; align-items: center; }
+  .rk { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 20px; font-weight: 600; }
   .rk.top10 { color: var(--up); }
   .rk.top3 { color: var(--up); border: 1px solid rgba(226,65,63,.55); border-radius: 6px; padding: 0 4px; }
   .rk.em { color: inherit; font-weight: 600; }
@@ -169,8 +174,8 @@
   thead th.sortable:hover { color: var(--accent); }
   thead th.sorted { color: var(--accent); }
   thead th.sorted::after { content: attr(data-arrow); font-size: 10px; }
-  /* 「较上一档」名次变化小标 */
-  .rk-delta { font-size: 9.5px; font-weight: 700; margin-left: 2px; }
+  /* 「较上一档」名次变化小标（绝对定位，不挤占列宽） */
+  .rk-delta { position: absolute; right: -7px; bottom: -4px; font-size: 8.5px; line-height: 1; font-weight: 700; letter-spacing: -.2px; }
   .rk-delta.up { color: var(--up); }
   .rk-delta.down { color: var(--down); }
   .rk-delta.new { color: #c8811a; font-weight: 600; font-size: 9px; }
@@ -344,6 +349,10 @@
       <span class="snap-info" id="snapInfo"></span>
       <div class="tablewrap">
         <table>
+          <colgroup>
+            <col style="width:8%"><col style="width:8%"><col style="width:10%"><col style="width:11%">
+            <col style="width:9%"><col style="width:10%"><col style="width:10%"><col style="width:28%"><col style="width:6%">
+          </colgroup>
           <thead>
             <tr>
               <th class="sortable" data-col="rank">同花顺</th><th class="sortable" data-col="em">东财</th><th class="sortable" data-col="code">代码</th><th class="sortable" data-col="name">名称</th>
@@ -861,7 +870,7 @@ async function selectSnap(id) {
           iEm = f.indexOf('em'), iReason = f.indexOf('reason');
     const cell = (v) => v == null || v === '' ? '-' : v;
     const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    // 上一档（时间上更早的一档）的同花顺名次，用来算名次变化
+    // 上一档（时间上更早的一档）的名次，用来算同花顺 / 东财两列的名次变化
     const pm = await prevRankMap(prevTimeIdOf(id));
     snapState = { fields: f, rows: cur.rows || [], pm, idx: { iR, iC, iN, iP, iChg, iH, iEx, iEm, iReason } };
     paintSnapBody();
@@ -879,10 +888,10 @@ function paintSnapBody() {
   const cell = (v) => v == null || v === '' ? '-' : v;
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rkCls = (n) => 'rk' + (n <= 3 ? ' top10 top3' : (n <= 10 ? ' top10' : ''));
-  const rkDelta = (code, rank) => {
-    if (!pm || !Number.isFinite(rank)) return '';
-    if (!pm.has(code)) return '<span class="rk-delta new" title="上一档未上榜">新</span>';
-    const d = pm.get(code) - rank;   // >0 表示名次前进
+  const rkDelta = (map, code, rank) => {
+    if (!map || !Number.isFinite(rank)) return '';
+    if (!map.has(code)) return '<span class="rk-delta new" title="上一档未上榜">新</span>';
+    const d = map.get(code) - rank;   // >0 表示名次前进
     if (!d) return '';
     return '<span class="rk-delta ' + (d > 0 ? 'up' : 'down') + '" title="较上一档' +
       (d > 0 ? '上升 ' + d + ' 名' : '下降 ' + Math.abs(d) + ' 名') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d) + '</span>';
@@ -916,9 +925,12 @@ function paintSnapBody() {
     const reason = iReason >= 0 ? r[iReason] : '';
     const rk = Number(r[iR]);
     const emNum = em != null && em !== '' ? Number(em) : null;
+    const code = String(r[iC]);
     return '<tr>' +
-      '<td><span class="' + (Number.isFinite(rk) ? rkCls(rk) : 'rk') + '">' + cell(r[iR]) + '</span>' + rkDelta(String(r[iC]), rk) + '</td>' +
-      '<td><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span></td>' +
+      '<td><span class="rk-wrap"><span class="' + (Number.isFinite(rk) ? rkCls(rk) : 'rk') + '">' + cell(r[iR]) + '</span>' +
+      rkDelta(pm && pm.ths, code, rk) + '</span></td>' +
+      '<td><span class="rk-wrap"><span class="' + (emNum != null ? rkCls(emNum) : 'rk em') + '">' + cell(em) + '</span>' +
+      rkDelta(pm && pm.em, code, emNum) + '</span></td>' +
       '<td>' + (r[iC] || '-') + '</td><td>' + (r[iN] || '-') + '</td>' +
       '<td class="num">' + (r[iP] != null ? Number(r[iP]).toFixed(2) : '-') + '</td>' +
       '<td class="num ' + p.cls + '">' + p.txt + '</td>' +
@@ -950,20 +962,24 @@ function prevTimeIdOf(id) {
   const i = arr.findIndex((t) => t.id === id);
   return i > 0 ? arr[i - 1].id : null;
 }
-/* 某一档的 代码 -> 同花顺名次 */
+/* 某一档的 代码 -> 同花顺名次 / 东财名次 */
 async function prevRankMap(id) {
   if (!id) return null;
   try {
     const d = await fetchRecord(id);
     const f = d.fields || DEF_FIELDS;
-    const iR = f.indexOf('rank'), iC = f.indexOf('code');
-    const m = new Map();
+    const iR = f.indexOf('rank'), iC = f.indexOf('code'), iE = f.indexOf('em');
+    const ths = new Map(), em = new Map();
     (d.rows || []).forEach((r) => {
       const c = String(r[iC]);
       const n = Number(r[iR]);
-      if (!m.has(c) && Number.isFinite(n)) m.set(c, n);
+      if (!ths.has(c) && Number.isFinite(n)) ths.set(c, n);
+      if (iE >= 0) {
+        const e = Number(r[iE]);
+        if (r[iE] != null && r[iE] !== '' && Number.isFinite(e) && !em.has(c)) em.set(c, e);
+      }
     });
-    return m;
+    return { ths, em: em.size ? em : null };
   } catch (e) { return null; }
 }
 const snapTree = document.getElementById('snapTree');
