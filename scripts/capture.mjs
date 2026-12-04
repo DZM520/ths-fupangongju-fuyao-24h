@@ -28,12 +28,114 @@ const FUYAO_BASE = 'https://fuyao.aicubes.cn';
 const API_HOT = '/api/a-share/special-data/hot-stock-list';
 const API_SNAP = '/api/a-share/prices/snapshot';
 const TZ = process.env.TZ_OVERRIDE || 'Asia/Shanghai';
-const SHEET_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-const SHEET_WIDTHS = [6, 10, 12, 9, 11, 10, 6, 18];
+/* 东财人气榜（公开接口，与同花顺热榜同档记录）：只给 代码 / 名次 / 变化 */
+const EM_HOT_URL = 'https://emappdata.eastmoney.com/stockrank/getAllCurrentList';
+const EM_HOT_BODY = JSON.stringify({
+  appId: 'appId01',
+  globalId: '786e4c21-70dc-435a-93bb-38',
+  marketType: '',
+  pageNo: 1,
+  pageSize: 100,
+});
+/* 腾讯批量行情：给「只在东财上榜」的股票补名称 / 现价（GBK） */
+const TX_QUOTE_URL = 'https://qt.gtimg.cn/q=';
+/* 同花顺涨停池：涨停原因（概念列） */
+const THS_POOL_URL = 'https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+
+const SHEET_HEADER = ['排名', '东财', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '概念(涨停原因)', '交易所', '抓取时间'];
+const SHEET_WIDTHS = [6, 6, 10, 12, 9, 11, 10, 34, 6, 18];
 
 const API_KEY = (process.env.FUYAO_API_KEY || '').trim();
 const DRY_RUN = process.env.DRY_RUN === '1';
 const KEEP_DAYS = Number(process.env.KEEP_DAYS || 400);
+
+/* ---------------- 东财人气榜 / 腾讯补名 / 涨停原因 ---------------- */
+
+function emCodeToStock(sc) {
+  const raw = String(sc || '').toUpperCase();
+  const pre = raw.slice(0, 2);
+  const ticker = raw.replace(/^(SZ|SH|BJ)/, '');
+  const suffix = pre === 'SH' ? '.SH' : pre === 'BJ' ? '.BJ' : '.SZ';
+  return { ticker, thscode: ticker ? ticker + suffix : '' };
+}
+
+async function fetchEmHot() {
+  const resp = await fetch(EM_HOT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'User-Agent': UA, Referer: 'https://quote.eastmoney.com/' },
+    body: EM_HOT_BODY,
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  const json = await resp.json();
+  if (json.status !== 0 || !Array.isArray(json.data)) throw new Error('返回结构异常');
+  return json.data
+    .map((it) => {
+      const st = emCodeToStock(it.sc);
+      return { ticker: st.ticker, thscode: st.thscode, rank: Number(it.rk), change: Number(it.rc) || 0, hisChange: Number(it.hisRc) || 0 };
+    })
+    .filter((x) => x.ticker && Number.isFinite(x.rank));
+}
+
+async function fetchTxSnapshot(list) {
+  const out = new Map();
+  const items = (list || []).filter((x) => x && x.ticker);
+  for (let i = 0; i < items.length; i += 50) {
+    const q = items.slice(i, i + 50).map((x) => {
+      const pre = x.thscode && x.thscode.endsWith('.SH') ? 'sh' : x.thscode && x.thscode.endsWith('.BJ') ? 'bj' : 'sz';
+      return pre + x.ticker;
+    }).join(',');
+    try {
+      const resp = await fetch(TX_QUOTE_URL + q, {
+        headers: { Referer: 'https://gu.qq.com/', 'User-Agent': UA },
+        signal: AbortSignal.timeout(12000),
+      });
+      const text = new TextDecoder('gbk').decode(Buffer.from(await resp.arrayBuffer()));
+      for (const line of text.split(';')) {
+        const m = line.match(/v_\w+="([^"]*)"/);
+        if (!m) continue;
+        const f = m[1].split('~');
+        if (!f[2]) continue;
+        out.set(f[2], {
+          name: f[1] || '',
+          price: f[3] ? parseFloat(f[3]) : null,
+          changePct: f[32] ? parseFloat(f[32]) : null,
+        });
+      }
+    } catch (e) {
+      console.warn('[warn] 腾讯补名失败（东财独有股票名称可能为空）:', e.message);
+    }
+  }
+  return out;
+}
+
+/** 同花顺涨停池：code → { reason, boardType } */
+async function fetchThsReasons(dateYmd) {
+  const qs = new URLSearchParams({
+    page: '1',
+    limit: '200',
+    field: '199112,10,9001,330323,330324,330325,9002,330329,133971,133970,1968584,3475914,9003,9004',
+    filter: 'HS,GEM2STAR',
+    order_field: '330324',
+    order_type: '0',
+    date: dateYmd,
+  });
+  const resp = await fetch(`${THS_POOL_URL}?${qs.toString()}`, {
+    headers: { 'User-Agent': UA, Referer: 'https://data.10jqka.com.cn/datacenterph/limitup/limtupInfo.html', Accept: '*/*' },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  const json = await resp.json();
+  if (!json || json.status_code !== 0) throw new Error('同花顺返回异常');
+  const map = new Map();
+  for (const it of (json.data && json.data.info) || []) {
+    const code = String(it.code || '');
+    if (!code) continue;
+    map.set(code, { reason: String(it.reason_type || '').trim(), boardType: String(it.limit_up_type || '').trim() });
+  }
+  return map;
+}
 
 /* ---------------- 时间（显式东八区） ---------------- */
 function nowParts() {
@@ -194,7 +296,61 @@ async function capture() {
     timezone: TZ,
     count: rows.length,
     rows,
+    emMeta: { at: `${t.date} ${t.time}`, count: 0, error: null },
+    emExtra: [],
   };
+
+  /* 东财人气榜：与同花顺同档记录。只在行上挂 emRank 字段，不改 rank（同花顺名次）语义 */
+  try {
+    const emList = await fetchEmHot();
+    const emMap = new Map(emList.map((x) => [x.ticker, x]));
+    const thsTickers = new Set(rows.map((s) => s.ticker));
+    for (const s of rows) {
+      const e = emMap.get(s.ticker);
+      s.emRank = e ? e.rank : null;
+      s.emRankChange = e ? e.change : null;
+      s.emHisChange = e ? e.hisChange : null;
+    }
+    record.emMeta.count = emList.length;
+    const extras = emList.filter((x) => !thsTickers.has(x.ticker));
+    if (extras.length) {
+      const qs = await fetchTxSnapshot(extras);
+      record.emExtra = extras.map((x) => {
+        const q = qs.get(x.ticker) || {};
+        return {
+          ticker: x.ticker,
+          thscode: x.thscode,
+          name: q.name || '',
+          price: q.price != null ? q.price : null,
+          changePct: q.changePct != null ? q.changePct : null,
+          rank: null,
+          heat: null,
+          emRank: x.rank,
+          emRankChange: x.change,
+          emHisChange: x.hisChange,
+          exchange: x.thscode.endsWith('.SH') ? '沪' : x.thscode.endsWith('.BJ') ? '北' : '深',
+          from: 'em',
+        };
+      }).filter((x) => x.name);
+    }
+    console.log(`[ok] 东财人气榜 ${emList.length} 只，其中同花顺榜外 ${record.emExtra.length} 只已补名`);
+  } catch (e) {
+    record.emMeta.error = e.message;
+    console.warn('[warn] 东财人气榜失败（不影响主榜记录）:', e.message);
+  }
+
+  /* 涨停原因（概念）：只给当日涨停股，写进 row.reason，供 Excel 概念列与看板明细用 */
+  try {
+    const reasons = await fetchThsReasons(t.date.replace(/-/g, ''));
+    let hit = 0;
+    for (const s of rows) {
+      const r = reasons.get(s.ticker);
+      if (r && r.reason) { s.reason = r.reason; hit++; }
+    }
+    console.log(`[ok] 涨停原因命中 ${hit} 只`);
+  } catch (e) {
+    console.warn('[warn] 涨停原因获取失败（概念列留空）:', e.message);
+  }
 
   if (DRY_RUN) {
     console.log(`[dry-run] ${id} 抓到 ${rows.length} 只，未写盘`);
@@ -222,11 +378,13 @@ function buildDayWorkbook(date) {
     for (const s of rec.rows || []) {
       rows.push([
         s.rank ?? '',
+        s.emRank != null && Number.isFinite(Number(s.emRank)) ? Number(s.emRank) : '',
         s.ticker || '',
         s.name || '',
         s.price != null && Number.isFinite(s.price) ? s.price : '',
         s.changePct != null && Number.isFinite(s.changePct) ? s.changePct : '',
         s.heat != null && Number.isFinite(s.heat) ? s.heat : '',
+        s.reason || '',
         s.exchange || '',
         rec.capturedAt || '',
       ]);
@@ -372,7 +530,7 @@ export function writeRecordFeed() {
     const m = id.match(/^(\d{4}-\d{2}-\d{2})_(\d{2})-(\d{2})$/);
     const time = rec.capturedAt || (m ? `${m[1]} ${m[2]}:${m[3]}` : id);
 
-    // 数组代替对象压缩体积：[排名, 代码, 名称, 现价, 涨幅, 热度, 市场]
+    // 数组代替对象压缩体积：[排名, 代码, 名称, 现价, 涨幅, 热度, 市场, 东财名次, 概念]
     const rows = rec.rows.map((s) => [
       s.rank,
       s.ticker || '',
@@ -381,11 +539,13 @@ export function writeRecordFeed() {
       num2(s.changePct),
       s.heat != null && Number.isFinite(s.heat) ? Math.round(s.heat) : null,
       s.exchange || '',
+      s.emRank != null && Number.isFinite(Number(s.emRank)) ? Number(s.emRank) : null,
+      s.reason || '',
     ]);
 
     const json = JSON.stringify({
       id, time,
-      fields: ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex'],
+      fields: ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex', 'em', 'reason'],
       rows,
     });
     // 内容没变就不重写，避免每小时把全量历史文件全部改动一遍
