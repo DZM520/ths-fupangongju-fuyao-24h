@@ -14,7 +14,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
 
@@ -22,18 +22,26 @@ jobs:
         run: |
           VERSION=$(sed -n 's/^version=//p' docs/download/apk-source.txt | head -n1)
           APK_URL=$(sed -n 's/^source=//p' docs/download/apk-source.txt | head -n1)
+          APK_SHA=$(sed -n 's/^apk_sha256=//p' docs/download/apk-source.txt | head -n1)
           EXE_URL=$(sed -n 's/^exe_source=//p' docs/download/apk-source.txt | head -n1)
           test -n "$VERSION" && test -n "$APK_URL" && test -n "$EXE_URL"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "APK_URL=$APK_URL" >> "$GITHUB_ENV"
+          echo "APK_SHA=$APK_SHA" >> "$GITHUB_ENV"
           echo "EXE_URL=$EXE_URL" >> "$GITHUB_ENV"
 
       - name: 下载 APK 与 exe
         run: |
-          curl -fL --retry 3 --retry-delay 2 "$APK_URL" -o FuyaoHotLocal.apk
+          # temp.sh 的直链需要 POST 才返回文件，普通地址继续用 GET。
+          if [[ "$APK_URL" == *"temp.sh"* ]]; then
+            curl -fL --retry 3 --retry-delay 2 -X POST "$APK_URL" -o FuyaoHotLocal.apk
+          else
+            curl -fL --retry 3 --retry-delay 2 "$APK_URL" -o FuyaoHotLocal.apk
+          fi
           curl -fL --retry 3 --retry-delay 2 "$EXE_URL" -o FuyaoHotSetupCN.exe
           test "$(stat -c%s FuyaoHotLocal.apk)" -gt 900000
           test "$(stat -c%s FuyaoHotSetupCN.exe)" -gt 30000000
+          if [ -n "$APK_SHA" ]; then echo "$APK_SHA  FuyaoHotLocal.apk" | sha256sum -c -; fi
           sha256sum FuyaoHotLocal.apk FuyaoHotSetupCN.exe
 
       - name: 创建/更新 Release
