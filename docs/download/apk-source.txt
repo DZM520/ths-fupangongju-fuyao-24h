@@ -1,5 +1,5 @@
-source=https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/download/v9.9.10.0/FuyaoHotLocal.apk
-apk_sha256=70e0945ac3a40c13bcbdc60778fb38511f93c8a7b7ee6a616b14ff51b468d448
+source=https://temp.sh/xnNXS/FuyaoHotLocal-9.9.13.1.apk
+apk_sha256=A48FE9898CDF80FDB825387AA80DBB776B90B6083E7A72DDA319E63FFD8F158A
 exe_source=https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotSetupCN.exe?sharecode=POGJGT7FPB
-version=9.9.10.0
-updated=2026-12-06 21:52 +08:00
+version=9.9.13.1
+updated=2026-12-07 00:30 +08:00
