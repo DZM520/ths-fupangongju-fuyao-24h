@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
     <div>
       <h1>聚焦</h1>
       <p class="sub">电脑 · 安卓 · iPhone 三端免费 · 下载即用</p>
-      <p class="updated">更新于 <b id="updatedAt">2026-12-06 21:45</b></p>
+      <p class="updated">更新于 <b id="updatedAt">2026-12-06</b></p>
     </div>
   </div>
 
@@ -126,7 +126,7 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
     var vs = document.querySelectorAll('.ver');
     if (V.version) for (var i=0;i<vs.length;i++) vs[i].textContent = 'v' + V.version;
     var el = document.getElementById('updatedAt');
-    if (V.date) { var d = V.date.split('-'); if (d.length===3) el.textContent = d[0]+'-'+d[1]+'-'+d[2] + ' 21:45'; }
+    if (V.date && el) el.textContent = V.date;
     if (V.apk) document.getElementById('apkBtn').href = V.apk;
     if (V.exe) document.getElementById('dlBtn').href = V.exe;
     if (V.ios) document.getElementById('iosBtn').href = V.ios;
