@@ -1,0 +1,3 @@
+source=https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotLocal.apk?sharecode=POGJGT7FPB
+version=9.9.10.0
+updated=2026-12-06 21:33 +08:00
