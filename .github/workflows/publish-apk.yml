@@ -58,3 +58,18 @@ jobs:
             FuyaoHotSetupCN.exe
           make_latest: true
           overwrite_files: true
+
+      - name: 同步下载页版本号
+        run: |
+          TODAY=$(date +%F)
+          sed -i "s/version: '[^']*'/version: '$VERSION'/" docs/download/version.js
+          sed -i "s/date: '[^']*'/date: '$TODAY'/" docs/download/version.js
+          if git diff --quiet -- docs/download/version.js; then
+            echo "版本号无变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/download/version.js
+          git commit -m "chore: 下载页版本号同步至 v$VERSION"
+          git push
