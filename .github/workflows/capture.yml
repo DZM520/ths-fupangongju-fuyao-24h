@@ -27,10 +27,13 @@ jobs:
   capture:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # runner 在国外、接口在国内 CDN，优先 IPv4 避开不可达的 IPv6 节点
+      NODE_OPTIONS: --dns-result-order=ipv4first
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
 
