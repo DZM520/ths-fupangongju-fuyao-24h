@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildWorkbook } from './lib/xlsx.mjs';
+import dns from 'node:dns';
 import {
   ensureDirs,
   exportsDir,
@@ -23,6 +24,10 @@ import {
   recordsDir,
   writeJson,
 } from './lib/store.mjs';
+
+/* GitHub 的 runner 没有 IPv6，而接口域名会解析出一串 IPv6（TTL 1 秒轮换），
+   优先走 IPv4，避免 fetch failed。 */
+dns.setDefaultResultOrder('ipv4first');
 
 const FUYAO_BASE = 'https://fuyao.aicubes.cn';
 const API_HOT = '/api/a-share/special-data/hot-stock-list';
@@ -162,8 +167,17 @@ function nowParts() {
 const pad = (n) => String(n).padStart(2, '0');
 
 /* ---------------- API（加入重试机制） ---------------- */
-export async function apiGet(pathname, params, retries = 6) {
-  for (let i = 0; i < retries; i++) {
+/* 普通网络/服务端错误的退避表：2/6/8/10/15/20 秒，最后再试一次共 7 次请求 */
+const RETRY_DELAYS_MS = [2000, 6000, 8000, 10000, 15000, 20000];
+
+/* fetch failed 只是表象，真正的原因在 e.cause.code（ECONNRESET / ETIMEDOUT / ENOTFOUND…） */
+function errDetail(e) {
+  const code = e && e.cause && e.cause.code ? ` (${e.cause.code})` : '';
+  return `${(e && e.message) || e}${code}`;
+}
+
+export async function apiGet(pathname, params, retries = RETRY_DELAYS_MS.length) {
+  for (let i = 0; ; i++) {
     try {
       const url = new URL(pathname, FUYAO_BASE);
       for (const [k, v] of Object.entries(params || {})) url.searchParams.set(k, v);
@@ -187,12 +201,13 @@ export async function apiGet(pathname, params, retries = 6) {
       if (json.code !== 0) throw new Error(`API code=${json.code}: ${json.message || json.msg || '未知错误'}`);
       return json.data;
     } catch (e) {
-      if (i === retries - 1 || e.message.includes('HTTP 401') || e.message.includes('HTTP 403')) {
-        throw e;
-      }
-      console.warn(`[retry] ${pathname} 第 ${i + 1} 次失败：${e.message}`);
-      // 限流需要长退避（10/20/30s），普通网络错误短退避（2/4/6s）
-      const backoff = e.message.includes('HTTP 429') ? 10000 * (i + 1) : 2000 * (i + 1);
+      const fatal = e.message.includes('HTTP 401') || e.message.includes('HTTP 403');
+      if (fatal || i >= retries) throw e;
+      console.warn(`[retry] ${pathname} 第 ${i + 1} 次失败：${errDetail(e)}`);
+      // 限流仍用长退避（10/20/30…上限 60s）；网络与服务端错误按退避表递增
+      const backoff = e.message.includes('HTTP 429')
+        ? Math.min(10000 * (i + 1), 60000)
+        : RETRY_DELAYS_MS[Math.min(i, RETRY_DELAYS_MS.length - 1)];
       await new Promise((r) => setTimeout(r, backoff));
     }
   }
@@ -609,7 +624,17 @@ if (isMain) {
       if (!r.dryRun) writeDayWorkbook(t.date);
     }
   } catch (e) {
-    console.error('[fail]', e.message);
+    console.error('[fail]', errDetail(e));
+    // 抓取失败但本小时已有记录：这一轮本来也会被去重跳过，按成功退出，避免误报邮件
+    const t = nowParts();
+    const ids = listRecordIds();
+    const lastId = ids[ids.length - 1];
+    const sameHour = Boolean(lastId) && hourKeyOf(lastId) === `${t.date}_${pad(t.hour)}`;
+    const fatal = /FUYAO_API_KEY|HTTP 401|HTTP 403/.test(e.message);
+    if (sameHour && !fatal) {
+      console.warn(`[skip] 本小时已有记录 ${lastId}，本次抓取失败不影响数据完整性，按成功退出`);
+      process.exit(0);
+    }
     process.exit(1);
   }
 }
