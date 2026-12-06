@@ -1,6 +1,6 @@
-name: publish-apk
+name: publish-apps
 
-# 把当前安卓包同步到 GitHub Releases，给下载页一个固定直链。
+# 把安卓 APK 与 Windows exe 同步到 GitHub Releases，给下载页固定直链。
 # 触发：修改 docs/download/apk-source.txt，或手动 Run workflow。
 on:
   workflow_dispatch: {}
@@ -14,23 +14,27 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
 
-      - name: 读取版本与下载地址
+      - name: 读取版本与地址
         run: |
           VERSION=$(sed -n 's/^version=//p' docs/download/apk-source.txt | head -n1)
-          URL=$(sed -n 's/^source=//p' docs/download/apk-source.txt | head -n1)
-          test -n "$VERSION" && test -n "$URL"
+          APK_URL=$(sed -n 's/^source=//p' docs/download/apk-source.txt | head -n1)
+          EXE_URL=$(sed -n 's/^exe_source=//p' docs/download/apk-source.txt | head -n1)
+          test -n "$VERSION" && test -n "$APK_URL" && test -n "$EXE_URL"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "APK_URL=$APK_URL" >> "$GITHUB_ENV"
+          echo "EXE_URL=$EXE_URL" >> "$GITHUB_ENV"
 
-      - name: 下载 APK
+      - name: 下载 APK 与 exe
         run: |
-          curl -fL --retry 3 --retry-delay 2 "$URL" -o FuyaoHotLocal.apk
+          curl -fL --retry 3 --retry-delay 2 "$APK_URL" -o FuyaoHotLocal.apk
+          curl -fL --retry 3 --retry-delay 2 "$EXE_URL" -o FuyaoHotSetupCN.exe
           test "$(stat -c%s FuyaoHotLocal.apk)" -gt 900000
-          sha256sum FuyaoHotLocal.apk
+          test "$(stat -c%s FuyaoHotSetupCN.exe)" -gt 30000000
+          sha256sum FuyaoHotLocal.apk FuyaoHotSetupCN.exe
 
       - name: 创建/更新 Release
         uses: softprops/action-gh-release@v2
@@ -38,9 +42,11 @@ jobs:
           tag_name: v${{ env.VERSION }}
           name: 聚焦 v${{ env.VERSION }}
           body: |
-            安卓安装包（GitHub 托管）。
+            安卓 APK + Windows 安装包（GitHub 托管）。
 
             覆盖安装不会清除已有配置和记录。
-          files: FuyaoHotLocal.apk
+          files: |
+            FuyaoHotLocal.apk
+            FuyaoHotSetupCN.exe
           make_latest: true
           overwrite_files: true
