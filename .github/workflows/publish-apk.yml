@@ -1,0 +1,39 @@
+name: publish-apk
+
+# 把当前安卓包同步到 GitHub Releases，给下载页一个固定直链。
+# 触发：修改 docs/download/apk-source.txt，或手动 Run workflow。
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - docs/download/apk-source.txt
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 下载当前 APK
+        run: |
+          curl -fL --retry 3 --retry-delay 2 \
+            "https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotLocal.apk?sharecode=POGJGT7FPB" \
+            -o FuyaoHotLocal.apk
+          test "$(stat -c%s FuyaoHotLocal.apk)" -gt 900000
+          sha256sum FuyaoHotLocal.apk
+
+      - name: 创建/更新 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v9.9.10.0
+          name: 聚焦 v9.9.10.0
+          body: |
+            安卓安装包（GitHub 托管）。
+
+            覆盖安装不会清除已有配置和记录。
+          files: FuyaoHotLocal.apk
+          make_latest: true
