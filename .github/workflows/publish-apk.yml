@@ -18,22 +18,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: 下载当前 APK
+      - name: 读取版本与下载地址
         run: |
-          curl -fL --retry 3 --retry-delay 2 \
-            "https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotLocal.apk?sharecode=POGJGT7FPB" \
-            -o FuyaoHotLocal.apk
+          VERSION=$(sed -n 's/^version=//p' docs/download/apk-source.txt | head -n1)
+          URL=$(sed -n 's/^source=//p' docs/download/apk-source.txt | head -n1)
+          test -n "$VERSION" && test -n "$URL"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "URL=$URL" >> "$GITHUB_ENV"
+
+      - name: 下载 APK
+        run: |
+          curl -fL --retry 3 --retry-delay 2 "$URL" -o FuyaoHotLocal.apk
           test "$(stat -c%s FuyaoHotLocal.apk)" -gt 900000
           sha256sum FuyaoHotLocal.apk
 
       - name: 创建/更新 Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v9.9.10.0
-          name: 聚焦 v9.9.10.0
+          tag_name: v${{ env.VERSION }}
+          name: 聚焦 v${{ env.VERSION }}
           body: |
             安卓安装包（GitHub 托管）。
 
             覆盖安装不会清除已有配置和记录。
           files: FuyaoHotLocal.apk
           make_latest: true
+          overwrite_files: true
