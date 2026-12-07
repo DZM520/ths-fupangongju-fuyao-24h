@@ -1,5 +1,5 @@
 window.FuyaoVersion = {
-  version: '9.9.13.12',
+  version: '9.9.13.13',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   ios: 'https://fuyao-hot-download-v2.app.workbuddy.host/ios/index.html?sharecode=POGJGT7FPB',
