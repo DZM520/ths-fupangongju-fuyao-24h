@@ -1,5 +1,5 @@
-source=https://temp.sh/xnNXS/FuyaoHotLocal-9.9.13.1.apk
-apk_sha256=A48FE9898CDF80FDB825387AA80DBB776B90B6083E7A72DDA319E63FFD8F158A
+source=https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotLocal.apk?sharecode=POGJGT7FPB
+apk_sha256=18FAC5345EE8DCED31D3E1992E5E4D7E048E75F10BF74342A62A231608459D49
 exe_source=https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotSetupCN.exe?sharecode=POGJGT7FPB
-version=9.9.13.1
-updated=2026-12-07 00:30 +08:00
+version=9.9.13.5
+updated=2026-12-07 14:15 +08:00
