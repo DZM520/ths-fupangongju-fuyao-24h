@@ -59,17 +59,31 @@ jobs:
           make_latest: true
           overwrite_files: true
 
+      # 这一步只负责把 docs/download/version.js 的版本号追上。
+      # 每次重试都从远端最新档案重新改一遍再 push，避免和人工提交撞车导致 non-fast-forward。
+      # 失败不影响 Release（包已经发上去了），只打 warning。
       - name: 同步下载页版本号
         run: |
           TODAY=$(date +%F)
-          sed -i "s/version: '[^']*'/version: '$VERSION'/" docs/download/version.js
-          sed -i "s/date: '[^']*'/date: '$TODAY'/" docs/download/version.js
-          if git diff --quiet -- docs/download/version.js; then
-            echo "版本号无变化"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/download/version.js
-          git commit -m "chore: 下载页版本号同步至 v$VERSION"
-          git push origin HEAD:main
+          for i in 1 2 3 4; do
+            git fetch --depth=1 origin main || true
+            git reset --hard FETCH_HEAD || true
+            sed -i "s/version: '[^']*'/version: '$VERSION'/" docs/download/version.js
+            sed -i "s/date: '[^']*'/date: '$TODAY'/" docs/download/version.js
+            if git diff --quiet -- docs/download/version.js; then
+              echo "版本号已是最新，无需提交"
+              exit 0
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/download/version.js
+            git commit -m "chore: 下载页版本号同步至 v$VERSION"
+            if git push origin HEAD:main; then
+              echo "版本号已推送（第 $i 次尝试）"
+              exit 0
+            fi
+            echo "push 冲突，第 $i 次重试…"
+            sleep 5
+          done
+          echo "::warning::docs/download/version.js 未同步到 v$VERSION（并发提交过多），请手动更新"
+          exit 0
