@@ -43,6 +43,9 @@ jobs:
           test "$(stat -c%s FuyaoHotSetupCN.exe)" -gt 30000000
           if [ -n "$APK_SHA" ]; then echo "$APK_SHA  FuyaoHotLocal.apk" | sha256sum -c -; fi
           sha256sum FuyaoHotLocal.apk FuyaoHotSetupCN.exe
+          # exe 的 sha 每次重算，供下载页回填
+          EXE_SHA=$(sha256sum FuyaoHotSetupCN.exe | cut -d' ' -f1)
+          echo "EXE_SHA=$EXE_SHA" >> "$GITHUB_ENV"
 
       - name: 创建/更新 Release
         uses: softprops/action-gh-release@v2
@@ -59,7 +62,7 @@ jobs:
           make_latest: true
           overwrite_files: true
 
-      # 这一步只负责把 docs/download/version.js 的版本号追上。
+      # 把版本号与两个 SHA 写回下载页（version.js + index.html）。
       # 每次重试都从远端最新档案重新改一遍再 push，避免和人工提交撞车导致 non-fast-forward。
       # 失败不影响 Release（包已经发上去了），只打 warning。
       - name: 同步下载页版本号
@@ -68,22 +71,36 @@ jobs:
           for i in 1 2 3 4; do
             git fetch --depth=1 origin main || true
             git reset --hard FETCH_HEAD || true
+
             sed -i "s/version: '[^']*'/version: '$VERSION'/" docs/download/version.js
             sed -i "s/date: '[^']*'/date: '$TODAY'/" docs/download/version.js
-            if git diff --quiet -- docs/download/version.js; then
-              echo "版本号已是最新，无需提交"
+            if [ -n "$APK_SHA" ]; then
+              sed -i "s|apkSha: '[^']*'|apkSha: '$APK_SHA'|" docs/download/version.js || true
+            fi
+            sed -i "s|exeSha: '[^']*'|exeSha: '$EXE_SHA'|" docs/download/version.js || true
+
+            # index.html 里的硬编码兵家值也要跟上（防止 version.js 加载失败/被缓存时又显示旧版）
+            sed -i "s/class=\"ver\">v[^<]*</class=\"ver\">v$VERSION</g" docs/download/index.html
+            if [ -n "$APK_SHA" ]; then
+              sed -i "s|id=\"apkSha\"[^>]*>[0-9a-f]*<|id=\"apkSha\" style=\"word-break:break-all\">$APK_SHA<|" docs/download/index.html
+            fi
+            sed -i "s|id=\"exeSha\"[^>]*>[0-9a-f]*<|id=\"exeSha\" style=\"word-break:break-all\">$EXE_SHA<|" docs/download/index.html
+            sed -i "s|id=\"updatedAt\">[0-9-]*<|id=\"updatedAt\">$TODAY<|" docs/download/index.html
+
+            if git diff --quiet -- docs/download/version.js docs/download/index.html; then
+              echo "下载页已是最新，无需提交"
               exit 0
             fi
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/download/version.js
-            git commit -m "chore: 下载页版本号同步至 v$VERSION"
+            git add docs/download/version.js docs/download/index.html
+            git commit -m "chore: 下载页同步至 v$VERSION"
             if git push origin HEAD:main; then
-              echo "版本号已推送（第 $i 次尝试）"
+              echo "下载页已推送（第 $i 次尝试）"
               exit 0
             fi
             echo "push 冲突，第 $i 次重试…"
             sleep 5
           done
-          echo "::warning::docs/download/version.js 未同步到 v$VERSION（并发提交过多），请手动更新"
+          echo "::warning::下载页未同步到 v$VERSION（并发提交过多），请手动更新"
           exit 0
