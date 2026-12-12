@@ -2,9 +2,12 @@ name: publish-apps
 
 # 把安卓 APK 与 Windows exe 同步到 GitHub Releases，给下载页固定直链。
 # 触发：修改 docs/download/apk-source.txt，或手动 Run workflow。
+# 注意：必须限定 branches，否则手动在网页建 release 时自动创建的 tag 也会触发，
+# workflow 会按 apk-source.txt 里的旧版本把 latest 抢回去。
 on:
   workflow_dispatch: {}
   push:
+    branches: [ main ]
     paths:
       - docs/download/apk-source.txt
 
