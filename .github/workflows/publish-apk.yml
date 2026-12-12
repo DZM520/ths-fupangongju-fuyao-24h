@@ -43,6 +43,11 @@ jobs:
           test "$(stat -c%s FuyaoHotSetupCN.exe)" -gt 30000000
           if [ -n "$APK_SHA" ]; then echo "$APK_SHA  FuyaoHotLocal.apk" | sha256sum -c -; fi
           sha256sum FuyaoHotLocal.apk FuyaoHotSetupCN.exe
+          # 体积回填，避免下载页长期写死旧的「约 1.0 MB」
+          APK_MB=$(stat -c%s FuyaoHotLocal.apk | awk '{printf "%.1f", $1/1048576}')
+          EXE_MB=$(stat -c%s FuyaoHotSetupCN.exe | awk '{printf "%.0f", $1/1048576}')
+          echo "APK_MB=$APK_MB" >> "$GITHUB_ENV"
+          echo "EXE_MB=$EXE_MB" >> "$GITHUB_ENV"
           # exe 的 sha 每次重算，供下载页回填
           EXE_SHA=$(sha256sum FuyaoHotSetupCN.exe | cut -d' ' -f1)
           echo "EXE_SHA=$EXE_SHA" >> "$GITHUB_ENV"
@@ -55,14 +60,15 @@ jobs:
           body: |
             安卓 APK + Windows 安装包（GitHub 托管）。
 
-            覆盖安装不会清除已有配置和记录。
+            安卓 APK 为本次实际构建版本，覆盖安装不会清除已有配置和记录。
+            Windows 安装包若未同步重建，安装后以 App 内显示的版本号为准。
           files: |
             FuyaoHotLocal.apk
             FuyaoHotSetupCN.exe
           make_latest: true
           overwrite_files: true
 
-      # 把版本号与两个 SHA 写回下载页（version.js + index.html）。
+      # 把版本号、体积与两个 SHA 写回下载页（version.js + index.html）。
       # 每次重试都从远端最新档案重新改一遍再 push，避免和人工提交撞车导致 non-fast-forward。
       # 失败不影响 Release（包已经发上去了），只打 warning。
       - name: 同步下载页版本号
@@ -86,6 +92,9 @@ jobs:
             fi
             sed -i "s|id=\"exeSha\"[^>]*>[0-9a-f]*<|id=\"exeSha\" style=\"word-break:break-all\">$EXE_SHA<|" docs/download/index.html
             sed -i "s|id=\"updatedAt\">[0-9-]*<|id=\"updatedAt\">$TODAY<|" docs/download/index.html
+            # 安装包体积同步（安卓卡 / 电脑卡各一处）
+            sed -i "0,/大小 <b>[^<]*MB<\/b>/s|大小 <b>[^<]*MB<\/b>|大小 <b>约 $APK_MB MB<\/b>|" docs/download/index.html
+            sed -i "/大小 <b>[^<]*MB<\/b>/s|大小 <b>[^<]*MB<\/b>|大小 <b>约 $EXE_MB MB<\/b>|" docs/download/index.html
 
             if git diff --quiet -- docs/download/version.js docs/download/index.html; then
               echo "下载页已是最新，无需提交"
