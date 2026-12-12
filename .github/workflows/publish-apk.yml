@@ -87,14 +87,15 @@ jobs:
 
             # index.html 里的硬编码兵家值也要跟上（防止 version.js 加载失败/被缓存时又显示旧版）
             sed -i "s/class=\"ver\">v[^<]*</class=\"ver\">v$VERSION</g" docs/download/index.html
+            # SHA：页面里是十六进制字符串，大小写都要能匹配（之前只写 [0-9a-f] 导致大写 SHA 永远改不到）
             if [ -n "$APK_SHA" ]; then
-              sed -i "s|id=\"apkSha\"[^>]*>[0-9a-f]*<|id=\"apkSha\" style=\"word-break:break-all\">$APK_SHA<|" docs/download/index.html
+              sed -i "s|id=\"apkSha\"[^>]*>[0-9a-fA-F]*<|id=\"apkSha\" style=\"word-break:break-all\">$APK_SHA<|" docs/download/index.html
             fi
-            sed -i "s|id=\"exeSha\"[^>]*>[0-9a-f]*<|id=\"exeSha\" style=\"word-break:break-all\">$EXE_SHA<|" docs/download/index.html
+            sed -i "s|id=\"exeSha\"[^>]*>[0-9a-fA-F]*<|id=\"exeSha\" style=\"word-break:break-all\">$EXE_SHA<|" docs/download/index.html
             sed -i "s|id=\"updatedAt\">[0-9-]*<|id=\"updatedAt\">$TODAY<|" docs/download/index.html
-            # 安装包体积同步（安卓卡 / 电脑卡各一处）
-            sed -i "0,/大小 <b>[^<]*MB<\/b>/s|大小 <b>[^<]*MB<\/b>|大小 <b>约 $APK_MB MB<\/b>|" docs/download/index.html
-            sed -i "/大小 <b>[^<]*MB<\/b>/s|大小 <b>[^<]*MB<\/b>|大小 <b>约 $EXE_MB MB<\/b>|" docs/download/index.html
+            # 安装包体积：分别锁定 apkCard / exeCard 卡片内部那一段，避免全局替换把 APK 的值冲成 exe 的
+            perl -0pi -e "s|(id=\"apkCard\".*?大小 <b>)[^<]*MB(</b>)|\${1}约 ${APK_MB} MB\${2}|s" docs/download/index.html || true
+            perl -0pi -e "s|(id=\"exeCard\".*?大小 <b>)[^<]*MB(</b>)|\${1}约 ${EXE_MB} MB\${2}|s" docs/download/index.html || true
 
             if git diff --quiet -- docs/download/version.js docs/download/index.html; then
               echo "下载页已是最新，无需提交"
