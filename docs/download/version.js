@@ -6,6 +6,6 @@ window.FuyaoVersion = {
   date: '2026-12-12',
   notes: '全新暗色图标（安卓、网页、Windows 安装包外壳全套替换）；桌面端常驻单页切页零白屏；高频页行高统一 32px 单屏不跳；排名页统计块精简与高频一致；Windows 安装包内置最新前端',
   apkSha: '66873bd784b3ed90d59e9f285bc0e16fe90d3c645328f396c7c1d0aa802a0e53',
-  exeSha: '4d8107bfe226318829d3dd60e545fbc0523535eabbdf7ed460b7438a81a1e59b',
+  exeSha: '06224040478b29f37deeadb3d8d85da57b57e5b4ac5b6e6ba12c54aced3a11d4',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
 };
