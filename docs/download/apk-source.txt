@@ -1,5 +1,5 @@
-source=https://aka.doubaocdn.com/s/bKHENV8WJG
-apk_sha256=99FD3EE6134F3FD0DD6D0C2CF71B71CE9C320A4FB9A1D1C36BF4E017352C2CBD
+source=https://aka.doubaocdn.com/s/aNldSyU2Og
+apk_sha256=870E5359E11C107496C812ACC66EAB68E732B2DF48C49CF9879D281CDEC76464
 exe_source=https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotSetupCN.exe?sharecode=POGJGT7FPB
-version=13.6.2
-updated=2026-12-12 13:22 +08:00
+version=13.6.3
+updated=2026-12-12 13:38 +08:00
