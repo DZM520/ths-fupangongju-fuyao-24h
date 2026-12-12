@@ -1,0 +1,73 @@
+name: sync-download-icon
+
+# 把下载页的图标换成 App 真正的图标（直接从最新 APK 里取，不靠手工上传二进制）。
+# 仅手动触发或修改本文件时运行一次；日常发版不会重复执行。
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+    paths:
+      - .github/workflows/sync-download-icon.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: 取最新 APK 与 exe
+        run: |
+          set -e
+          curl -fL --retry 3 --retry-delay 2 \
+            https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk -o /tmp/app.apk
+          curl -fL --retry 3 --retry-delay 2 \
+            https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe -o /tmp/setup.exe
+          ls -l /tmp/app.apk /tmp/setup.exe
+
+      - name: 从 APK 取图标并生成各尺寸
+        run: |
+          set -e
+          sudo apt-get install -y imagemagick >/dev/null 2>&1 || true
+          mkdir -p /tmp/apk
+          unzip -o -j /tmp/app.apk 'res/mipmap-xxxhdpi-v4/ic_launcher.png' -d /tmp/apk
+          cp /tmp/apk/ic_launcher.png docs/download/icon-192.png
+          convert docs/download/icon-192.png -resize 512x512 -strip docs/download/icon-512.png
+          convert docs/download/icon-192.png -define icon:auto-resize=48,32,16 docs/download/favicon.ico
+          ls -l docs/download/icon-192.png docs/download/icon-512.png docs/download/favicon.ico
+
+      - name: 下载页引用改成本地图标 + 同步 exe 信息
+        run: |
+          set -e
+          EXE_SHA=$(sha256sum /tmp/setup.exe | cut -d' ' -f1)
+          EXE_BYTES=$(stat -c%s /tmp/setup.exe)
+          EXE_MB=$(awk -v b="$EXE_BYTES" 'BEGIN{printf "%.0f", b/1048576}')
+          echo "exe sha=$EXE_SHA  ${EXE_MB}MB"
+
+          # 1) 两处外部图标地址换成本地文件
+          sed -i 's|https://fuyao-hot-download-v2.app.workbuddy.host/icon-512.png?sharecode=[A-Za-z0-9]*|./icon-512.png|g' docs/download/index.html
+
+          # 2) 图标声明补全（favicon + 苹果触屏图标 + 512）
+          if ! grep -q 'apple-touch-icon' docs/download/index.html; then
+            sed -i 's|<link rel="icon" href="./icon-512.png">|<link rel="icon" href="./favicon.ico"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">|' docs/download/index.html
+          fi
+
+          # 3) 页面静态 SHA / 体积跟着最新 exe 走（version.js 加载后还会再盖一次，双重保险）
+          sed -i "s|id=\"exeSha\" style=\"word-break:break-all\">[0-9a-fA-F]*<|id=\"exeSha\" style=\"word-break:break-all\">$EXE_SHA<|" docs/download/index.html
+          perl -0pi -e 's|(id="exeCard".*?大小 <b>)[^<]*MB(</b>)|${1}约 '"$EXE_MB"' MB${2}|s' docs/download/index.html || true
+
+          # 4) version.js 里的 exeSha 也对齐
+          sed -i "s|exeSha: '[0-9a-fA-F]*'|exeSha: '$EXE_SHA'|" docs/download/version.js
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/download/icon-192.png docs/download/icon-512.png docs/download/favicon.ico docs/download/index.html docs/download/version.js
+          if git diff --cached --quiet; then
+            echo "无需变更"
+            exit 0
+          fi
+          git commit -m "chore: 下载页图标改用 App 真图标，exe 信息同步最新构建"
+          git push origin HEAD:main
