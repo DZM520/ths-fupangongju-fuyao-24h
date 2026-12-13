@@ -1,3 +1,4 @@
+/* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
   version: '13.7.14',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
@@ -11,3 +12,5 @@ window.FuyaoVersion = {
   exeSize: '33.8 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
 };
+// 页面自身版本：所有页面的「当前版本」都以这个文件为唯一来源，不再各处硬编码
+window.APP_VERSION = window.FuyaoVersion.version;
