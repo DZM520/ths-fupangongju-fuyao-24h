@@ -1,11 +1,11 @@
 window.FuyaoVersion = {
-  version: '13.7.3',
+  version: '13.7.4',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   ios: 'https://fuyao-hot-download-v2.app.workbuddy.host/ios/index.html?sharecode=POGJGT7FPB',
-  date: '2026-12-12',
-  notes: '手机端版面重排：24h 榜单表格不再裁切、情绪页恢复满宽单列（历史回看改抽屉浮层）；修复排名/高频/笔记在 App 内永久「加载中」（根因是脚本走根绝对路径，file 协议下 404）；补齐连板页路由',
-  apkSha: '17468b9e000a61a3311dae6ea3d8e35245a00f1164b7421edf54531bd3f642ca',
-  exeSha: '7d8dd816a1001b14492219cac28ec532d9a7218f527e6e44e99ccc6aafcfb108',
+  date: '2026-12-13',
+  notes: '手机端只保留 24h 一个页签（排名/高频/连板/情绪/笔记入口在窄屏隐藏，桌面端不变）；24h 榜单改两行卡片，概念完整显示不再被裁；取消 100dvh 高度锁与内层滚动，改整页滚动并去掉毛玻璃，消除卡顿',
+  apkSha: '7e81567f13d048a995d4bab416b21b80a275bc234b106971493e31e366fc0780',
+  exeSha: '8d66a5766f92ccc980a6a61c1d4bda84e1d557cd40e8193d4d08bf861d70f3db',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
 };
