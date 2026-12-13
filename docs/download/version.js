@@ -1,11 +1,11 @@
 window.FuyaoVersion = {
-  version: '13.7.5',
+  version: '13.7.8',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   ios: 'https://fuyao-hot-download-v2.app.workbuddy.host/ios/index.html?sharecode=POGJGT7FPB',
   date: '2026-12-13',
-  notes: '手机端去掉顶部导航条，设置移到刷新下方；24h 榜单行距收紧；K 线名称不再截断，均线收进指标面板，支持双指缩放，双击进分时，MACD/KDJ 显示实时值；修掉本机访问被局域网地址拖慢 5 秒的问题，K 线打开 5.4s 降到 0.3s',
-  apkSha: '84168ea5b0e0bfb2b71a976f0d141f240df53a6db5409a8bbcf279468b93e07e',
-  exeSha: '737abfbe7042965dd5f70e73d2be86d8ec249a4e79d9af70395bbbf56d59381b',
+  notes: '手机端：开屏不再闪一下顶部导航条（手机样式提前到 head，首帧就按手机排版）；榜单明细恢复「综合 / 同花顺 / 东财 / 名称 / 涨幅 / 连板 / 热度 / 概念」八列表格，概念向右延伸，一屏 26 行，不再拆成两行卡片乱排；设置与覆盖率同一行。两端 K 线：MACD/KDJ、均线、量均读数跟随光标，指到哪天（哪分钟）就显示那天的数值；副图标题带日期。桌面端：修掉局域网地址改写接口导致的整页「加载失败」。',
+  apkSha: '427d621a63f78d57ff383f4efd66f22db4338d5bb29b9fc0a81108fb75436e1e',
+  exeSha: '836f200280b38a1ddf84acc49ebe76b81d50c9069ae7fcdbb7e8737eb06e8726',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
 };
