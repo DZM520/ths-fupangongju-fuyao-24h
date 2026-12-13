@@ -121,9 +121,9 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
 </div>
 <script>
 (function () {
-  var V = window.FuyaoVersion || {};
   function txt(id, v) { var e = document.getElementById(id); if (e && v) e.textContent = v; }
   function setVersion() {
+    var V = window.FuyaoVersion || {};
     var vs = document.querySelectorAll('.ver');
     if (V.version) for (var i=0;i<vs.length;i++) vs[i].textContent = 'v' + V.version;
     txt('updatedAt', V.date);
