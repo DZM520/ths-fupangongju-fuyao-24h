@@ -2,8 +2,8 @@
   "id": "2026-11-24_15-00",
   "sheetName": "2026-11-24_15-00",
   "capturedAt": "2026-11-24 15:00",
-  "capturedAtIso": "2026-11-24T07:00:20.416Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-24T07:00:13.029Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": 35.05,
       "changePct": 10.012555,
       "heat": 1136369,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天4板",
+      "reason": "厨房小家电+机器人投资+“羊”字辈"
     },
     {
       "rank": 2,
@@ -44,7 +46,9 @@
       "price": 4.54,
       "changePct": 9.927361,
       "heat": 490922,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "海洋养殖+大健康+董事会换届+“羊”字辈"
     },
     {
       "rank": 5,
@@ -74,7 +78,9 @@
       "price": 16.2,
       "changePct": 9.979633,
       "heat": 459038,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "高阶HDI+算力+光模块PCB+人形机器人"
     },
     {
       "rank": 8,
@@ -94,7 +100,9 @@
       "price": 8.95,
       "changePct": 9.95086,
       "heat": 391528,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 10,
@@ -124,7 +132,9 @@
       "price": 3.14,
       "changePct": 10.175439,
       "heat": 321451,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "AI漫剧+剧集发行+北京国资"
     },
     {
       "rank": 13,
@@ -284,7 +294,9 @@
       "price": 51.45,
       "changePct": 10.006414,
       "heat": 155175,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "柔性传感+数据采集手套+人形机器人"
     },
     {
       "rank": 29,
@@ -314,7 +326,9 @@
       "price": 4.02,
       "changePct": 10.136986,
       "heat": 146691,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "影视业务+微短剧+国企改革"
     },
     {
       "rank": 32,
@@ -394,7 +408,9 @@
       "price": 4.85,
       "changePct": 9.977324,
       "heat": 126565,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "商业航天+激光通信+LED照明+“羊”字辈"
     },
     {
       "rank": 40,
@@ -474,7 +490,9 @@
       "price": 16.91,
       "changePct": 10.019519,
       "heat": 115535,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "工业机器人+柔性自动化装备+AI应用"
     },
     {
       "rank": 48,
@@ -494,7 +512,9 @@
       "price": 23.09,
       "changePct": 10.004764,
       "heat": 107683,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "机器人关节+黄山国资"
     },
     {
       "rank": 50,
@@ -514,7 +534,9 @@
       "price": 46.71,
       "changePct": 10.009421,
       "heat": 100842,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "机器人关节+优必选+机电组件"
     },
     {
       "rank": 52,
@@ -584,7 +606,9 @@
       "price": 19.73,
       "changePct": 9.977703,
       "heat": 95242,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "人形机器人+精密减速器+尼得科合作"
     },
     {
       "rank": 59,
@@ -654,7 +678,9 @@
       "price": 10.56,
       "changePct": 10,
       "heat": 88404,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "“羊”字辈+中国航展+军工+专业照明"
     },
     {
       "rank": 66,
@@ -674,7 +700,9 @@
       "price": 4.55,
       "changePct": 9.903382,
       "heat": 83939,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "生猪养殖+养殖机器人+猪饲料"
     },
     {
       "rank": 68,
@@ -1004,7 +1032,9 @@
       "price": 26.22,
       "changePct": 9.983221,
       "heat": 64331,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "机器人结构件+消费电子结构件+苹果供应链"
     }
   ]
 }

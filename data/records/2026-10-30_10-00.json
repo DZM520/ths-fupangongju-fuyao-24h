@@ -1,0 +1,1026 @@
+{
+  "id": "2026-10-30_10-00",
+  "sheetName": "2026-10-30_10-00",
+  "capturedAt": "2026-10-30 10:00",
+  "capturedAtIso": "2026-10-30T02:00:18.430Z",
+  "reason": "hourly",
+  "count": 100,
+  "rows": [
+    {
+      "rank": 1,
+      "ticker": "300502",
+      "thscode": "300502.SZ",
+      "name": "新易盛",
+      "price": 205.29,
+      "changePct": -10.118214,
+      "heat": 997726,
+      "exchange": "深"
+    },
+    {
+      "rank": 2,
+      "ticker": "600261",
+      "thscode": "600261.SH",
+      "name": "阳光照明",
+      "price": 4.09,
+      "changePct": 9.946237,
+      "heat": 958853,
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "商业航天+激光通信投资+LED照明+“羊”字辈"
+    },
+    {
+      "rank": 3,
+      "ticker": "603278",
+      "thscode": "603278.SH",
+      "name": "大业股份",
+      "price": 18.71,
+      "changePct": 4.642058,
+      "heat": 931479,
+      "exchange": "沪"
+    },
+    {
+      "rank": 4,
+      "ticker": "300308",
+      "thscode": "300308.SZ",
+      "name": "中际旭创",
+      "price": 577.15,
+      "changePct": -0.841852,
+      "heat": 899074,
+      "exchange": "深"
+    },
+    {
+      "rank": 5,
+      "ticker": "002724",
+      "thscode": "002724.SZ",
+      "name": "海洋王",
+      "price": 14.21,
+      "changePct": 4.948301,
+      "heat": 843047,
+      "exchange": "深"
+    },
+    {
+      "rank": 6,
+      "ticker": "000678",
+      "thscode": "000678.SZ",
+      "name": "襄阳轴承",
+      "price": 18.54,
+      "changePct": -1.12,
+      "heat": 827437,
+      "exchange": "深"
+    },
+    {
+      "rank": 7,
+      "ticker": "600825",
+      "thscode": "600825.SH",
+      "name": "新华传媒",
+      "price": 13.36,
+      "changePct": -9.973046,
+      "heat": 725366,
+      "exchange": "沪"
+    },
+    {
+      "rank": 8,
+      "ticker": "002086",
+      "thscode": "002086.SZ",
+      "name": "东方海洋",
+      "price": 2.83,
+      "changePct": 10.116732,
+      "heat": 656153,
+      "exchange": "深",
+      "boardType": "8天4板",
+      "reason": "“羊”字辈+体外诊断+海参养殖+水溶性维生素试剂"
+    },
+    {
+      "rank": 9,
+      "ticker": "002242",
+      "thscode": "002242.SZ",
+      "name": "九阳股份",
+      "price": 22.47,
+      "changePct": -2.304348,
+      "heat": 650230,
+      "exchange": "深"
+    },
+    {
+      "rank": 10,
+      "ticker": "603703",
+      "thscode": "603703.SH",
+      "name": "盛洋科技",
+      "price": 11.95,
+      "changePct": 10.036832,
+      "heat": 589997,
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "卫星通信终端+高速铜缆+“羊”字辈"
+    },
+    {
+      "rank": 11,
+      "ticker": "603131",
+      "thscode": "603131.SH",
+      "name": "上海沪工",
+      "price": 17.55,
+      "changePct": 10.031348,
+      "heat": 568413,
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "三季报扭亏+商业航天+焊接机器人+焊接切割设备"
+    },
+    {
+      "rank": 12,
+      "ticker": "002708",
+      "thscode": "002708.SZ",
+      "name": "光洋股份",
+      "price": 18.94,
+      "changePct": -9.073452,
+      "heat": 512937,
+      "exchange": "深"
+    },
+    {
+      "rank": 13,
+      "ticker": "300394",
+      "thscode": "300394.SZ",
+      "name": "天孚通信",
+      "price": 152.85,
+      "changePct": -5.414604,
+      "heat": 477742,
+      "exchange": "深"
+    },
+    {
+      "rank": 14,
+      "ticker": "000530",
+      "thscode": "000530.SZ",
+      "name": "冰山冷热",
+      "price": 8.15,
+      "changePct": -0.972053,
+      "heat": 465219,
+      "exchange": "深"
+    },
+    {
+      "rank": 15,
+      "ticker": "002172",
+      "thscode": "002172.SZ",
+      "name": "澳洋健康",
+      "price": 5.61,
+      "changePct": 4.469274,
+      "heat": 439400,
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "脑机接口+医疗服务+国资控股+“羊”字辈"
+    },
+    {
+      "rank": 16,
+      "ticker": "300476",
+      "thscode": "300476.SZ",
+      "name": "胜宏科技",
+      "price": 141.55,
+      "changePct": -11.740865,
+      "heat": 416881,
+      "exchange": "深"
+    },
+    {
+      "rank": 17,
+      "ticker": "002384",
+      "thscode": "002384.SZ",
+      "name": "东山精密",
+      "price": 89.63,
+      "changePct": -4.790737,
+      "heat": 383392,
+      "exchange": "深"
+    },
+    {
+      "rank": 18,
+      "ticker": "688836",
+      "thscode": "688836.SH",
+      "name": "宇树科技",
+      "price": 655,
+      "changePct": -1.115657,
+      "heat": 329796,
+      "exchange": "沪"
+    },
+    {
+      "rank": 19,
+      "ticker": "600838",
+      "thscode": "600838.SH",
+      "name": "上海九百",
+      "price": 12.6,
+      "changePct": -7.55686,
+      "heat": 316571,
+      "exchange": "沪"
+    },
+    {
+      "rank": 20,
+      "ticker": "603986",
+      "thscode": "603986.SH",
+      "name": "兆易创新",
+      "price": 270.1,
+      "changePct": -2.134135,
+      "heat": 300521,
+      "exchange": "沪"
+    },
+    {
+      "rank": 21,
+      "ticker": "002249",
+      "thscode": "002249.SZ",
+      "name": "大洋电机",
+      "price": 7.47,
+      "changePct": -8.791209,
+      "heat": 290559,
+      "exchange": "深"
+    },
+    {
+      "rank": 22,
+      "ticker": "001219",
+      "thscode": "001219.SZ",
+      "name": "青岛食品",
+      "price": 19.94,
+      "changePct": 9.983453,
+      "heat": 289357,
+      "exchange": "深",
+      "boardType": "5天5板",
+      "reason": "青啤拟入主+三季报增长+饼干食品"
+    },
+    {
+      "rank": 23,
+      "ticker": "600118",
+      "thscode": "600118.SH",
+      "name": "中国卫星",
+      "price": 58.82,
+      "changePct": 5.223614,
+      "heat": 283075,
+      "exchange": "沪"
+    },
+    {
+      "rank": 24,
+      "ticker": "600715",
+      "thscode": "600715.SH",
+      "name": "文投控股",
+      "price": 2.04,
+      "changePct": -10.132159,
+      "heat": 273420,
+      "exchange": "沪"
+    },
+    {
+      "rank": 25,
+      "ticker": "002696",
+      "thscode": "002696.SZ",
+      "name": "百洋股份",
+      "price": 12.1,
+      "changePct": -2.024291,
+      "heat": 261385,
+      "exchange": "深"
+    },
+    {
+      "rank": 26,
+      "ticker": "601956",
+      "thscode": "601956.SH",
+      "name": "东贝集团",
+      "price": 6.03,
+      "changePct": -10,
+      "heat": 257690,
+      "exchange": "沪"
+    },
+    {
+      "rank": 27,
+      "ticker": "002343",
+      "thscode": "002343.SZ",
+      "name": "慈文传媒",
+      "price": 8.7,
+      "changePct": -3.010033,
+      "heat": 231093,
+      "exchange": "深"
+    },
+    {
+      "rank": 28,
+      "ticker": "002526",
+      "thscode": "002526.SZ",
+      "name": "山东矿机",
+      "price": 3,
+      "changePct": -8.536585,
+      "heat": 209811,
+      "exchange": "深"
+    },
+    {
+      "rank": 29,
+      "ticker": "002636",
+      "thscode": "002636.SZ",
+      "name": "金安国纪",
+      "price": 61.17,
+      "changePct": 5.665918,
+      "heat": 205320,
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "三季报高增+覆铜板+AI服务器"
+    },
+    {
+      "rank": 30,
+      "ticker": "600592",
+      "thscode": "600592.SH",
+      "name": "龙溪股份",
+      "price": 16.26,
+      "changePct": -6.605399,
+      "heat": 197683,
+      "exchange": "沪"
+    },
+    {
+      "rank": 31,
+      "ticker": "601086",
+      "thscode": "601086.SH",
+      "name": "国芳集团",
+      "price": 13.26,
+      "changePct": -2.5,
+      "heat": 192447,
+      "exchange": "沪"
+    },
+    {
+      "rank": 32,
+      "ticker": "600487",
+      "thscode": "600487.SH",
+      "name": "亨通光电",
+      "price": 43.1,
+      "changePct": -3.363229,
+      "heat": 189178,
+      "exchange": "沪"
+    },
+    {
+      "rank": 33,
+      "ticker": "600522",
+      "thscode": "600522.SH",
+      "name": "中天科技",
+      "price": 23.55,
+      "changePct": -6.436234,
+      "heat": 185646,
+      "exchange": "沪"
+    },
+    {
+      "rank": 34,
+      "ticker": "002185",
+      "thscode": "002185.SZ",
+      "name": "华天科技",
+      "price": 15.24,
+      "changePct": 0.461437,
+      "heat": 183399,
+      "exchange": "深"
+    },
+    {
+      "rank": 35,
+      "ticker": "002865",
+      "thscode": "002865.SZ",
+      "name": "钧达股份",
+      "price": 39.19,
+      "changePct": 1.475919,
+      "heat": 177750,
+      "exchange": "深"
+    },
+    {
+      "rank": 36,
+      "ticker": "001309",
+      "thscode": "001309.SZ",
+      "name": "德明利",
+      "price": 216.48,
+      "changePct": 0.501393,
+      "heat": 170792,
+      "exchange": "深"
+    },
+    {
+      "rank": 37,
+      "ticker": "688825",
+      "thscode": "688825.SH",
+      "name": "长鑫科技",
+      "price": 42.51,
+      "changePct": -0.839748,
+      "heat": 170428,
+      "exchange": "沪"
+    },
+    {
+      "rank": 38,
+      "ticker": "600172",
+      "thscode": "600172.SH",
+      "name": "黄河旋风",
+      "price": 10.8,
+      "changePct": -6.086957,
+      "heat": 169212,
+      "exchange": "沪"
+    },
+    {
+      "rank": 39,
+      "ticker": "301079",
+      "thscode": "301079.SZ",
+      "name": "邵阳液压",
+      "price": 38.2,
+      "changePct": 12.352941,
+      "heat": 168419,
+      "exchange": "深"
+    },
+    {
+      "rank": 40,
+      "ticker": "002565",
+      "thscode": "002565.SZ",
+      "name": "顺灏股份",
+      "price": 8.31,
+      "changePct": 2.088452,
+      "heat": 166139,
+      "exchange": "深"
+    },
+    {
+      "rank": 41,
+      "ticker": "601138",
+      "thscode": "601138.SH",
+      "name": "工业富联",
+      "price": 44.8,
+      "changePct": -0.928793,
+      "heat": 158472,
+      "exchange": "沪"
+    },
+    {
+      "rank": 42,
+      "ticker": "002354",
+      "thscode": "002354.SZ",
+      "name": "天娱数科",
+      "price": 7.81,
+      "changePct": -6.578947,
+      "heat": 154196,
+      "exchange": "深"
+    },
+    {
+      "rank": 43,
+      "ticker": "605179",
+      "thscode": "605179.SH",
+      "name": "一鸣食品",
+      "price": 23.26,
+      "changePct": -2.145562,
+      "heat": 151825,
+      "exchange": "沪"
+    },
+    {
+      "rank": 44,
+      "ticker": "002300",
+      "thscode": "002300.SZ",
+      "name": "太阳电缆",
+      "price": 7.86,
+      "changePct": -0.757576,
+      "heat": 149639,
+      "exchange": "深"
+    },
+    {
+      "rank": 45,
+      "ticker": "601188",
+      "thscode": "601188.SH",
+      "name": "龙江交通",
+      "price": 3.36,
+      "changePct": -4,
+      "heat": 145811,
+      "exchange": "沪"
+    },
+    {
+      "rank": 46,
+      "ticker": "601398",
+      "thscode": "601398.SH",
+      "name": "工商银行",
+      "price": 8.7,
+      "changePct": -0.911162,
+      "heat": 142898,
+      "exchange": "沪"
+    },
+    {
+      "rank": 47,
+      "ticker": "600501",
+      "thscode": "600501.SH",
+      "name": "航天晨光",
+      "price": 17.09,
+      "changePct": 1.184133,
+      "heat": 142073,
+      "exchange": "沪"
+    },
+    {
+      "rank": 48,
+      "ticker": "002463",
+      "thscode": "002463.SZ",
+      "name": "沪电股份",
+      "price": 89.14,
+      "changePct": -5.281054,
+      "heat": 141856,
+      "exchange": "深"
+    },
+    {
+      "rank": 49,
+      "ticker": "002009",
+      "thscode": "002009.SZ",
+      "name": "天奇股份",
+      "price": 17.52,
+      "changePct": 5.542169,
+      "heat": 141635,
+      "exchange": "深"
+    },
+    {
+      "rank": 50,
+      "ticker": "002149",
+      "thscode": "002149.SZ",
+      "name": "西部材料",
+      "price": 35.52,
+      "changePct": 9.935005,
+      "heat": 141211,
+      "exchange": "深"
+    },
+    {
+      "rank": 51,
+      "ticker": "600030",
+      "thscode": "600030.SH",
+      "name": "中信证券",
+      "price": 24.35,
+      "changePct": -0.612245,
+      "heat": 136665,
+      "exchange": "沪"
+    },
+    {
+      "rank": 52,
+      "ticker": "003032",
+      "thscode": "003032.SZ",
+      "name": "传智教育",
+      "price": 9.96,
+      "changePct": 10.055249,
+      "heat": 134122,
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "三季报增长+人工智能培训+具身智能"
+    },
+    {
+      "rank": 53,
+      "ticker": "600667",
+      "thscode": "600667.SH",
+      "name": "太极实业",
+      "price": 13.12,
+      "changePct": -4.858593,
+      "heat": 133395,
+      "exchange": "沪"
+    },
+    {
+      "rank": 54,
+      "ticker": "000559",
+      "thscode": "000559.SZ",
+      "name": "万向钱潮",
+      "price": 12.48,
+      "changePct": -4.147465,
+      "heat": 127417,
+      "exchange": "深"
+    },
+    {
+      "rank": 55,
+      "ticker": "001317",
+      "thscode": "001317.SZ",
+      "name": "三羊马",
+      "price": 56.44,
+      "changePct": -2.823691,
+      "heat": 127129,
+      "exchange": "深"
+    },
+    {
+      "rank": 56,
+      "ticker": "603002",
+      "thscode": "603002.SH",
+      "name": "宏昌电子",
+      "price": 13.66,
+      "changePct": 6.552262,
+      "heat": 126457,
+      "exchange": "沪"
+    },
+    {
+      "rank": 57,
+      "ticker": "601857",
+      "thscode": "601857.SH",
+      "name": "中国石油",
+      "price": 13.78,
+      "changePct": 0.657414,
+      "heat": 125148,
+      "exchange": "沪"
+    },
+    {
+      "rank": 58,
+      "ticker": "600584",
+      "thscode": "600584.SH",
+      "name": "长电科技",
+      "price": 50.67,
+      "changePct": -2.313476,
+      "heat": 125103,
+      "exchange": "沪"
+    },
+    {
+      "rank": 59,
+      "ticker": "300750",
+      "thscode": "300750.SZ",
+      "name": "宁德时代",
+      "price": 233.47,
+      "changePct": 1.92081,
+      "heat": 124264,
+      "exchange": "深"
+    },
+    {
+      "rank": 60,
+      "ticker": "603186",
+      "thscode": "603186.SH",
+      "name": "华正新材",
+      "price": 146.35,
+      "changePct": -0.692135,
+      "heat": 121500,
+      "exchange": "沪"
+    },
+    {
+      "rank": 61,
+      "ticker": "600183",
+      "thscode": "600183.SH",
+      "name": "生益科技",
+      "price": 88.27,
+      "changePct": -6.21547,
+      "heat": 119821,
+      "exchange": "沪"
+    },
+    {
+      "rank": 62,
+      "ticker": "603259",
+      "thscode": "603259.SH",
+      "name": "药明康德",
+      "price": 141.58,
+      "changePct": -0.916789,
+      "heat": 119708,
+      "exchange": "沪"
+    },
+    {
+      "rank": 63,
+      "ticker": "002862",
+      "thscode": "002862.SZ",
+      "name": "实丰文化",
+      "price": 15.23,
+      "changePct": -9.98818,
+      "heat": 111657,
+      "exchange": "深"
+    },
+    {
+      "rank": 64,
+      "ticker": "002361",
+      "thscode": "002361.SZ",
+      "name": "神剑股份",
+      "price": 9.85,
+      "changePct": 1.546392,
+      "heat": 111492,
+      "exchange": "深"
+    },
+    {
+      "rank": 65,
+      "ticker": "603528",
+      "thscode": "603528.SH",
+      "name": "多伦科技",
+      "price": 7.18,
+      "changePct": -10.025063,
+      "heat": 110953,
+      "exchange": "沪"
+    },
+    {
+      "rank": 66,
+      "ticker": "002104",
+      "thscode": "002104.SZ",
+      "name": "恒宝股份",
+      "price": 9.34,
+      "changePct": -0.213675,
+      "heat": 107309,
+      "exchange": "深"
+    },
+    {
+      "rank": 67,
+      "ticker": "601869",
+      "thscode": "601869.SH",
+      "name": "长飞光纤",
+      "price": 254.99,
+      "changePct": -6.801901,
+      "heat": 106925,
+      "exchange": "沪"
+    },
+    {
+      "rank": 68,
+      "ticker": "001318",
+      "thscode": "001318.SZ",
+      "name": "阳光乳业",
+      "price": 14.52,
+      "changePct": 6.843267,
+      "heat": 104664,
+      "exchange": "深"
+    },
+    {
+      "rank": 69,
+      "ticker": "603618",
+      "thscode": "603618.SH",
+      "name": "杭电股份",
+      "price": 22.58,
+      "changePct": -7.610475,
+      "heat": 104189,
+      "exchange": "沪"
+    },
+    {
+      "rank": 70,
+      "ticker": "002639",
+      "thscode": "002639.SZ",
+      "name": "雪人集团",
+      "price": 14.31,
+      "changePct": 1.705757,
+      "heat": 104060,
+      "exchange": "深"
+    },
+    {
+      "rank": 71,
+      "ticker": "600105",
+      "thscode": "600105.SH",
+      "name": "永鼎股份",
+      "price": 22.44,
+      "changePct": -5.035971,
+      "heat": 103239,
+      "exchange": "沪"
+    },
+    {
+      "rank": 72,
+      "ticker": "603667",
+      "thscode": "603667.SH",
+      "name": "五洲新春",
+      "price": 50.23,
+      "changePct": -5.422708,
+      "heat": 101963,
+      "exchange": "沪"
+    },
+    {
+      "rank": 73,
+      "ticker": "603330",
+      "thscode": "603330.SH",
+      "name": "天洋新材",
+      "price": 10.65,
+      "changePct": 10.020661,
+      "heat": 101646,
+      "exchange": "沪"
+    },
+    {
+      "rank": 74,
+      "ticker": "002164",
+      "thscode": "002164.SZ",
+      "name": "宁波东力",
+      "price": 17.01,
+      "changePct": -5.447471,
+      "heat": 101521,
+      "exchange": "深"
+    },
+    {
+      "rank": 75,
+      "ticker": "000547",
+      "thscode": "000547.SZ",
+      "name": "航天发展",
+      "price": 13.05,
+      "changePct": 1.162791,
+      "heat": 99384,
+      "exchange": "深"
+    },
+    {
+      "rank": 76,
+      "ticker": "301313",
+      "thscode": "301313.SZ",
+      "name": "凡拓数创",
+      "price": 59.88,
+      "changePct": -7.621105,
+      "heat": 98062,
+      "exchange": "深"
+    },
+    {
+      "rank": 77,
+      "ticker": "603629",
+      "thscode": "603629.SH",
+      "name": "利通电子",
+      "price": 65.5,
+      "changePct": -5.633194,
+      "heat": 95475,
+      "exchange": "沪"
+    },
+    {
+      "rank": 78,
+      "ticker": "601995",
+      "thscode": "601995.SH",
+      "name": "中金公司",
+      "price": 26.9,
+      "changePct": -0.811209,
+      "heat": 95347,
+      "exchange": "沪"
+    },
+    {
+      "rank": 79,
+      "ticker": "001216",
+      "thscode": "001216.SZ",
+      "name": "华瓷股份",
+      "price": 17.35,
+      "changePct": -5.96206,
+      "heat": 93870,
+      "exchange": "深"
+    },
+    {
+      "rank": 80,
+      "ticker": "600745",
+      "thscode": "600745.SH",
+      "name": "*ST闻泰",
+      "price": 11.4,
+      "changePct": 10.03861,
+      "heat": 93774,
+      "exchange": "沪"
+    },
+    {
+      "rank": 81,
+      "ticker": "688525",
+      "thscode": "688525.SH",
+      "name": "佰维存储",
+      "price": 135.2,
+      "changePct": -2.099928,
+      "heat": 93560,
+      "exchange": "沪"
+    },
+    {
+      "rank": 82,
+      "ticker": "300475",
+      "thscode": "300475.SZ",
+      "name": "香农芯创",
+      "price": 96.97,
+      "changePct": -3.617931,
+      "heat": 93321,
+      "exchange": "深"
+    },
+    {
+      "rank": 83,
+      "ticker": "603083",
+      "thscode": "603083.SH",
+      "name": "剑桥科技",
+      "price": 123.99,
+      "changePct": -5.090325,
+      "heat": 93286,
+      "exchange": "沪"
+    },
+    {
+      "rank": 84,
+      "ticker": "002878",
+      "thscode": "002878.SZ",
+      "name": "元隆雅图",
+      "price": 13.99,
+      "changePct": -1.824561,
+      "heat": 92958,
+      "exchange": "深"
+    },
+    {
+      "rank": 85,
+      "ticker": "601899",
+      "thscode": "601899.SH",
+      "name": "紫金矿业",
+      "price": 27.49,
+      "changePct": -1.961484,
+      "heat": 91351,
+      "exchange": "沪"
+    },
+    {
+      "rank": 86,
+      "ticker": "002747",
+      "thscode": "002747.SZ",
+      "name": "埃斯顿",
+      "price": 30.1,
+      "changePct": 5.985915,
+      "heat": 91166,
+      "exchange": "深"
+    },
+    {
+      "rank": 87,
+      "ticker": "600206",
+      "thscode": "600206.SH",
+      "name": "有研新材",
+      "price": 32.18,
+      "changePct": -4.283165,
+      "heat": 89599,
+      "exchange": "沪"
+    },
+    {
+      "rank": 88,
+      "ticker": "000592",
+      "thscode": "000592.SZ",
+      "name": "平潭发展",
+      "price": 6.6,
+      "changePct": -2.077151,
+      "heat": 89310,
+      "exchange": "深"
+    },
+    {
+      "rank": 89,
+      "ticker": "600276",
+      "thscode": "600276.SH",
+      "name": "恒瑞医药",
+      "price": 48.96,
+      "changePct": 0.699301,
+      "heat": 88016,
+      "exchange": "沪"
+    },
+    {
+      "rank": 90,
+      "ticker": "002475",
+      "thscode": "002475.SZ",
+      "name": "立讯精密",
+      "price": 47.42,
+      "changePct": -1.352195,
+      "heat": 87624,
+      "exchange": "深"
+    },
+    {
+      "rank": 91,
+      "ticker": "002181",
+      "thscode": "002181.SZ",
+      "name": "粤传媒",
+      "price": 10,
+      "changePct": -3.660886,
+      "heat": 87392,
+      "exchange": "深"
+    },
+    {
+      "rank": 92,
+      "ticker": "688256",
+      "thscode": "688256.SH",
+      "name": "寒武纪",
+      "price": 897.5,
+      "changePct": -1.6977,
+      "heat": 86343,
+      "exchange": "沪"
+    },
+    {
+      "rank": 93,
+      "ticker": "600176",
+      "thscode": "600176.SH",
+      "name": "中国巨石",
+      "price": 27.88,
+      "changePct": -4.911323,
+      "heat": 85133,
+      "exchange": "沪"
+    },
+    {
+      "rank": 94,
+      "ticker": "000701",
+      "thscode": "000701.SZ",
+      "name": "厦门信达",
+      "price": 5.89,
+      "changePct": 4.80427,
+      "heat": 84676,
+      "exchange": "深"
+    },
+    {
+      "rank": 95,
+      "ticker": "600785",
+      "thscode": "600785.SH",
+      "name": "新华百货",
+      "price": 11.75,
+      "changePct": -6.671962,
+      "heat": 83893,
+      "exchange": "沪"
+    },
+    {
+      "rank": 96,
+      "ticker": "301308",
+      "thscode": "301308.SZ",
+      "name": "江波龙",
+      "price": 217.71,
+      "changePct": -1.715498,
+      "heat": 83769,
+      "exchange": "深"
+    },
+    {
+      "rank": 97,
+      "ticker": "000636",
+      "thscode": "000636.SZ",
+      "name": "风华高科",
+      "price": 32.62,
+      "changePct": -6.183492,
+      "heat": 82964,
+      "exchange": "深"
+    },
+    {
+      "rank": 98,
+      "ticker": "601811",
+      "thscode": "601811.SH",
+      "name": "新华文轩",
+      "price": 16.39,
+      "changePct": -3.588235,
+      "heat": 82914,
+      "exchange": "沪"
+    },
+    {
+      "rank": 99,
+      "ticker": "601088",
+      "thscode": "601088.SH",
+      "name": "中国神华",
+      "price": 51.49,
+      "changePct": -0.25184,
+      "heat": 82889,
+      "exchange": "沪"
+    },
+    {
+      "rank": 100,
+      "ticker": "002421",
+      "thscode": "002421.SZ",
+      "name": "达实智能",
+      "price": 3.17,
+      "changePct": -5.934718,
+      "heat": 82773,
+      "exchange": "深"
+    }
+  ]
+}

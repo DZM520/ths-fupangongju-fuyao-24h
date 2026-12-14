@@ -2,8 +2,8 @@
   "id": "2026-11-18_23-00",
   "sheetName": "2026-11-18_23-00",
   "capturedAt": "2026-11-18 23:00",
-  "capturedAtIso": "2026-11-18T15:00:22.035Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-18T15:00:20.403Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": 16.82,
       "changePct": 10.00654,
       "heat": 626004,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "华为昇腾+AI算力+算力服务"
     },
     {
       "rank": 3,
@@ -124,7 +126,9 @@
       "price": 8.92,
       "changePct": 9.98767,
       "heat": 201942,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天5板",
+      "reason": "四足机器人+物联网+手机游戏"
     },
     {
       "rank": 13,
@@ -144,7 +148,9 @@
       "price": 7.37,
       "changePct": 10,
       "heat": 180325,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 15,
@@ -174,7 +180,9 @@
       "price": 5.68,
       "changePct": 10.077519,
       "heat": 167719,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "家电+出口+四川国资"
     },
     {
       "rank": 18,
@@ -184,7 +192,9 @@
       "price": 12.43,
       "changePct": 10,
       "heat": 158970,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "华为昇腾+算力+AI应用"
     },
     {
       "rank": 19,
@@ -254,7 +264,9 @@
       "price": 14.31,
       "changePct": 9.992314,
       "heat": 133138,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "数据中心+东数西算+央企"
     },
     {
       "rank": 26,
@@ -264,7 +276,9 @@
       "price": 80.19,
       "changePct": 10,
       "heat": 127627,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高速交换机+回购增持"
     },
     {
       "rank": 27,
@@ -374,7 +388,9 @@
       "price": 4.44,
       "changePct": 20,
       "heat": 98454,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "AI芯片+算力+商业航天"
     },
     {
       "rank": 38,
@@ -394,7 +410,9 @@
       "price": 8.98,
       "changePct": 10.04902,
       "heat": 97263,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "算力租赁+类ABF膜+调味品"
     },
     {
       "rank": 40,
@@ -464,7 +482,9 @@
       "price": 53.76,
       "changePct": 10.006139,
       "heat": 91265,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "词元出海+算力网络+算力租赁"
     },
     {
       "rank": 47,
@@ -524,7 +544,9 @@
       "price": 60.93,
       "changePct": 10.001805,
       "heat": 82913,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "算力租赁+英伟达概念+股份注销"
     },
     {
       "rank": 53,
@@ -604,7 +626,9 @@
       "price": 13.07,
       "changePct": 10.016835,
       "heat": 75286,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "液冷算力+华为昇腾+多媒体视讯"
     },
     {
       "rank": 61,
@@ -644,7 +668,9 @@
       "price": 8.09,
       "changePct": 10.068027,
       "heat": 72834,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "算力租赁+重组推进+麻纺+湖南国资"
     },
     {
       "rank": 65,
@@ -774,7 +800,9 @@
       "price": 1.67,
       "changePct": 9.868421,
       "heat": 66849,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "聘任会计师事务所+汽车整车+高管增持+A0车型海外"
     },
     {
       "rank": 78,
@@ -824,7 +852,9 @@
       "price": 9.31,
       "changePct": 10.047281,
       "heat": 64255,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "6G预研+滤波器+卫星通信"
     },
     {
       "rank": 83,
@@ -944,7 +974,9 @@
       "price": 17.34,
       "changePct": 10.025381,
       "heat": 57146,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "服务器电源+锯切龙头+商业航天"
     },
     {
       "rank": 95,
@@ -994,7 +1026,9 @@
       "price": 5.05,
       "changePct": 10.021786,
       "heat": 54365,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "氯化铵涨价+联碱+钠电池正极材料+湖北国资"
     },
     {
       "rank": 100,

@@ -2,8 +2,8 @@
   "id": "2026-11-26_12-00",
   "sheetName": "2026-11-26_12-00",
   "capturedAt": "2026-11-26 12:00",
-  "capturedAtIso": "2026-11-26T04:00:20.941Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-26T04:00:18.650Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": 16.17,
       "changePct": 10,
       "heat": 908530,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "冰雪工程+数据中心液冷+船舶制冷+股权受让"
     },
     {
       "rank": 3,
@@ -34,7 +36,9 @@
       "price": 4.75,
       "changePct": 9.447005,
       "heat": 862386,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天4板",
+      "reason": "海洋养殖+大健康+董事会换届+“羊”字辈"
     },
     {
       "rank": 4,
@@ -74,7 +78,9 @@
       "price": 3.96,
       "changePct": 10,
       "heat": 545122,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "11天7板",
+      "reason": "海参+水产养殖+预制菜"
     },
     {
       "rank": 8,
@@ -84,7 +90,9 @@
       "price": 14.47,
       "changePct": 10.038023,
       "heat": 512976,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "甲醇+风电项目+河北国资"
     },
     {
       "rank": 9,
@@ -94,7 +102,9 @@
       "price": 9,
       "changePct": 7.784431,
       "heat": 461920,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天4板",
+      "reason": "百货零售+首发经济+杭州国资"
     },
     {
       "rank": 10,
@@ -104,7 +114,9 @@
       "price": 8.43,
       "changePct": 10.052219,
       "heat": 450712,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天2板",
+      "reason": "太空算力+商业航天+特种防伪环保纸"
     },
     {
       "rank": 11,
@@ -114,7 +126,9 @@
       "price": 20.46,
       "changePct": 10,
       "heat": 437291,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "5天5板",
+      "reason": "工业机器人+柔性自动化装备"
     },
     {
       "rank": 12,
@@ -124,7 +138,9 @@
       "price": 4.07,
       "changePct": 7.671958,
       "heat": 429383,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "光模块+竹浆纸+福建国资"
     },
     {
       "rank": 13,
@@ -214,7 +230,9 @@
       "price": 21.96,
       "changePct": 10.02004,
       "heat": 267283,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天3板",
+      "reason": "机器人轴承+湖北国资+“羊”字辈"
     },
     {
       "rank": 22,
@@ -234,7 +252,9 @@
       "price": 2.87,
       "changePct": 9.961686,
       "heat": 239916,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "8天6板",
+      "reason": "先进光源+边缘AI算力+智慧建筑"
     },
     {
       "rank": 24,
@@ -254,7 +274,9 @@
       "price": 33.66,
       "changePct": 4.307406,
       "heat": 210480,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "8天7板",
+      "reason": "光刻胶配套+电子化学品+半导体附属装备"
     },
     {
       "rank": 26,
@@ -294,7 +316,9 @@
       "price": 8.69,
       "changePct": 10,
       "heat": 189645,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "航空航天零部件+军工+机器人概念+粉磨装备"
     },
     {
       "rank": 30,
@@ -314,7 +338,9 @@
       "price": 7.05,
       "changePct": 9.984399,
       "heat": 185498,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "算力租赁+数据中心+股权激励"
     },
     {
       "rank": 32,
@@ -384,7 +410,9 @@
       "price": 13.88,
       "changePct": 9.984152,
       "heat": 157593,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "华为昇腾+算力+词元工厂+AI应用"
     },
     {
       "rank": 39,
@@ -394,7 +422,9 @@
       "price": 3.1,
       "changePct": 9.929078,
       "heat": 157308,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "百货零售+罗森便利+剥离亏损主体"
     },
     {
       "rank": 40,
@@ -484,7 +514,9 @@
       "price": 8.4,
       "changePct": 9.947644,
       "heat": 137341,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "卫星互联网+6G试点+高速铜缆"
     },
     {
       "rank": 49,
@@ -524,7 +556,9 @@
       "price": 7.81,
       "changePct": 10,
       "heat": 129445,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "摘帽+医药制造+流感+中成药"
     },
     {
       "rank": 53,
@@ -544,7 +578,9 @@
       "price": 4.71,
       "changePct": 10.046729,
       "heat": 122571,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "复牌+免税资产整合+免税零售"
     },
     {
       "rank": 55,
@@ -584,7 +620,9 @@
       "price": 14.52,
       "changePct": 10,
       "heat": 116238,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "PCB+高多层HDI+AI算力"
     },
     {
       "rank": 59,
@@ -604,7 +642,9 @@
       "price": 11.29,
       "changePct": 10.038986,
       "heat": 115032,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "石英晶体元器件+碳酸锂"
     },
     {
       "rank": 61,
@@ -614,7 +654,9 @@
       "price": 3.45,
       "changePct": 6.811146,
       "heat": 112154,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "尿素+甲醇+煤化工"
     },
     {
       "rank": 62,
@@ -624,7 +666,9 @@
       "price": 1.01,
       "changePct": 9.782609,
       "heat": 109373,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "要约收购+复牌"
     },
     {
       "rank": 63,
@@ -714,7 +758,9 @@
       "price": 9.41,
       "changePct": 10.05848,
       "heat": 97050,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "粮油龙头+湖南国资"
     },
     {
       "rank": 72,
@@ -794,7 +840,9 @@
       "price": 25.48,
       "changePct": 10.017271,
       "heat": 88985,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "半导体装备+玻璃基封装+光伏设备+股份回购"
     },
     {
       "rank": 80,
@@ -934,7 +982,9 @@
       "price": 12.62,
       "changePct": 10.026155,
       "heat": 77474,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "冰雪产业+氦气压缩机+数据中心制冷+商业航天"
     },
     {
       "rank": 94,

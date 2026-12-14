@@ -2,8 +2,8 @@
   "id": "2026-12-01_05-00",
   "sheetName": "2026-12-01_05-00",
   "capturedAt": "2026-12-01 05:00",
-  "capturedAtIso": "2026-11-30T21:00:21.256Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-30T21:00:07.862Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -34,7 +34,9 @@
       "price": 16.8,
       "changePct": 10.019646,
       "heat": 86927,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "华为昇腾+算力+词元工厂"
     },
     {
       "rank": 4,
@@ -94,7 +96,9 @@
       "price": 25.37,
       "changePct": 10.017346,
       "heat": 50806,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "华为昇腾+算力+机器人"
     },
     {
       "rank": 10,
@@ -114,7 +118,9 @@
       "price": 8.54,
       "changePct": 10.051546,
       "heat": 41922,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天5板",
+      "reason": "算力租赁+数据中心+华为昇腾+股权激励"
     },
     {
       "rank": 12,
@@ -314,7 +320,9 @@
       "price": 22.04,
       "changePct": -2.304965,
       "heat": 22981,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高性能HDI扩产+6G印制板"
     },
     {
       "rank": 32,
@@ -614,7 +622,9 @@
       "price": 95.76,
       "changePct": 10.005744,
       "heat": 15175,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "光模块+CPO+知识产权许可"
     },
     {
       "rank": 62,

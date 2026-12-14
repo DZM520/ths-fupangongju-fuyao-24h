@@ -2,8 +2,8 @@
   "id": "2026-12-07_20-00",
   "sheetName": "2026-12-07_20-00",
   "capturedAt": "2026-12-07 20:00",
-  "capturedAtIso": "2026-12-07T12:00:30.506Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-07T12:00:01.016Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,10 @@
       "price": 9.26,
       "changePct": 7.674419,
       "heat": 1168112,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 1,
+      "emRankChange": 0,
+      "emHisChange": 1
     },
     {
       "rank": 2,
@@ -24,7 +27,10 @@
       "price": 28.49,
       "changePct": 3.6,
       "heat": 1074790,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 2,
+      "emRankChange": 0,
+      "emHisChange": 1
     },
     {
       "rank": 3,
@@ -34,7 +40,10 @@
       "price": 23.72,
       "changePct": -1.942952,
       "heat": 943923,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 3,
+      "emRankChange": 0,
+      "emHisChange": 5
     },
     {
       "rank": 4,
@@ -44,7 +53,10 @@
       "price": 14.55,
       "changePct": 2.681722,
       "heat": 889170,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 5,
+      "emRankChange": 0,
+      "emHisChange": -4
     },
     {
       "rank": 5,
@@ -54,7 +66,10 @@
       "price": 5.31,
       "changePct": 8.14664,
       "heat": 779072,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 6,
+      "emRankChange": 0,
+      "emHisChange": 11
     },
     {
       "rank": 6,
@@ -64,7 +79,10 @@
       "price": 36.3,
       "changePct": 1.966292,
       "heat": 707545,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 8,
+      "emRankChange": 0,
+      "emHisChange": 43
     },
     {
       "rank": 7,
@@ -75,6 +93,10 @@
       "changePct": 10.011249,
       "heat": 585779,
       "exchange": "深",
+      "emRank": 4,
+      "emRankChange": 0,
+      "emHisChange": 27,
+      "boardType": "7天5板",
       "reason": "华为昇腾+存储芯片+AI算力"
     },
     {
@@ -85,7 +107,10 @@
       "price": 33,
       "changePct": 1.97775,
       "heat": 561633,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 11,
+      "emRankChange": 0,
+      "emHisChange": 2
     },
     {
       "rank": 9,
@@ -95,7 +120,10 @@
       "price": 8.1,
       "changePct": 5.606258,
       "heat": 372828,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 50,
+      "emRankChange": 0,
+      "emHisChange": 6
     },
     {
       "rank": 10,
@@ -105,7 +133,10 @@
       "price": 16.31,
       "changePct": -9.988962,
       "heat": 366470,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 29,
+      "emRankChange": -1,
+      "emHisChange": 34
     },
     {
       "rank": 11,
@@ -116,6 +147,10 @@
       "changePct": 10.075567,
       "heat": 316924,
       "exchange": "深",
+      "emRank": 7,
+      "emRankChange": 0,
+      "emHisChange": -1,
+      "boardType": "4天4板",
       "reason": "显示面板+华为概念+诉讼执行和解+福建国资"
     },
     {
@@ -126,7 +161,10 @@
       "price": 7.99,
       "changePct": 8.707483,
       "heat": 311891,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 18,
+      "emRankChange": 0,
+      "emHisChange": 26
     },
     {
       "rank": 13,
@@ -136,7 +174,10 @@
       "price": 29.3,
       "changePct": 2.055033,
       "heat": 309427,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 39,
+      "emRankChange": 0,
+      "emHisChange": -19
     },
     {
       "rank": 14,
@@ -146,7 +187,10 @@
       "price": 13.45,
       "changePct": -2.323893,
       "heat": 308134,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 34,
+      "emRankChange": 0,
+      "emHisChange": -18
     },
     {
       "rank": 15,
@@ -156,7 +200,10 @@
       "price": 11.62,
       "changePct": -9.992254,
       "heat": 306468,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 20,
+      "emRankChange": 0,
+      "emHisChange": 58
     },
     {
       "rank": 16,
@@ -166,7 +213,10 @@
       "price": 6.71,
       "changePct": -10.053619,
       "heat": 261417,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 33,
+      "emRankChange": -2,
+      "emHisChange": -12
     },
     {
       "rank": 17,
@@ -177,6 +227,10 @@
       "changePct": 10.03861,
       "heat": 241320,
       "exchange": "深",
+      "emRank": 9,
+      "emRankChange": 0,
+      "emHisChange": 356,
+      "boardType": "首板",
       "reason": "脑机接口+脑电大模型+睡眠仪"
     },
     {
@@ -187,7 +241,10 @@
       "price": 72.85,
       "changePct": -9.592951,
       "heat": 234644,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 22,
+      "emRankChange": 0,
+      "emHisChange": 60
     },
     {
       "rank": 19,
@@ -197,7 +254,10 @@
       "price": 4.22,
       "changePct": -8.061002,
       "heat": 230957,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 35,
+      "emRankChange": 0,
+      "emHisChange": -8
     },
     {
       "rank": 20,
@@ -208,6 +268,10 @@
       "changePct": 10,
       "heat": 227134,
       "exchange": "深",
+      "emRank": 10,
+      "emRankChange": 0,
+      "emHisChange": -5,
+      "boardType": "3天3板",
       "reason": "量子科技+华为昇腾+银行核心系统+AI应用"
     },
     {
@@ -218,7 +282,10 @@
       "price": 8.34,
       "changePct": 4.11985,
       "heat": 221351,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 49,
+      "emRankChange": 0,
+      "emHisChange": -39
     },
     {
       "rank": 22,
@@ -228,7 +295,10 @@
       "price": 10.89,
       "changePct": 7.608696,
       "heat": 219034,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 14,
+      "emRankChange": 0,
+      "emHisChange": 20
     },
     {
       "rank": 23,
@@ -239,6 +309,10 @@
       "changePct": 10.015488,
       "heat": 214727,
       "exchange": "沪",
+      "emRank": 12,
+      "emRankChange": 0,
+      "emHisChange": -8,
+      "boardType": "6天5板",
       "reason": "抗量子密码+AI安全+商用密码"
     },
     {
@@ -250,6 +324,10 @@
       "changePct": 9.994086,
       "heat": 210421,
       "exchange": "深",
+      "emRank": 13,
+      "emRankChange": 0,
+      "emHisChange": -6,
+      "boardType": "6天4板",
       "reason": "后量子密码+量子数据专线+央企背景"
     },
     {
@@ -260,7 +338,10 @@
       "price": 285.05,
       "changePct": 4.57864,
       "heat": 210291,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 60,
+      "emRankChange": 0,
+      "emHisChange": -18
     },
     {
       "rank": 26,
@@ -270,7 +351,10 @@
       "price": 12.87,
       "changePct": -10,
       "heat": 209434,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 62,
+      "emRankChange": 0,
+      "emHisChange": 26
     },
     {
       "rank": 27,
@@ -281,6 +365,10 @@
       "changePct": 10.012755,
       "heat": 194065,
       "exchange": "深",
+      "emRank": 15,
+      "emRankChange": 0,
+      "emHisChange": 297,
+      "boardType": "首板",
       "reason": "脑机接口+医疗服务+康复训练"
     },
     {
@@ -291,7 +379,10 @@
       "price": 180.63,
       "changePct": -8.076336,
       "heat": 192047,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 21,
+      "emRankChange": 0,
+      "emHisChange": 64
     },
     {
       "rank": 29,
@@ -301,7 +392,10 @@
       "price": 409.6,
       "changePct": -6.909091,
       "heat": 191545,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 23,
+      "emRankChange": 0,
+      "emHisChange": 41
     },
     {
       "rank": 30,
@@ -311,7 +405,10 @@
       "price": 72.02,
       "changePct": 2.651083,
       "heat": 182595,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 83,
+      "emRankChange": 0,
+      "emHisChange": 3
     },
     {
       "rank": 31,
@@ -321,7 +418,10 @@
       "price": 8.72,
       "changePct": 0.345224,
       "heat": 179752,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 59,
+      "emRankChange": 0,
+      "emHisChange": -44
     },
     {
       "rank": 32,
@@ -331,7 +431,10 @@
       "price": 6.21,
       "changePct": -2.511774,
       "heat": 171233,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 91,
+      "emRankChange": -1,
+      "emHisChange": -39
     },
     {
       "rank": 33,
@@ -341,7 +444,10 @@
       "price": 24.98,
       "changePct": 4.387798,
       "heat": 160317,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 66,
+      "emRankChange": 0,
+      "emHisChange": 188
     },
     {
       "rank": 34,
@@ -351,7 +457,10 @@
       "price": 25.71,
       "changePct": 0.50821,
       "heat": 158133,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 35,
@@ -361,7 +470,10 @@
       "price": 22.12,
       "changePct": 2.265372,
       "heat": 151647,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 71,
+      "emRankChange": 0,
+      "emHisChange": -57
     },
     {
       "rank": 36,
@@ -371,7 +483,10 @@
       "price": 106.5,
       "changePct": -4.910714,
       "heat": 151190,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 100,
+      "emRankChange": 0,
+      "emHisChange": -40
     },
     {
       "rank": 37,
@@ -381,7 +496,10 @@
       "price": 3.3,
       "changePct": 1.538462,
       "heat": 150758,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 38,
@@ -392,6 +510,10 @@
       "changePct": 9.960159,
       "heat": 149555,
       "exchange": "深",
+      "emRank": 19,
+      "emRankChange": 0,
+      "emHisChange": -8,
+      "boardType": "2天2板",
       "reason": "量子科技+洗衣机新品+国企改革"
     },
     {
@@ -403,6 +525,10 @@
       "changePct": 9.985836,
       "heat": 149306,
       "exchange": "沪",
+      "emRank": 27,
+      "emRankChange": 0,
+      "emHisChange": 417,
+      "boardType": "首板",
       "reason": "算力+数据中心交换机+股份回购"
     },
     {
@@ -413,7 +539,10 @@
       "price": 18.2,
       "changePct": 7.438017,
       "heat": 147880,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 32,
+      "emRankChange": -2,
+      "emHisChange": 35
     },
     {
       "rank": 41,
@@ -423,7 +552,10 @@
       "price": 8.59,
       "changePct": -9.292503,
       "heat": 145137,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 95,
+      "emRankChange": 0,
+      "emHisChange": -19
     },
     {
       "rank": 42,
@@ -433,7 +565,10 @@
       "price": 8.09,
       "changePct": -10.011123,
       "heat": 144261,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 43,
@@ -443,7 +578,10 @@
       "price": 16.19,
       "changePct": 4.857513,
       "heat": 142903,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 70,
+      "emRankChange": 0,
+      "emHisChange": 29
     },
     {
       "rank": 44,
@@ -453,7 +591,10 @@
       "price": 15.88,
       "changePct": -4.853206,
       "heat": 135131,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 45,
@@ -463,7 +604,10 @@
       "price": 15.22,
       "changePct": 6.062718,
       "heat": 133432,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 24,
+      "emRankChange": 0,
+      "emHisChange": 22
     },
     {
       "rank": 46,
@@ -473,7 +617,10 @@
       "price": 5.15,
       "changePct": -1.717557,
       "heat": 132778,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 54,
+      "emRankChange": 0,
+      "emHisChange": 16
     },
     {
       "rank": 47,
@@ -483,7 +630,10 @@
       "price": 39.99,
       "changePct": -5.683962,
       "heat": 132387,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 94,
+      "emRankChange": 0,
+      "emHisChange": -45
     },
     {
       "rank": 48,
@@ -493,7 +643,10 @@
       "price": 9.26,
       "changePct": -10.009718,
       "heat": 129652,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 49,
@@ -503,7 +656,10 @@
       "price": 9.38,
       "changePct": 5.274972,
       "heat": 128436,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 98,
+      "emRankChange": 0,
+      "emHisChange": -66
     },
     {
       "rank": 50,
@@ -513,7 +669,10 @@
       "price": 41.59,
       "changePct": -0.549976,
       "heat": 127996,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 51,
@@ -524,6 +683,10 @@
       "changePct": 10.06865,
       "heat": 127597,
       "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null,
+      "boardType": "首板",
       "reason": "脑机接口+医疗服务+国资控股+“羊”字辈"
     },
     {
@@ -534,7 +697,10 @@
       "price": 26.92,
       "changePct": -0.517369,
       "heat": 125296,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 53,
@@ -545,6 +711,10 @@
       "changePct": 10.07371,
       "heat": 123034,
       "exchange": "深",
+      "emRank": 37,
+      "emRankChange": 0,
+      "emHisChange": 52,
+      "boardType": "首板",
       "reason": "铟靶新材+7N高纯铟+小金属"
     },
     {
@@ -555,7 +725,10 @@
       "price": 19.52,
       "changePct": -8.656996,
       "heat": 122186,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 99,
+      "emRankChange": 0,
+      "emHisChange": 30
     },
     {
       "rank": 55,
@@ -566,6 +739,10 @@
       "changePct": 9.927361,
       "heat": 120245,
       "exchange": "深",
+      "emRank": 45,
+      "emRankChange": 0,
+      "emHisChange": 158,
+      "boardType": "首板",
       "reason": "液冷铝材+光伏边框+机器人布局+三季报扭亏"
     },
     {
@@ -576,7 +753,10 @@
       "price": 4.76,
       "changePct": 3.478261,
       "heat": 118423,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 44,
+      "emRankChange": 0,
+      "emHisChange": -35
     },
     {
       "rank": 57,
@@ -586,7 +766,10 @@
       "price": 39,
       "changePct": -0.763359,
       "heat": 117765,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 67,
+      "emRankChange": 0,
+      "emHisChange": -1
     },
     {
       "rank": 58,
@@ -596,7 +779,10 @@
       "price": 9.44,
       "changePct": -7.632094,
       "heat": 114702,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 59,
@@ -606,7 +792,10 @@
       "price": 135.31,
       "changePct": 0.662104,
       "heat": 114450,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 60,
@@ -616,7 +805,10 @@
       "price": 4.14,
       "changePct": -3.72093,
       "heat": 113716,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 61,
@@ -626,7 +818,10 @@
       "price": 132.06,
       "changePct": -5.805991,
       "heat": 113061,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 97,
+      "emRankChange": 0,
+      "emHisChange": 48
     },
     {
       "rank": 62,
@@ -636,7 +831,10 @@
       "price": 22.13,
       "changePct": -10.004067,
       "heat": 111257,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 63,
@@ -646,7 +844,10 @@
       "price": 56.86,
       "changePct": -2.803419,
       "heat": 110901,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 64,
@@ -656,7 +857,10 @@
       "price": 28.28,
       "changePct": -9.993635,
       "heat": 109080,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 65,
+      "emRankChange": 0,
+      "emHisChange": -53
     },
     {
       "rank": 65,
@@ -666,7 +870,10 @@
       "price": 10.78,
       "changePct": 2.862595,
       "heat": 107893,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 66,
@@ -676,7 +883,10 @@
       "price": 46.7,
       "changePct": 2.637363,
       "heat": 105030,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 67,
@@ -686,7 +896,10 @@
       "price": 2.83,
       "changePct": -9.584665,
       "heat": 104430,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 43,
+      "emRankChange": 0,
+      "emHisChange": 32
     },
     {
       "rank": 68,
@@ -696,7 +909,10 @@
       "price": 700.99,
       "changePct": -1.126971,
       "heat": 103797,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 69,
@@ -707,6 +923,10 @@
       "changePct": 9.859155,
       "heat": 100904,
       "exchange": "深",
+      "emRank": 52,
+      "emRankChange": 0,
+      "emHisChange": 143,
+      "boardType": "5天3板",
       "reason": "量子科技+信息安全+光伏组件"
     },
     {
@@ -717,7 +937,10 @@
       "price": 16.52,
       "changePct": -9.972752,
       "heat": 100166,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 71,
@@ -727,7 +950,10 @@
       "price": 2.98,
       "changePct": -9.969789,
       "heat": 99579,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 72,
@@ -737,7 +963,10 @@
       "price": 37.64,
       "changePct": -5.876469,
       "heat": 99488,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 73,
@@ -747,7 +976,10 @@
       "price": 2.06,
       "changePct": -7.623318,
       "heat": 98776,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 74,
@@ -757,7 +989,10 @@
       "price": 220.96,
       "changePct": -1.708185,
       "heat": 98204,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 75,
@@ -767,7 +1002,10 @@
       "price": 10.77,
       "changePct": 5.278592,
       "heat": 96632,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 47,
+      "emRankChange": 0,
+      "emHisChange": -7
     },
     {
       "rank": 76,
@@ -777,7 +1015,10 @@
       "price": 28.5,
       "changePct": -10.009473,
       "heat": 95021,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 77,
@@ -787,7 +1028,10 @@
       "price": 9.05,
       "changePct": -1.200873,
       "heat": 94490,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 78,
@@ -797,7 +1041,10 @@
       "price": 218.5,
       "changePct": -5.77429,
       "heat": 94145,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 79,
@@ -807,7 +1054,10 @@
       "price": 6.49,
       "changePct": 1.88383,
       "heat": 92804,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 80,
@@ -817,7 +1067,10 @@
       "price": 77.33,
       "changePct": -9.997672,
       "heat": 90405,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 81,
@@ -827,7 +1080,10 @@
       "price": 19.19,
       "changePct": -4.384654,
       "heat": 90376,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 82,
@@ -838,6 +1094,10 @@
       "changePct": 9.99001,
       "heat": 90086,
       "exchange": "沪",
+      "emRank": 17,
+      "emRankChange": 0,
+      "emHisChange": 1309,
+      "boardType": "首板",
       "reason": "中高档黄酒+兰亭+酿酒"
     },
     {
@@ -848,7 +1108,10 @@
       "price": 38.28,
       "changePct": -7.289901,
       "heat": 89391,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 63,
+      "emRankChange": 0,
+      "emHisChange": 155
     },
     {
       "rank": 84,
@@ -858,7 +1121,10 @@
       "price": 5.48,
       "changePct": -10.01642,
       "heat": 89142,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 85,
@@ -868,7 +1134,10 @@
       "price": 18.92,
       "changePct": 7.744875,
       "heat": 87251,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 82,
+      "emRankChange": 0,
+      "emHisChange": 5
     },
     {
       "rank": 86,
@@ -878,7 +1147,10 @@
       "price": 77.98,
       "changePct": -8.431188,
       "heat": 87243,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 87,
@@ -888,7 +1160,10 @@
       "price": 14.02,
       "changePct": 5.334335,
       "heat": 86723,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": 56,
+      "emRankChange": 0,
+      "emHisChange": -26
     },
     {
       "rank": 88,
@@ -898,7 +1173,10 @@
       "price": 4.4,
       "changePct": -1.785714,
       "heat": 86617,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 89,
@@ -908,7 +1186,10 @@
       "price": 79.08,
       "changePct": -1.051051,
       "heat": 85076,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 90,
@@ -919,6 +1200,10 @@
       "changePct": 10.05291,
       "heat": 84736,
       "exchange": "深",
+      "emRank": 31,
+      "emRankChange": 1,
+      "emHisChange": 546,
+      "boardType": "4天2板",
       "reason": "中华老字号+中餐申遗+国企改革"
     },
     {
@@ -929,7 +1214,10 @@
       "price": 3.52,
       "changePct": -9.974425,
       "heat": 83451,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 92,
@@ -939,7 +1227,10 @@
       "price": 42.03,
       "changePct": 0.912365,
       "heat": 83128,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 93,
@@ -949,7 +1240,10 @@
       "price": 6.35,
       "changePct": 2.750809,
       "heat": 82849,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 57,
+      "emRankChange": 0,
+      "emHisChange": -21
     },
     {
       "rank": 94,
@@ -959,7 +1253,10 @@
       "price": 30.06,
       "changePct": -6.587943,
       "heat": 81196,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 95,
@@ -969,7 +1266,10 @@
       "price": 14.29,
       "changePct": -10.012594,
       "heat": 80651,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 96,
@@ -979,7 +1279,10 @@
       "price": 7.5,
       "changePct": -9.42029,
       "heat": 80059,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": 96,
+      "emRankChange": 0,
+      "emHisChange": -73
     },
     {
       "rank": 97,
@@ -989,7 +1292,10 @@
       "price": 17.63,
       "changePct": 3.40176,
       "heat": 79489,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 98,
@@ -999,7 +1305,10 @@
       "price": 6.04,
       "changePct": -9.985097,
       "heat": 79360,
-      "exchange": "深"
+      "exchange": "深",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 99,
@@ -1009,7 +1318,10 @@
       "price": 61.5,
       "changePct": 4.449728,
       "heat": 79018,
-      "exchange": "沪"
+      "exchange": "沪",
+      "emRank": null,
+      "emRankChange": null,
+      "emHisChange": null
     },
     {
       "rank": 100,
@@ -1020,13 +1332,536 @@
       "changePct": 10.030628,
       "heat": 78553,
       "exchange": "沪",
+      "emRank": 42,
+      "emRankChange": 0,
+      "emHisChange": -23,
+      "boardType": "2天2板",
       "reason": "量子科技+智慧水务+股份回购"
     }
   ],
   "emMeta": {
     "at": "2026-12-07 20:00",
-    "count": 0,
-    "error": "fetch failed"
+    "count": 100,
+    "error": null
   },
-  "emExtra": []
+  "emExtra": [
+    {
+      "ticker": "603919",
+      "thscode": "603919.SH",
+      "name": "金徽酒",
+      "price": 18.92,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 16,
+      "emRankChange": 0,
+      "emHisChange": 22,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "000002",
+      "thscode": "000002.SZ",
+      "name": "万  科Ａ",
+      "price": 3.06,
+      "changePct": 6.62,
+      "heat": null,
+      "rank": null,
+      "emRank": 25,
+      "emRankChange": 0,
+      "emHisChange": 354,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "600519",
+      "thscode": "600519.SH",
+      "name": "贵州茅台",
+      "price": 1532.88,
+      "changePct": 1.31,
+      "heat": null,
+      "rank": null,
+      "emRank": 26,
+      "emRankChange": 0,
+      "emHisChange": 7,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "600059",
+      "thscode": "600059.SH",
+      "name": "古越龙山",
+      "price": 8.64,
+      "changePct": 10.06,
+      "heat": null,
+      "rank": null,
+      "emRank": 30,
+      "emRankChange": 1,
+      "emHisChange": 1710,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "600280",
+      "thscode": "600280.SH",
+      "name": "中央商场",
+      "price": 3.18,
+      "changePct": 10.03,
+      "heat": null,
+      "rank": null,
+      "emRank": 36,
+      "emRankChange": 0,
+      "emHisChange": 331,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "300059",
+      "thscode": "300059.SZ",
+      "name": "东方财富",
+      "price": 18.24,
+      "changePct": 0.88,
+      "heat": null,
+      "rank": null,
+      "emRank": 38,
+      "emRankChange": 0,
+      "emHisChange": 7,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "600809",
+      "thscode": "600809.SH",
+      "name": "山西汾酒",
+      "price": 159.83,
+      "changePct": 8.54,
+      "heat": null,
+      "rank": null,
+      "emRank": 40,
+      "emRankChange": 0,
+      "emHisChange": 64,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "002568",
+      "thscode": "002568.SZ",
+      "name": "百润股份",
+      "price": 18.92,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 41,
+      "emRankChange": 0,
+      "emHisChange": 937,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "002855",
+      "thscode": "002855.SZ",
+      "name": "捷荣技术",
+      "price": 13.11,
+      "changePct": 9.98,
+      "heat": null,
+      "rank": null,
+      "emRank": 46,
+      "emRankChange": 0,
+      "emHisChange": -24,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "601778",
+      "thscode": "601778.SH",
+      "name": "晶科科技",
+      "price": 2.96,
+      "changePct": 10.04,
+      "heat": null,
+      "rank": null,
+      "emRank": 48,
+      "emRankChange": 0,
+      "emHisChange": 1611,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "000858",
+      "thscode": "000858.SZ",
+      "name": "五 粮 液",
+      "price": 76.84,
+      "changePct": 3.2,
+      "heat": null,
+      "rank": null,
+      "emRank": 51,
+      "emRankChange": 0,
+      "emHisChange": 115,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "603708",
+      "thscode": "603708.SH",
+      "name": "家家悦",
+      "price": 11.06,
+      "changePct": 10.05,
+      "heat": null,
+      "rank": null,
+      "emRank": 53,
+      "emRankChange": 0,
+      "emHisChange": 269,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "300741",
+      "thscode": "300741.SZ",
+      "name": "华宝股份",
+      "price": 19.55,
+      "changePct": 20.01,
+      "heat": null,
+      "rank": null,
+      "emRank": 55,
+      "emRankChange": 1,
+      "emHisChange": 1251,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "000560",
+      "thscode": "000560.SZ",
+      "name": "我爱我家",
+      "price": 2.65,
+      "changePct": 5.16,
+      "heat": null,
+      "rank": null,
+      "emRank": 58,
+      "emRankChange": 0,
+      "emHisChange": 669,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "002900",
+      "thscode": "002900.SZ",
+      "name": "哈三联",
+      "price": 11.76,
+      "changePct": 10.01,
+      "heat": null,
+      "rank": null,
+      "emRank": 61,
+      "emRankChange": 0,
+      "emHisChange": 113,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "600887",
+      "thscode": "600887.SH",
+      "name": "伊利股份",
+      "price": 34.95,
+      "changePct": 4.67,
+      "heat": null,
+      "rank": null,
+      "emRank": 64,
+      "emRankChange": 0,
+      "emHisChange": 114,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "001255",
+      "thscode": "001255.SZ",
+      "name": "博菲电气",
+      "price": 28.06,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 68,
+      "emRankChange": 0,
+      "emHisChange": -20,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "002990",
+      "thscode": "002990.SZ",
+      "name": "盛视科技",
+      "price": 36.66,
+      "changePct": 9.99,
+      "heat": null,
+      "rank": null,
+      "emRank": 69,
+      "emRankChange": 0,
+      "emHisChange": 410,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "301311",
+      "thscode": "301311.SZ",
+      "name": "昆船智能",
+      "price": 20.2,
+      "changePct": 20.02,
+      "heat": null,
+      "rank": null,
+      "emRank": 72,
+      "emRankChange": 0,
+      "emHisChange": 485,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "603610",
+      "thscode": "603610.SH",
+      "name": "麒盛科技",
+      "price": 9.91,
+      "changePct": 9.99,
+      "heat": null,
+      "rank": null,
+      "emRank": 73,
+      "emRankChange": 1,
+      "emHisChange": 3829,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "002713",
+      "thscode": "002713.SZ",
+      "name": "东易日盛",
+      "price": 7.99,
+      "changePct": 10.06,
+      "heat": null,
+      "rank": null,
+      "emRank": 74,
+      "emRankChange": 0,
+      "emHisChange": 417,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "603112",
+      "thscode": "603112.SH",
+      "name": "华翔股份",
+      "price": 17.44,
+      "changePct": 10.03,
+      "heat": null,
+      "rank": null,
+      "emRank": 75,
+      "emRankChange": 0,
+      "emHisChange": 224,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "002161",
+      "thscode": "002161.SZ",
+      "name": "远 望 谷",
+      "price": 5.06,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 76,
+      "emRankChange": 0,
+      "emHisChange": 2907,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "600983",
+      "thscode": "600983.SH",
+      "name": "惠而浦",
+      "price": 9.14,
+      "changePct": 9.99,
+      "heat": null,
+      "rank": null,
+      "emRank": 77,
+      "emRankChange": 0,
+      "emHisChange": 1604,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "000786",
+      "thscode": "000786.SZ",
+      "name": "北新建材",
+      "price": 16.24,
+      "changePct": 10.03,
+      "heat": null,
+      "rank": null,
+      "emRank": 78,
+      "emRankChange": 1,
+      "emHisChange": 2244,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "003029",
+      "thscode": "003029.SZ",
+      "name": "吉大正元",
+      "price": 21.89,
+      "changePct": 0.05,
+      "heat": null,
+      "rank": null,
+      "emRank": 79,
+      "emRankChange": -1,
+      "emHisChange": -50,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "603838",
+      "thscode": "603838.SH",
+      "name": "四通股份",
+      "price": 14.15,
+      "changePct": 10.03,
+      "heat": null,
+      "rank": null,
+      "emRank": 80,
+      "emRankChange": 0,
+      "emHisChange": -25,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "300050",
+      "thscode": "300050.SZ",
+      "name": "世纪鼎利",
+      "price": 5.83,
+      "changePct": 19.96,
+      "heat": null,
+      "rank": null,
+      "emRank": 81,
+      "emRankChange": 0,
+      "emHisChange": 3077,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "002272",
+      "thscode": "002272.SZ",
+      "name": "川润股份",
+      "price": 13.03,
+      "changePct": 5.42,
+      "heat": null,
+      "rank": null,
+      "emRank": 84,
+      "emRankChange": 0,
+      "emHisChange": 120,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "605338",
+      "thscode": "605338.SH",
+      "name": "巴比食品",
+      "price": 22.79,
+      "changePct": 9.99,
+      "heat": null,
+      "rank": null,
+      "emRank": 85,
+      "emRankChange": 0,
+      "emHisChange": 1784,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "003010",
+      "thscode": "003010.SZ",
+      "name": "若羽臣",
+      "price": 29.32,
+      "changePct": 10.02,
+      "heat": null,
+      "rank": null,
+      "emRank": 86,
+      "emRankChange": 0,
+      "emHisChange": 1422,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "002372",
+      "thscode": "002372.SZ",
+      "name": "伟星新材",
+      "price": 8.65,
+      "changePct": 10.05,
+      "heat": null,
+      "rank": null,
+      "emRank": 87,
+      "emRankChange": 0,
+      "emHisChange": 2709,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "000890",
+      "thscode": "000890.SZ",
+      "name": "法尔胜",
+      "price": 5.39,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 88,
+      "emRankChange": 0,
+      "emHisChange": 3092,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "600235",
+      "thscode": "600235.SH",
+      "name": "民丰特纸",
+      "price": 5.67,
+      "changePct": 10.1,
+      "heat": null,
+      "rank": null,
+      "emRank": 89,
+      "emRankChange": 0,
+      "emHisChange": 4121,
+      "exchange": "沪",
+      "from": "em"
+    },
+    {
+      "ticker": "003005",
+      "thscode": "003005.SZ",
+      "name": "竞业达",
+      "price": 13.2,
+      "changePct": 10,
+      "heat": null,
+      "rank": null,
+      "emRank": 90,
+      "emRankChange": 1,
+      "emHisChange": 1527,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "300750",
+      "thscode": "300750.SZ",
+      "name": "宁德时代",
+      "price": 205.8,
+      "changePct": 0.38,
+      "heat": null,
+      "rank": null,
+      "emRank": 92,
+      "emRankChange": 0,
+      "emHisChange": 21,
+      "exchange": "深",
+      "from": "em"
+    },
+    {
+      "ticker": "300946",
+      "thscode": "300946.SZ",
+      "name": "恒而达",
+      "price": 38.87,
+      "changePct": 20.01,
+      "heat": null,
+      "rank": null,
+      "emRank": 93,
+      "emRankChange": 0,
+      "emHisChange": 1597,
+      "exchange": "深",
+      "from": "em"
+    }
+  ]
 }

@@ -2,8 +2,8 @@
   "id": "2026-11-19_09-00",
   "sheetName": "2026-11-19_09-00",
   "capturedAt": "2026-11-19 09:00",
-  "capturedAtIso": "2026-11-19T01:00:30.199Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-19T01:00:01.331Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": null,
       "changePct": null,
       "heat": 447902,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "厨房小家电+机器人投资+“羊”字辈"
     },
     {
       "rank": 3,
@@ -74,7 +76,9 @@
       "price": null,
       "changePct": null,
       "heat": 243225,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "液冷算力+华为+多媒体视讯"
     },
     {
       "rank": 8,
@@ -84,7 +88,9 @@
       "price": null,
       "changePct": null,
       "heat": 208374,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+重组推进+湖南国资"
     },
     {
       "rank": 9,
@@ -344,7 +350,9 @@
       "price": null,
       "changePct": null,
       "heat": 91941,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "边缘AI算力+先进光源+智慧建筑"
     },
     {
       "rank": 35,
@@ -414,7 +422,9 @@
       "price": null,
       "changePct": null,
       "heat": 80606,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "光刻胶+半导体附属装备+电子化学品"
     },
     {
       "rank": 42,
@@ -544,7 +554,9 @@
       "price": null,
       "changePct": null,
       "heat": 65939,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "机器人轴承+汽车轴承+湖北国资+“羊”字辈"
     },
     {
       "rank": 55,
@@ -934,7 +946,9 @@
       "price": null,
       "changePct": null,
       "heat": 45143,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "光刻机冷却+空调压缩机+上海国资"
     },
     {
       "rank": 94,
@@ -954,7 +968,9 @@
       "price": null,
       "changePct": null,
       "heat": 44565,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "股份回购+算力业务+不动产综合运营"
     },
     {
       "rank": 96,

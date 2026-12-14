@@ -2,8 +2,8 @@
   "id": "2026-11-18_09-00",
   "sheetName": "2026-11-18_09-00",
   "capturedAt": "2026-11-18 09:00",
-  "capturedAtIso": "2026-11-18T01:00:25.741Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-18T01:00:02.900Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": null,
       "changePct": null,
       "heat": 485863,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "华为昇腾+AI算力+算力服务"
     },
     {
       "rank": 2,
@@ -34,7 +36,9 @@
       "price": null,
       "changePct": null,
       "heat": 355002,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 4,
@@ -164,7 +168,9 @@
       "price": null,
       "changePct": null,
       "heat": 142592,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天5板",
+      "reason": "四足机器人+物联网+手机游戏"
     },
     {
       "rank": 17,
@@ -234,7 +240,9 @@
       "price": null,
       "changePct": null,
       "heat": 109494,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "液冷算力+华为昇腾+多媒体视讯"
     },
     {
       "rank": 24,
@@ -374,7 +382,9 @@
       "price": null,
       "changePct": null,
       "heat": 82564,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "光刻胶+半导体附属装备+电子化学品"
     },
     {
       "rank": 38,
@@ -424,7 +434,9 @@
       "price": null,
       "changePct": null,
       "heat": 73725,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "服务器电源+锯切龙头+商业航天"
     },
     {
       "rank": 43,
@@ -524,7 +536,9 @@
       "price": null,
       "changePct": null,
       "heat": 66251,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "氯化铵涨价+联碱+钠电池正极材料+湖北国资"
     },
     {
       "rank": 53,
@@ -634,7 +648,9 @@
       "price": null,
       "changePct": null,
       "heat": 59067,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "边缘AI算力+智慧建筑+建筑装饰"
     },
     {
       "rank": 64,
@@ -684,7 +700,9 @@
       "price": null,
       "changePct": null,
       "heat": 58002,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高速交换机+回购增持"
     },
     {
       "rank": 69,

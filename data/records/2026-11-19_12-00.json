@@ -2,8 +2,8 @@
   "id": "2026-11-19_12-00",
   "sheetName": "2026-11-19_12-00",
   "capturedAt": "2026-11-19 12:00",
-  "capturedAtIso": "2026-11-19T04:00:22.388Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-19T04:00:04.422Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": 30.36,
       "changePct": 7.014452,
       "heat": 1589622,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "厨房小家电+机器人投资+“羊”字辈"
     },
     {
       "rank": 2,
@@ -94,7 +96,9 @@
       "price": 14.38,
       "changePct": 10.022953,
       "heat": 459142,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "液冷算力+华为+多媒体视讯"
     },
     {
       "rank": 10,
@@ -114,7 +118,9 @@
       "price": 8.9,
       "changePct": 10.012361,
       "heat": 346101,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+重组推进+湖南国资"
     },
     {
       "rank": 12,
@@ -244,7 +250,9 @@
       "price": 2.34,
       "changePct": 9.859155,
       "heat": 195736,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "边缘AI算力+先进光源+智慧建筑"
     },
     {
       "rank": 25,
@@ -264,7 +272,9 @@
       "price": 16.32,
       "changePct": 7.227332,
       "heat": 180167,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "机器人轴承+汽车轴承+湖北国资+“羊”字辈"
     },
     {
       "rank": 27,
@@ -564,7 +574,9 @@
       "price": 25.19,
       "changePct": 10,
       "heat": 101100,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "光刻胶+半导体附属装备+电子化学品"
     },
     {
       "rank": 57,
@@ -844,7 +856,9 @@
       "price": 3.58,
       "changePct": 2.873563,
       "heat": 72857,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "7N高纯铟+铟资源循环+资产出售"
     },
     {
       "rank": 85,
@@ -864,7 +878,9 @@
       "price": 1.02,
       "changePct": 9.677419,
       "heat": 72356,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "股份回购+算力业务+不动产综合运营"
     },
     {
       "rank": 87,

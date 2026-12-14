@@ -2,8 +2,8 @@
   "id": "2026-12-03_21-00",
   "sheetName": "2026-12-03_21-00",
   "capturedAt": "2026-12-03 21:00",
-  "capturedAtIso": "2026-12-03T13:00:29.335Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-03T13:00:19.589Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": 22.36,
       "changePct": 9.985243,
       "heat": 1705734,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天6板",
+      "reason": "华为昇腾+算力+词元工厂"
     },
     {
       "rank": 2,
@@ -74,7 +76,9 @@
       "price": 15.79,
       "changePct": 10.034843,
       "heat": 726387,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "甲醇+风电项目+河北国资"
     },
     {
       "rank": 8,
@@ -114,7 +118,9 @@
       "price": 12.6,
       "changePct": 10.043668,
       "heat": 461765,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "10天7板",
+      "reason": "华为昇腾+存储设备集采+算力服务+网络安全"
     },
     {
       "rank": 12,
@@ -134,7 +140,9 @@
       "price": 6.78,
       "changePct": 10.064935,
       "heat": 397564,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "中国特种化工集团+实控人变更+民爆"
     },
     {
       "rank": 14,
@@ -174,7 +182,9 @@
       "price": 4.4,
       "changePct": 10,
       "heat": 307843,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "AI营销+液冷泵+回购"
     },
     {
       "rank": 18,
@@ -204,7 +214,9 @@
       "price": 5.7,
       "changePct": 10.03861,
       "heat": 286031,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "百草枯龙头+农业无人机+合成生物"
     },
     {
       "rank": 21,
@@ -224,7 +236,9 @@
       "price": 26.09,
       "changePct": 9.991568,
       "heat": 247629,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天4板",
+      "reason": "华为昇腾+存储芯片+AI算力"
     },
     {
       "rank": 23,
@@ -254,7 +268,9 @@
       "price": 24.74,
       "changePct": 10.004446,
       "heat": 222307,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "中国特种化工集团+硝化棉+商业航天"
     },
     {
       "rank": 26,
@@ -384,7 +400,9 @@
       "price": 23.74,
       "changePct": 10.009268,
       "heat": 188317,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "氟化工+六氟磷酸锂+半导体级氢氟酸"
     },
     {
       "rank": 39,
@@ -444,7 +462,9 @@
       "price": 7.38,
       "changePct": 9.985097,
       "heat": 174319,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "算力租赁+华为昇腾+软件+网络安全"
     },
     {
       "rank": 45,
@@ -534,7 +554,9 @@
       "price": 35.22,
       "changePct": 9.993754,
       "heat": 148901,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "六氟化钨涨价+电子特气+AI液冷"
     },
     {
       "rank": 54,
@@ -574,7 +596,9 @@
       "price": 179.76,
       "changePct": 20,
       "heat": 131694,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "六氟化钨+存储芯片+半导体材料"
     },
     {
       "rank": 58,
@@ -594,7 +618,9 @@
       "price": 3.61,
       "changePct": 10.060976,
       "heat": 128858,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "显示面板+华为概念+诉讼执行和解+福建国资"
     },
     {
       "rank": 60,
@@ -604,7 +630,9 @@
       "price": 1.42,
       "changePct": 10.077519,
       "heat": 125596,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "供销社+零售+城乡流通"
     },
     {
       "rank": 61,
@@ -644,7 +672,9 @@
       "price": 23.91,
       "changePct": 9.981601,
       "heat": 118060,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "机器人+物理AI+兵装重组"
     },
     {
       "rank": 65,
@@ -794,7 +824,9 @@
       "price": 17.61,
       "changePct": 9.993754,
       "heat": 100655,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "抗量子密码+AI安全+网络安全"
     },
     {
       "rank": 80,

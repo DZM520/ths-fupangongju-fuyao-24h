@@ -2,8 +2,8 @@
   "id": "2026-12-08_17-00",
   "sheetName": "2026-12-08_17-00",
   "capturedAt": "2026-12-08 17:00",
-  "capturedAtIso": "2026-12-08T09:00:22.107Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-08T09:00:05.944Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -31,6 +31,7 @@
       "emRank": 5,
       "emRankChange": 0,
       "emHisChange": 2,
+      "boardType": "5天3板",
       "reason": "海洋养殖+大健康+董事会换届+“羊”字辈"
     },
     {
@@ -84,6 +85,7 @@
       "emRank": 6,
       "emRankChange": 0,
       "emHisChange": 59,
+      "boardType": "4天2板",
       "reason": "回购注销+液冷泵+AI营销"
     },
     {
@@ -150,6 +152,7 @@
       "emRank": 17,
       "emRankChange": 0,
       "emHisChange": 47,
+      "boardType": "6天4板",
       "reason": "合成生物+农药+吡啶碱"
     },
     {
@@ -190,6 +193,7 @@
       "emRank": 22,
       "emRankChange": 0,
       "emHisChange": -4,
+      "boardType": "3天3板",
       "reason": "洗衣机新品+京东合作+量子科技+增持"
     },
     {
@@ -217,6 +221,7 @@
       "emRank": 30,
       "emRankChange": 0,
       "emHisChange": 78,
+      "boardType": "首板",
       "reason": "海参全产业链+水产养殖+预制菜"
     },
     {
@@ -283,6 +288,7 @@
       "emRank": 33,
       "emRankChange": 0,
       "emHisChange": -16,
+      "boardType": "2天2板",
       "reason": "中高档黄酒+兰亭+酿酒"
     },
     {
@@ -310,6 +316,7 @@
       "emRank": 47,
       "emRankChange": 0,
       "emHisChange": -23,
+      "boardType": "3天3板",
       "reason": "量子科技+智慧水务+华为概念"
     },
     {
@@ -337,6 +344,7 @@
       "emRank": 42,
       "emRankChange": 0,
       "emHisChange": -9,
+      "boardType": "3天3板",
       "reason": "消费电子+精密结构件+折叠屏+华为概念"
     },
     {
@@ -364,6 +372,7 @@
       "emRank": 32,
       "emRankChange": 0,
       "emHisChange": 70,
+      "boardType": "首板",
       "reason": "黑色食养+健康食品+广西国资"
     },
     {
@@ -404,6 +413,7 @@
       "emRank": 18,
       "emRankChange": 0,
       "emHisChange": 149,
+      "boardType": "首板",
       "reason": "机器人轴承+湖北国资+“羊”字辈"
     },
     {
@@ -418,6 +428,7 @@
       "emRank": 36,
       "emRankChange": 0,
       "emHisChange": -14,
+      "boardType": "2天2板",
       "reason": "百货零售+罗森便利+剥离亏损主体"
     },
     {
@@ -458,6 +469,7 @@
       "emRank": 10,
       "emRankChange": 0,
       "emHisChange": -1,
+      "boardType": "7天5板",
       "reason": "抗量子密码+网络安全+央企背景"
     },
     {
@@ -511,6 +523,7 @@
       "emRank": 50,
       "emRankChange": 0,
       "emHisChange": 49,
+      "boardType": "首板",
       "reason": "算力液冷+液冷定增+华为算力"
     },
     {
@@ -577,6 +590,7 @@
       "emRank": 59,
       "emRankChange": 0,
       "emHisChange": 97,
+      "boardType": "首板",
       "reason": "算力销售+通信网络维护+华为"
     },
     {
@@ -617,6 +631,7 @@
       "emRank": 58,
       "emRankChange": 0,
       "emHisChange": 928,
+      "boardType": "首板",
       "reason": "乳业+低温乳品+烘焙食品"
     },
     {
@@ -631,6 +646,7 @@
       "emRank": 31,
       "emRankChange": 0,
       "emHisChange": -10,
+      "boardType": "5天3板",
       "reason": "餐饮+资产出售+中华老字号+国企改革"
     },
     {
@@ -762,6 +778,7 @@
       "emRank": 26,
       "emRankChange": 0,
       "emHisChange": 500,
+      "boardType": "首板",
       "reason": "创新药+医药工业+三季报增长"
     },
     {
@@ -945,6 +962,7 @@
       "emRank": 73,
       "emRankChange": 0,
       "emHisChange": 295,
+      "boardType": "首板",
       "reason": "水电+光伏+央企"
     },
     {
@@ -985,6 +1003,7 @@
       "emRank": 21,
       "emRankChange": 0,
       "emHisChange": 195,
+      "boardType": "首板",
       "reason": "物理AI+AI互动影游+空间计算"
     },
     {
@@ -1116,6 +1135,7 @@
       "emRank": 40,
       "emRankChange": 0,
       "emHisChange": 86,
+      "boardType": "4天3板",
       "reason": "换热器+可控核聚变+核氢储装备+甘肃国资"
     },
     {
@@ -1182,6 +1202,7 @@
       "emRank": null,
       "emRankChange": null,
       "emHisChange": null,
+      "boardType": "首板",
       "reason": "铜缆高速连接+高速连接器+液冷送样"
     },
     {
@@ -1196,6 +1217,7 @@
       "emRank": 15,
       "emRankChange": 0,
       "emHisChange": 321,
+      "boardType": "首板",
       "reason": "机器视觉+人形机器人+光学光电"
     },
     {
@@ -1341,8 +1363,8 @@
       "name": "士兰微",
       "price": 24.49,
       "changePct": 10.02,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 20,
       "emRankChange": 0,
       "emHisChange": 509,
@@ -1355,8 +1377,8 @@
       "name": "瑞芯微",
       "price": 243.06,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 25,
       "emRankChange": -1,
       "emHisChange": 214,
@@ -1369,8 +1391,8 @@
       "name": "航天发展",
       "price": 11.33,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 27,
       "emRankChange": 0,
       "emHisChange": 466,
@@ -1383,8 +1405,8 @@
       "name": "航天电子",
       "price": 12.19,
       "changePct": 10.02,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 35,
       "emRankChange": 0,
       "emHisChange": 384,
@@ -1397,8 +1419,8 @@
       "name": "江淮汽车",
       "price": 19.14,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 37,
       "emRankChange": 0,
       "emHisChange": 187,
@@ -1411,8 +1433,8 @@
       "name": "光洋股份",
       "price": 29.61,
       "changePct": 9.99,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 43,
       "emRankChange": 0,
       "emHisChange": 162,
@@ -1425,8 +1447,8 @@
       "name": "宁波东力",
       "price": 25.08,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 46,
       "emRankChange": 0,
       "emHisChange": 279,
@@ -1439,8 +1461,8 @@
       "name": "四川黄金",
       "price": 37.37,
       "changePct": 10.01,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 49,
       "emRankChange": 0,
       "emHisChange": 1011,
@@ -1453,8 +1475,8 @@
       "name": "东方财富",
       "price": 18.33,
       "changePct": 0.49,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 52,
       "emRankChange": 0,
       "emHisChange": -7,
@@ -1467,8 +1489,8 @@
       "name": "西部材料",
       "price": 30.8,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 53,
       "emRankChange": 0,
       "emHisChange": 516,
@@ -1481,8 +1503,8 @@
       "name": "合锻智能",
       "price": 18.34,
       "changePct": 10.02,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 54,
       "emRankChange": 0,
       "emHisChange": 523,
@@ -1495,8 +1517,8 @@
       "name": "博云新材",
       "price": 13.42,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 57,
       "emRankChange": 0,
       "emHisChange": 1413,
@@ -1509,8 +1531,8 @@
       "name": "招金黄金",
       "price": 14.64,
       "changePct": 9.99,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 60,
       "emRankChange": 0,
       "emHisChange": 273,
@@ -1523,8 +1545,8 @@
       "name": "华微电子",
       "price": 9.58,
       "changePct": 9.99,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 61,
       "emRankChange": 0,
       "emHisChange": 718,
@@ -1537,8 +1559,8 @@
       "name": "爱乐达",
       "price": 15.72,
       "changePct": 20,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 65,
       "emRankChange": 0,
       "emHisChange": 4342,
@@ -1551,8 +1573,8 @@
       "name": "贵州茅台",
       "price": 1502,
       "changePct": -2.01,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 67,
       "emRankChange": 0,
       "emHisChange": -41,
@@ -1565,8 +1587,8 @@
       "name": "海天瑞声",
       "price": 111.52,
       "changePct": 20,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 70,
       "emRankChange": 0,
       "emHisChange": 2323,
@@ -1579,8 +1601,8 @@
       "name": "鑫科材料",
       "price": 2.84,
       "changePct": 10.08,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 71,
       "emRankChange": 0,
       "emHisChange": 1894,
@@ -1593,8 +1615,8 @@
       "name": "獐子岛",
       "price": 4.26,
       "changePct": 10.08,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 79,
       "emRankChange": 0,
       "emHisChange": 181,
@@ -1607,8 +1629,8 @@
       "name": "海光信息",
       "price": 204.48,
       "changePct": 5.95,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 82,
       "emRankChange": 0,
       "emHisChange": 394,
@@ -1621,8 +1643,8 @@
       "name": "北特科技",
       "price": 67.65,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 83,
       "emRankChange": 0,
       "emHisChange": 97,
@@ -1635,8 +1657,8 @@
       "name": "王子新材",
       "price": 10.15,
       "changePct": 9.97,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 84,
       "emRankChange": 0,
       "emHisChange": 1647,
@@ -1649,8 +1671,8 @@
       "name": "鹿山新材",
       "price": 26.82,
       "changePct": 10.01,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 88,
       "emRankChange": 0,
       "emHisChange": 575,
@@ -1663,8 +1685,8 @@
       "name": "泰嘉股份",
       "price": 16.94,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 89,
       "emRankChange": 0,
       "emHisChange": 779,
@@ -1677,8 +1699,8 @@
       "name": "上海九百",
       "price": 9.32,
       "changePct": 10.04,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 90,
       "emRankChange": 0,
       "emHisChange": 373,
@@ -1691,8 +1713,8 @@
       "name": "天顺风能",
       "price": 5.6,
       "changePct": 10.02,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 92,
       "emRankChange": 0,
       "emHisChange": 198,
@@ -1705,8 +1727,8 @@
       "name": "二六三",
       "price": 4.61,
       "changePct": 10.02,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 93,
       "emRankChange": 0,
       "emHisChange": 2079,
@@ -1719,8 +1741,8 @@
       "name": "航发科技",
       "price": 34.69,
       "changePct": 9.99,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 94,
       "emRankChange": 0,
       "emHisChange": 1485,
@@ -1733,8 +1755,8 @@
       "name": "新疆火炬",
       "price": 23.88,
       "changePct": 10,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 99,
       "emRankChange": -1,
       "emHisChange": -16,
@@ -1747,8 +1769,8 @@
       "name": "紫金矿业",
       "price": 24.85,
       "changePct": 2.05,
-      "rank": null,
       "heat": null,
+      "rank": null,
       "emRank": 100,
       "emRankChange": 0,
       "emHisChange": 64,

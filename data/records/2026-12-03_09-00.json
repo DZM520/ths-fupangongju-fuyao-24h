@@ -2,8 +2,8 @@
   "id": "2026-12-03_09-00",
   "sheetName": "2026-12-03_09-00",
   "capturedAt": "2026-12-03 09:00",
-  "capturedAtIso": "2026-12-03T01:00:23.778Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-03T09:00:00+08:00",
+  "reason": "cloud",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": null,
       "changePct": null,
       "heat": 1152095,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "中国特种化工集团+实控人变更+民爆"
     },
     {
       "rank": 2,
@@ -24,7 +26,9 @@
       "price": null,
       "changePct": null,
       "heat": 876980,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "中国特种化工集团+硝化棉+商业航天"
     },
     {
       "rank": 3,
@@ -34,7 +38,9 @@
       "price": null,
       "changePct": null,
       "heat": 555424,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天6板",
+      "reason": "华为昇腾+算力+词元工厂"
     },
     {
       "rank": 4,
@@ -74,7 +80,9 @@
       "price": null,
       "changePct": null,
       "heat": 395703,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "甲醇+风电项目+河北国资"
     },
     {
       "rank": 8,
@@ -104,7 +112,9 @@
       "price": null,
       "changePct": null,
       "heat": 294219,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "10天7板",
+      "reason": "华为昇腾+存储设备集采+算力服务+网络安全"
     },
     {
       "rank": 11,
@@ -184,7 +194,9 @@
       "price": null,
       "changePct": null,
       "heat": 183588,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "六氟化钨涨价+电子特气+AI液冷"
     },
     {
       "rank": 19,
@@ -194,7 +206,9 @@
       "price": null,
       "changePct": null,
       "heat": 180981,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天4板",
+      "reason": "华为昇腾+存储芯片+AI算力"
     },
     {
       "rank": 20,
@@ -244,7 +258,9 @@
       "price": null,
       "changePct": null,
       "heat": 148362,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "百草枯龙头+农业无人机+合成生物"
     },
     {
       "rank": 25,
@@ -254,7 +270,9 @@
       "price": null,
       "changePct": null,
       "heat": 144254,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "算力租赁+华为昇腾+软件+网络安全"
     },
     {
       "rank": 26,
@@ -364,7 +382,9 @@
       "price": null,
       "changePct": null,
       "heat": 121802,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天2板",
+      "reason": "民爆一体化+电子雷管+资产注入预期"
     },
     {
       "rank": 37,
@@ -544,7 +564,9 @@
       "price": null,
       "changePct": null,
       "heat": 88703,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "算力租赁+华为昇腾+算力调度"
     },
     {
       "rank": 55,
@@ -554,7 +576,9 @@
       "price": null,
       "changePct": null,
       "heat": 88483,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+嘉链AI平台+AI人才基地"
     },
     {
       "rank": 56,
@@ -604,7 +628,9 @@
       "price": null,
       "changePct": null,
       "heat": 85604,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "抗量子密码+AI安全+网络安全"
     },
     {
       "rank": 61,
@@ -624,7 +650,9 @@
       "price": null,
       "changePct": null,
       "heat": 82906,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "六氟化钨+存储芯片+半导体材料"
     },
     {
       "rank": 63,
@@ -714,7 +742,9 @@
       "price": null,
       "changePct": null,
       "heat": 78358,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "显示面板+华为概念+诉讼执行和解+福建国资"
     },
     {
       "rank": 72,

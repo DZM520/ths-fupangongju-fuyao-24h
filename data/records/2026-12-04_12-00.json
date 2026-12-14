@@ -2,8 +2,8 @@
   "id": "2026-12-04_12-00",
   "sheetName": "2026-12-04_12-00",
   "capturedAt": "2026-12-04 12:00",
-  "capturedAtIso": "2026-12-04T04:00:24.286Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-04T04:00:29.134Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -34,7 +34,9 @@
       "price": 27.5,
       "changePct": 10,
       "heat": 837276,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "6天4板",
+      "reason": "华为算力+算力服务+AI应用"
     },
     {
       "rank": 4,
@@ -44,7 +46,9 @@
       "price": 19.37,
       "changePct": 9.994321,
       "heat": 603675,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "5天4板",
+      "reason": "抗量子密码+AI安全+商用密码"
     },
     {
       "rank": 5,
@@ -54,7 +58,9 @@
       "price": 7.46,
       "changePct": 10.029499,
       "heat": 551633,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "中国特种化工集团+实控人变更+民爆"
     },
     {
       "rank": 6,
@@ -64,7 +70,9 @@
       "price": 4.91,
       "changePct": 10.089686,
       "heat": 486840,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "海洋养殖+大健康+董事会换届+“羊”字辈"
     },
     {
       "rank": 7,
@@ -114,7 +122,9 @@
       "price": 11.8,
       "changePct": 9.972041,
       "heat": 375123,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "量子科技+定增过会+银行核心系统+AI应用"
     },
     {
       "rank": 12,
@@ -134,7 +144,9 @@
       "price": 16.91,
       "changePct": 10.019519,
       "heat": 329047,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "后量子密码+量子数据专线+央企背景"
     },
     {
       "rank": 14,
@@ -204,7 +216,9 @@
       "price": 8.4,
       "changePct": 7.41688,
       "heat": 263908,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "6天4板",
+      "reason": "华为概念+具身智能+国企改革"
     },
     {
       "rank": 21,
@@ -284,7 +298,9 @@
       "price": 8.01,
       "changePct": 10.027473,
       "heat": 221450,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "抗量子芯片+安全芯片+卫星通信+国企"
     },
     {
       "rank": 29,
@@ -374,7 +390,9 @@
       "price": 3.74,
       "changePct": 3.601108,
       "heat": 154562,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "显示面板+华为概念+诉讼执行和解+福建国资"
     },
     {
       "rank": 38,
@@ -464,7 +482,9 @@
       "price": 48.39,
       "changePct": 17.053701,
       "heat": 129017,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "5天3板",
+      "reason": "抗量子密码+网络安全+人形机器人"
     },
     {
       "rank": 47,
@@ -704,7 +724,9 @@
       "price": 14.17,
       "changePct": 10.015528,
       "heat": 87964,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "国产CPU+自主智算+太空算力+服务器电源"
     },
     {
       "rank": 71,
@@ -1004,7 +1026,9 @@
       "price": 12.28,
       "changePct": 3.454086,
       "heat": 63849,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "量子科技+智慧水务+股份回购"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "id": "2026-11-13_22-00",
   "sheetName": "2026-11-13_22-00",
   "capturedAt": "2026-11-13 22:00",
-  "capturedAtIso": "2026-11-13T14:00:19.882Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-13T14:00:25.619Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": 3.4,
       "changePct": 10.032362,
       "heat": 521094,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "5天4板",
+      "reason": "AI漫剧+剧集发行+北京国资"
     },
     {
       "rank": 3,
@@ -44,7 +46,9 @@
       "price": 14.3,
       "changePct": 10,
       "heat": 365413,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "AI算力+算力服务+华为光模块"
     },
     {
       "rank": 5,
@@ -364,7 +368,9 @@
       "price": 3.96,
       "changePct": 10,
       "heat": 151531,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天3板",
+      "reason": "AI游戏+手游IP储备+腾讯代理"
     },
     {
       "rank": 37,
@@ -404,7 +410,9 @@
       "price": 6.97,
       "changePct": 9.936909,
       "heat": 131611,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "百货零售+免税退税+广州国资"
     },
     {
       "rank": 41,
@@ -454,7 +462,9 @@
       "price": 17.05,
       "changePct": 10,
       "heat": 127863,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "影视院线+进口片发行+央企"
     },
     {
       "rank": 46,
@@ -494,7 +504,9 @@
       "price": 7.95,
       "changePct": 9.958506,
       "heat": 119696,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "四足机器人+手机游戏+物联网"
     },
     {
       "rank": 50,
@@ -524,7 +536,9 @@
       "price": 73.82,
       "changePct": 9.99851,
       "heat": 118162,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天4板",
+      "reason": "中昊芯英+实控人变更+汽车管路"
     },
     {
       "rank": 53,
@@ -654,7 +668,9 @@
       "price": 2.73,
       "changePct": 10.080645,
       "heat": 101085,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "海参+海洋经济+预制菜"
     },
     {
       "rank": 66,
@@ -994,7 +1010,9 @@
       "price": 17.99,
       "changePct": 20.013342,
       "heat": 77936,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "AI微短剧+影视院线+江苏国资"
     },
     {
       "rank": 100,

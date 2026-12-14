@@ -2,8 +2,8 @@
   "id": "2026-11-20_19-00",
   "sheetName": "2026-11-20_19-00",
   "capturedAt": "2026-11-20 19:00",
-  "capturedAtIso": "2026-11-20T11:00:17.991Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-20T11:00:24.606Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -34,7 +34,9 @@
       "price": 12.29,
       "changePct": 10.026858,
       "heat": 763849,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "冰雪工程+数据中心液冷+船舶制冷+股权受让"
     },
     {
       "rank": 4,
@@ -44,7 +46,9 @@
       "price": 3.75,
       "changePct": 9.970674,
       "heat": 631577,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "海洋养殖+大健康+董事会换届"
     },
     {
       "rank": 5,
@@ -64,7 +68,9 @@
       "price": 13.39,
       "changePct": 10.024651,
       "heat": 346007,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "高阶HDI+算力+存储"
     },
     {
       "rank": 7,
@@ -94,7 +100,9 @@
       "price": 18.51,
       "changePct": 9.982175,
       "heat": 319436,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "印制电路板+覆铜板+商业航天+三季报增长"
     },
     {
       "rank": 10,
@@ -114,7 +122,9 @@
       "price": 15.82,
       "changePct": 10.013908,
       "heat": 289033,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "液冷算力+华为算力+多媒体视讯"
     },
     {
       "rank": 12,
@@ -194,7 +204,9 @@
       "price": 16.19,
       "changePct": 9.986413,
       "heat": 204086,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "AI漫剧+出版发行+黑龙江国资"
     },
     {
       "rank": 20,
@@ -224,7 +236,9 @@
       "price": 27.71,
       "changePct": 10.00397,
       "heat": 194227,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天4板",
+      "reason": "光刻胶配套+半导体附属装备+电子化学品"
     },
     {
       "rank": 23,
@@ -244,7 +258,9 @@
       "price": 4.83,
       "changePct": 10.022779,
       "heat": 174096,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "百货零售+医疗服务+“东方系”"
     },
     {
       "rank": 25,
@@ -384,7 +400,9 @@
       "price": 42.92,
       "changePct": 9.994874,
       "heat": 115458,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "AI算力电源PCB+高端PCB扩产+HDI板"
     },
     {
       "rank": 39,
@@ -444,7 +462,9 @@
       "price": 9.01,
       "changePct": 10.01221,
       "heat": 98861,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "功率半导体+车规IGBT+SiC模块"
     },
     {
       "rank": 45,
@@ -534,7 +554,9 @@
       "price": 18.76,
       "changePct": 10.029326,
       "heat": 89259,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "光刻胶+PCB化学品+硫化锂"
     },
     {
       "rank": 54,
@@ -674,7 +696,9 @@
       "price": 51.07,
       "changePct": 19.995301,
       "heat": 75314,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "AI服务器电源PCB+供货台达+回购"
     },
     {
       "rank": 68,
@@ -744,7 +768,9 @@
       "price": 18,
       "changePct": 20,
       "heat": 65889,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "硅基OLED+先进封装+光模块设备"
     },
     {
       "rank": 75,
@@ -754,7 +780,9 @@
       "price": 59.16,
       "changePct": 20,
       "heat": 65818,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "物理AI数据基座+具身智能数据"
     },
     {
       "rank": 76,
@@ -914,7 +942,9 @@
       "price": 14.3,
       "changePct": 10,
       "heat": 58166,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "物理AI+具身智能+数字展示"
     },
     {
       "rank": 92,
@@ -994,7 +1024,9 @@
       "price": 7.26,
       "changePct": 10,
       "heat": 54731,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "存储设备集采+8.49亿订单+算力服务+国企"
     },
     {
       "rank": 100,

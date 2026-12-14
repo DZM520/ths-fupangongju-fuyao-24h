@@ -2,8 +2,8 @@
   "id": "2026-11-27_19-00",
   "sheetName": "2026-11-27_19-00",
   "capturedAt": "2026-11-27 19:00",
-  "capturedAtIso": "2026-11-27T11:00:21.391Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-27T11:00:25.420Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -184,7 +184,9 @@
       "price": 226.84,
       "changePct": 20.002116,
       "heat": 262076,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "1.6T光模块+CPO+回购"
     },
     {
       "rank": 19,
@@ -354,7 +356,9 @@
       "price": 23.17,
       "changePct": 10.018993,
       "heat": 185247,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天4板",
+      "reason": "人形机器人+精密减速器+尼得科合作"
     },
     {
       "rank": 36,
@@ -394,7 +398,9 @@
       "price": 3.41,
       "changePct": 10,
       "heat": 174222,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "百货零售+罗森便利+剥离亏损主体"
     },
     {
       "rank": 40,
@@ -414,7 +420,9 @@
       "price": 9.27,
       "changePct": 9.964413,
       "heat": 164392,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "太空算力+商业航天+特种防伪环保纸"
     },
     {
       "rank": 42,
@@ -464,7 +472,9 @@
       "price": 16.79,
       "changePct": 10.026212,
       "heat": 149654,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "AI服务器+PCB+海外算力客户+珠海二厂产能爬坡"
     },
     {
       "rank": 47,
@@ -534,7 +544,9 @@
       "price": 14.07,
       "changePct": 10.007819,
       "heat": 128756,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "集成电路测试+镇江国资"
     },
     {
       "rank": 54,
@@ -564,7 +576,9 @@
       "price": 40.58,
       "changePct": 10.002711,
       "heat": 120969,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "半导体靶材+存储芯片+央企+有研亿金是长江存储"
     },
     {
       "rank": 57,
@@ -724,7 +738,9 @@
       "price": 68.04,
       "changePct": 10.008084,
       "heat": 94216,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "覆铜板+AI算力+回购完成"
     },
     {
       "rank": 73,
@@ -754,7 +770,9 @@
       "price": 211.72,
       "changePct": 10.001559,
       "heat": 92403,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "端侧AI+机器人芯片+协处理器"
     },
     {
       "rank": 76,
@@ -794,7 +812,9 @@
       "price": 28.85,
       "changePct": 9.988563,
       "heat": 90080,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "湿电子化学品+光刻胶+上海国资"
     },
     {
       "rank": 80,
@@ -934,7 +954,9 @@
       "price": 89.2,
       "changePct": 10.001233,
       "heat": 78234,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高速交换机+回购"
     },
     {
       "rank": 94,
@@ -1004,7 +1026,9 @@
       "price": 217.34,
       "changePct": 10.001012,
       "heat": 72023,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "存储芯片+回购注销+人形机器人MCU"
     }
   ]
 }

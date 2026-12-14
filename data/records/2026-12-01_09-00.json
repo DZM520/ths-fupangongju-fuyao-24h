@@ -2,8 +2,8 @@
   "id": "2026-12-01_09-00",
   "sheetName": "2026-12-01_09-00",
   "capturedAt": "2026-12-01 09:00",
-  "capturedAtIso": "2026-12-01T01:00:25.546Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-12-01T01:00:11.966Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -34,7 +34,9 @@
       "price": null,
       "changePct": null,
       "heat": 554306,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "华为昇腾+算力+词元工厂"
     },
     {
       "rank": 4,
@@ -84,7 +86,9 @@
       "price": null,
       "changePct": null,
       "heat": 319624,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "华为昇腾+算力+机器人"
     },
     {
       "rank": 9,
@@ -114,7 +118,9 @@
       "price": null,
       "changePct": null,
       "heat": 250406,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天5板",
+      "reason": "算力租赁+数据中心+华为昇腾+股权激励"
     },
     {
       "rank": 12,
@@ -314,7 +320,9 @@
       "price": null,
       "changePct": null,
       "heat": 137535,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高性能HDI扩产+6G印制板"
     },
     {
       "rank": 32,
@@ -594,7 +602,9 @@
       "price": null,
       "changePct": null,
       "heat": 88094,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "酶制剂+新兽药+动物保健+合成生物"
     },
     {
       "rank": 60,
@@ -674,7 +684,9 @@
       "price": null,
       "changePct": null,
       "heat": 83417,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "光模块+CPO+知识产权许可"
     },
     {
       "rank": 68,

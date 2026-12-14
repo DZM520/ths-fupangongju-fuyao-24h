@@ -2,8 +2,8 @@
   "id": "2026-11-18_20-00",
   "sheetName": "2026-11-18_20-00",
   "capturedAt": "2026-11-18 20:00",
-  "capturedAtIso": "2026-11-18T12:00:31.370Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-18T12:00:17.012Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": 16.82,
       "changePct": 10.00654,
       "heat": 1271531,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "华为昇腾+AI算力+算力服务"
     },
     {
       "rank": 3,
@@ -114,7 +116,9 @@
       "price": 8.92,
       "changePct": 9.98767,
       "heat": 388215,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天5板",
+      "reason": "四足机器人+物联网+手机游戏"
     },
     {
       "rank": 12,
@@ -164,7 +168,9 @@
       "price": 7.37,
       "changePct": 10,
       "heat": 284974,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 17,
@@ -184,7 +190,9 @@
       "price": 5.68,
       "changePct": 10.077519,
       "heat": 267486,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "家电+出口+四川国资"
     },
     {
       "rank": 19,
@@ -214,7 +222,9 @@
       "price": 12.43,
       "changePct": 10,
       "heat": 262052,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "华为昇腾+算力+AI应用"
     },
     {
       "rank": 22,
@@ -274,7 +284,9 @@
       "price": 80.19,
       "changePct": 10,
       "heat": 217684,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "PCB+高速交换机+回购增持"
     },
     {
       "rank": 28,
@@ -314,7 +326,9 @@
       "price": 14.31,
       "changePct": 9.992314,
       "heat": 200095,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "数据中心+东数西算+央企"
     },
     {
       "rank": 32,
@@ -374,7 +388,9 @@
       "price": 4.44,
       "changePct": 20,
       "heat": 180880,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "AI芯片+算力+商业航天"
     },
     {
       "rank": 38,
@@ -684,7 +700,9 @@
       "price": 1.67,
       "changePct": 9.868421,
       "heat": 119745,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "聘任会计师事务所+汽车整车+高管增持+A0车型海外"
     },
     {
       "rank": 69,
@@ -704,7 +722,9 @@
       "price": 13.07,
       "changePct": 10.016835,
       "heat": 117976,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "液冷算力+华为昇腾+多媒体视讯"
     },
     {
       "rank": 71,
@@ -744,7 +764,9 @@
       "price": 9.31,
       "changePct": 10.047281,
       "heat": 110242,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "6G预研+滤波器+卫星通信"
     },
     {
       "rank": 75,
@@ -824,7 +846,9 @@
       "price": 5.71,
       "changePct": 10.019268,
       "heat": 104787,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "工业母机+商业航天+央企"
     },
     {
       "rank": 83,
@@ -904,7 +928,9 @@
       "price": 8.98,
       "changePct": 10.04902,
       "heat": 98147,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "算力租赁+类ABF膜+调味品"
     },
     {
       "rank": 91,
@@ -934,7 +960,9 @@
       "price": 17.34,
       "changePct": 10.025381,
       "heat": 93184,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "服务器电源+锯切龙头+商业航天"
     },
     {
       "rank": 94,

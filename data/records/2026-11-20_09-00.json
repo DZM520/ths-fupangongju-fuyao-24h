@@ -2,8 +2,8 @@
   "id": "2026-11-20_09-00",
   "sheetName": "2026-11-20_09-00",
   "capturedAt": "2026-11-20 09:00",
-  "capturedAtIso": "2026-11-20T01:00:18.874Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-20T01:00:00.680Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": null,
       "changePct": null,
       "heat": 316301,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "冰雪工程+数据中心液冷+船舶制冷+股权受让"
     },
     {
       "rank": 3,
@@ -114,7 +116,9 @@
       "price": null,
       "changePct": null,
       "heat": 148438,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "高阶HDI+算力+存储"
     },
     {
       "rank": 12,
@@ -124,7 +128,9 @@
       "price": null,
       "changePct": null,
       "heat": 145536,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "4天4板",
+      "reason": "液冷算力+华为算力+多媒体视讯"
     },
     {
       "rank": 13,
@@ -134,7 +140,9 @@
       "price": null,
       "changePct": null,
       "heat": 144337,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天4板",
+      "reason": "光刻胶配套+半导体附属装备+电子化学品"
     },
     {
       "rank": 14,
@@ -144,7 +152,9 @@
       "price": null,
       "changePct": null,
       "heat": 143479,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "海洋养殖+大健康+董事会换届"
     },
     {
       "rank": 15,
@@ -474,7 +484,9 @@
       "price": null,
       "changePct": null,
       "heat": 72461,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "百货零售+医疗服务+“东方系”"
     },
     {
       "rank": 48,

@@ -2,8 +2,8 @@
   "id": "2026-11-17_17-00",
   "sheetName": "2026-11-17_17-00",
   "capturedAt": "2026-11-17 17:00",
-  "capturedAtIso": "2026-11-17T09:00:24.453Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-17T09:00:29.957Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": 31.52,
       "changePct": 10.017452,
       "heat": 745271,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "地天板+“羊”字辈+厨房小家电+机器人投资"
     },
     {
       "rank": 2,
@@ -24,7 +26,9 @@
       "price": 15.29,
       "changePct": 10,
       "heat": 599030,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "AI算力+算力服务+华为鲲鹏"
     },
     {
       "rank": 3,
@@ -64,7 +68,9 @@
       "price": 5.7,
       "changePct": 10.03861,
       "heat": 414805,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "商业航天+激光通信+LED照明+“羊”字辈"
     },
     {
       "rank": 7,
@@ -84,7 +90,9 @@
       "price": 10.8,
       "changePct": 9.979633,
       "heat": 378704,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "回购+员工持股计划+干式变压器"
     },
     {
       "rank": 9,
@@ -124,7 +132,9 @@
       "price": 39.33,
       "changePct": 10.013986,
       "heat": 294590,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "半导体靶材+先进存储+靶材扩产+三季报增长"
     },
     {
       "rank": 13,
@@ -204,7 +214,9 @@
       "price": 6.7,
       "changePct": 10.01642,
       "heat": 172099,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 21,
@@ -234,7 +246,9 @@
       "price": 2.75,
       "changePct": 10,
       "heat": 150888,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天3板",
+      "reason": "海参+水产养殖+白酒"
     },
     {
       "rank": 24,
@@ -334,7 +348,9 @@
       "price": 4.42,
       "changePct": 9.950249,
       "heat": 122279,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "AI应用+平陆运河+广西国资"
     },
     {
       "rank": 34,
@@ -664,7 +680,9 @@
       "price": 39.9,
       "changePct": 10.008271,
       "heat": 87431,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "小家电+跨境电商+母婴产品"
     },
     {
       "rank": 67,
@@ -734,7 +752,9 @@
       "price": 4.74,
       "changePct": 9.976798,
       "heat": 79215,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "家电+B股增持+四川国资"
     },
     {
       "rank": 74,
@@ -794,7 +814,9 @@
       "price": 14.96,
       "changePct": 10,
       "heat": 74292,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天4板",
+      "reason": "AI眼镜+智能声学+消费电子"
     },
     {
       "rank": 80,
@@ -814,7 +836,9 @@
       "price": 7.91,
       "changePct": 10.013908,
       "heat": 71872,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "光刻胶配套试剂+电子化学品+化学试剂"
     },
     {
       "rank": 82,
@@ -904,7 +928,9 @@
       "price": 1.73,
       "changePct": 10.191083,
       "heat": 68191,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "重整投资协议+长发集团控股+预重整+建材医药"
     },
     {
       "rank": 91,
@@ -914,7 +940,9 @@
       "price": 2.86,
       "changePct": 10,
       "heat": 67250,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "机器人+煤矿机械+储能"
     },
     {
       "rank": 92,

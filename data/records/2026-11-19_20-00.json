@@ -2,8 +2,8 @@
   "id": "2026-11-19_20-00",
   "sheetName": "2026-11-19_20-00",
   "capturedAt": "2026-11-19 20:00",
-  "capturedAtIso": "2026-11-19T12:00:24.222Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-19T12:00:01.264Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": 31.21,
       "changePct": 10.010575,
       "heat": 2253669,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天2板",
+      "reason": "厨房小家电+机器人投资+“羊”字辈"
     },
     {
       "rank": 2,
@@ -64,7 +66,9 @@
       "price": 16.74,
       "changePct": 9.986859,
       "heat": 466534,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "机器人轴承+汽车轴承+湖北国资+“羊”字辈"
     },
     {
       "rank": 7,
@@ -234,7 +238,9 @@
       "price": 8.9,
       "changePct": 10.012361,
       "heat": 191878,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+重组推进+湖南国资"
     },
     {
       "rank": 24,
@@ -274,7 +280,9 @@
       "price": 14.38,
       "changePct": 10.022953,
       "heat": 170483,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "液冷算力+华为+多媒体视讯"
     },
     {
       "rank": 28,
@@ -444,7 +452,9 @@
       "price": 6.3,
       "changePct": 9.947644,
       "heat": 114487,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "环氧丙烷+异丙醇胺+聚醚"
     },
     {
       "rank": 45,
@@ -484,7 +494,9 @@
       "price": 12.17,
       "changePct": 10.036166,
       "heat": 107545,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "高阶HDI+算力+存储"
     },
     {
       "rank": 49,
@@ -544,7 +556,9 @@
       "price": 26.86,
       "changePct": 9.99181,
       "heat": 102559,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "湿电子化学品+存储芯片+上海国资"
     },
     {
       "rank": 55,
@@ -554,7 +568,9 @@
       "price": 25.19,
       "changePct": 10,
       "heat": 101129,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天3板",
+      "reason": "光刻胶+半导体附属装备+电子化学品"
     },
     {
       "rank": 56,
@@ -654,7 +670,9 @@
       "price": 15.07,
       "changePct": 10,
       "heat": 91058,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "光刻机冷却+空调压缩机+上海国资"
     },
     {
       "rank": 66,
@@ -724,7 +742,9 @@
       "price": 12.11,
       "changePct": 9.990917,
       "heat": 80673,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "集成电路测试+封测+镇江国资"
     },
     {
       "rank": 73,
@@ -804,7 +824,9 @@
       "price": 4.02,
       "changePct": 10.136986,
       "heat": 75310,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "液冷+算力+家电制冷"
     },
     {
       "rank": 81,
@@ -914,7 +936,9 @@
       "price": 1.02,
       "changePct": 9.677419,
       "heat": 70075,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "股份回购+算力业务+不动产综合运营"
     },
     {
       "rank": 92,

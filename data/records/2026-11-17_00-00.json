@@ -2,8 +2,8 @@
   "id": "2026-11-17_00-00",
   "sheetName": "2026-11-17_00-00",
   "capturedAt": "2026-11-17 00:00",
-  "capturedAtIso": "2026-11-16T16:00:27.188Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-16T16:00:02.033Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -24,7 +24,9 @@
       "price": 28.65,
       "changePct": 7.102804,
       "heat": 567468,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "地天板+“羊”字辈+厨房小家电+机器人投资"
     },
     {
       "rank": 3,
@@ -104,7 +106,9 @@
       "price": 5.18,
       "changePct": -9.598604,
       "heat": 299100,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "商业航天+激光通信+LED照明+“羊”字辈"
     },
     {
       "rank": 11,
@@ -204,7 +208,9 @@
       "price": 13.9,
       "changePct": -2.797203,
       "heat": 168444,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "AI算力+算力服务+华为鲲鹏"
     },
     {
       "rank": 21,
@@ -224,7 +230,9 @@
       "price": 6.09,
       "changePct": 9.927798,
       "heat": 162128,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "GPU芯片+港口装卸设备+定增注册"
     },
     {
       "rank": 23,
@@ -314,7 +322,9 @@
       "price": 9.82,
       "changePct": 9.966405,
       "heat": 147367,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "回购+员工持股计划+干式变压器"
     },
     {
       "rank": 32,
@@ -354,7 +364,9 @@
       "price": 4.02,
       "changePct": 10.136986,
       "heat": 144591,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "AI应用+平陆运河+广西国资"
     },
     {
       "rank": 36,
@@ -504,7 +516,9 @@
       "price": 36.27,
       "changePct": 10.009099,
       "heat": 110399,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "小家电+跨境电商+母婴产品"
     },
     {
       "rank": 51,
@@ -744,7 +758,9 @@
       "price": 4.31,
       "changePct": 9.94898,
       "heat": 80826,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "家电+B股增持+四川国资"
     },
     {
       "rank": 75,
@@ -944,7 +960,9 @@
       "price": 13.6,
       "changePct": 10.032362,
       "heat": 67483,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天4板",
+      "reason": "AI眼镜+智能声学+消费电子"
     },
     {
       "rank": 95,

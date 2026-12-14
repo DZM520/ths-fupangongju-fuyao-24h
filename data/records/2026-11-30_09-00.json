@@ -2,8 +2,8 @@
   "id": "2026-11-30_09-00",
   "sheetName": "2026-11-30_09-00",
   "capturedAt": "2026-11-30 09:00",
-  "capturedAtIso": "2026-11-30T01:00:23.956Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-30T01:00:10.986Z",
+  "reason": "hourly",
   "count": 100,
   "rows": [
     {
@@ -44,7 +44,9 @@
       "price": null,
       "changePct": null,
       "heat": 281978,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "10天6板",
+      "reason": "机器人投资+厨房小家电+“羊”字辈"
     },
     {
       "rank": 5,
@@ -74,7 +76,9 @@
       "price": null,
       "changePct": null,
       "heat": 203892,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+服务器采购+类ABF膜+调味品"
     },
     {
       "rank": 8,
@@ -84,7 +88,9 @@
       "price": null,
       "changePct": null,
       "heat": 190592,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "华为欧拉+具身智能+国企改革"
     },
     {
       "rank": 9,
@@ -114,7 +120,9 @@
       "price": null,
       "changePct": null,
       "heat": 140414,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "PCB+光模块+中证A100调入"
     },
     {
       "rank": 12,
@@ -174,7 +182,9 @@
       "price": null,
       "changePct": null,
       "heat": 120390,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "开源鸿蒙+AI智能体+华为昇腾"
     },
     {
       "rank": 18,
@@ -244,7 +254,9 @@
       "price": null,
       "changePct": null,
       "heat": 99884,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "华为昇腾+AI算力调度+LED显示控制"
     },
     {
       "rank": 25,
@@ -254,7 +266,9 @@
       "price": null,
       "changePct": null,
       "heat": 91682,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "洁净室+半导体厂房配套+建筑装饰"
     },
     {
       "rank": 26,
@@ -304,7 +318,9 @@
       "price": null,
       "changePct": null,
       "heat": 84108,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "先进封装+CPO+定增获国资委同意"
     },
     {
       "rank": 31,
@@ -334,7 +350,9 @@
       "price": null,
       "changePct": null,
       "heat": 79557,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天4板",
+      "reason": "太空算力+商业航天+特种防伪环保纸"
     },
     {
       "rank": 34,
@@ -394,7 +412,9 @@
       "price": null,
       "changePct": null,
       "heat": 66633,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "13天8板",
+      "reason": "海参全产业链+水产养殖+交易异常波动"
     },
     {
       "rank": 40,
@@ -444,7 +464,9 @@
       "price": null,
       "changePct": null,
       "heat": 64717,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "华为算力+算力连接+高速线模组"
     },
     {
       "rank": 45,
@@ -454,7 +476,9 @@
       "price": null,
       "changePct": null,
       "heat": 64473,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "界面财联社重组+图书发行+上海国资"
     },
     {
       "rank": 46,
@@ -464,7 +488,9 @@
       "price": null,
       "changePct": null,
       "heat": 63596,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "存储芯片+人形机器人MCU+回购注销"
     },
     {
       "rank": 47,
@@ -474,7 +500,9 @@
       "price": null,
       "changePct": null,
       "heat": 62694,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "超节点+华为昇腾+算力"
     },
     {
       "rank": 48,
@@ -524,7 +552,9 @@
       "price": null,
       "changePct": null,
       "heat": 57288,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "AI漫剧+北京国资+电视剧发行"
     },
     {
       "rank": 53,
@@ -534,7 +564,9 @@
       "price": null,
       "changePct": null,
       "heat": 56797,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "光通信+CPO+增持回购"
     },
     {
       "rank": 54,
@@ -544,7 +576,9 @@
       "price": null,
       "changePct": null,
       "heat": 56491,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "覆铜板+AI算力+回购完成"
     },
     {
       "rank": 55,
@@ -554,7 +588,9 @@
       "price": null,
       "changePct": null,
       "heat": 55857,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+算力经销+英伟达概念"
     },
     {
       "rank": 56,
@@ -564,7 +600,9 @@
       "price": null,
       "changePct": null,
       "heat": 55821,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "先进封装+3DIC研发+半导体"
     },
     {
       "rank": 57,
@@ -584,7 +622,9 @@
       "price": null,
       "changePct": null,
       "heat": 55531,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "算力基础设施+智能输配电+并购重组"
     },
     {
       "rank": 59,
@@ -594,7 +634,9 @@
       "price": null,
       "changePct": null,
       "heat": 54427,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "算力租赁+东数西算+数据中心"
     },
     {
       "rank": 60,
@@ -604,7 +646,9 @@
       "price": null,
       "changePct": null,
       "heat": 54415,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "先进封装+AMD封测+董事长提议回购"
     },
     {
       "rank": 61,
@@ -644,7 +688,9 @@
       "price": null,
       "changePct": null,
       "heat": 52731,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天4板",
+      "reason": "机器人关节+PCB+黄山国资"
     },
     {
       "rank": 65,
@@ -654,7 +700,9 @@
       "price": null,
       "changePct": null,
       "heat": 52499,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "光模块+CPO+知识产权许可"
     },
     {
       "rank": 66,
@@ -664,7 +712,9 @@
       "price": null,
       "changePct": null,
       "heat": 51604,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "封装基板+光模块基板+PCB+回购"
     },
     {
       "rank": 67,
@@ -694,7 +744,9 @@
       "price": null,
       "changePct": null,
       "heat": 50721,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "光模块+NPO+算力装备"
     },
     {
       "rank": 70,
@@ -734,7 +786,9 @@
       "price": null,
       "changePct": null,
       "heat": 48230,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "企业级存储+存储芯片涨价+存储模组"
     },
     {
       "rank": 74,
@@ -744,7 +798,9 @@
       "price": null,
       "changePct": null,
       "heat": 48148,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "光刻机冷却+空调压缩机+上海国资"
     },
     {
       "rank": 75,
@@ -814,7 +870,9 @@
       "price": null,
       "changePct": null,
       "heat": 45777,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天5板",
+      "reason": "摘帽+医药制造+流感+中成药"
     },
     {
       "rank": 82,
@@ -834,7 +892,9 @@
       "price": null,
       "changePct": null,
       "heat": 43854,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "6天5板",
+      "reason": "精密减速器+人形机器人+尼得科合作"
     },
     {
       "rank": 84,
@@ -914,7 +974,9 @@
       "price": null,
       "changePct": null,
       "heat": 41749,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "半导体设备+存储芯片+HBM设备+薄膜沉积"
     },
     {
       "rank": 92,
@@ -964,7 +1026,9 @@
       "price": null,
       "changePct": null,
       "heat": 40179,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "2天2板",
+      "reason": "AI算力PCB+封装基板+算力订单饱满"
     },
     {
       "rank": 97,
@@ -1004,7 +1068,9 @@
       "price": null,
       "changePct": null,
       "heat": 37591,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "2天2板",
+      "reason": "光通信+服务器+华为昇腾+商业航天"
     }
   ]
 }

@@ -2,8 +2,8 @@
   "id": "2026-11-06_15-48",
   "sheetName": "2026-11-06_15-48",
   "capturedAt": "2026-11-06 15:48",
-  "capturedAtIso": "2026-11-06T07:48:18.874Z",
-  "timezone": "Asia/Shanghai",
+  "capturedAtIso": "2026-11-06T15:48:00+08:00",
+  "reason": "cloud",
   "count": 100,
   "rows": [
     {
@@ -14,7 +14,9 @@
       "price": null,
       "changePct": null,
       "heat": 704814,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "13天8板",
+      "reason": "“羊”字辈+海洋养殖+体外诊断"
     },
     {
       "rank": 2,
@@ -24,7 +26,9 @@
       "price": null,
       "changePct": null,
       "heat": 703731,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "7天6板",
+      "reason": "商业航天+激光通信+照明+“羊”字辈"
     },
     {
       "rank": 3,
@@ -94,7 +98,9 @@
       "price": null,
       "changePct": null,
       "heat": 260364,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "3天2板",
+      "reason": "玉米种业+转基因玉米+新品研发"
     },
     {
       "rank": 10,
@@ -144,7 +150,9 @@
       "price": null,
       "changePct": null,
       "heat": 238162,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "5天5板",
+      "reason": "AI漫剧+微短剧+三季报增长"
     },
     {
       "rank": 15,
@@ -154,7 +162,9 @@
       "price": null,
       "changePct": null,
       "heat": 227301,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天5板",
+      "reason": "光伏边框+液冷铝材+机器人布局+三季报扭亏"
     },
     {
       "rank": 16,
@@ -234,7 +244,9 @@
       "price": null,
       "changePct": null,
       "heat": 186788,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "5天3板",
+      "reason": "词元出海+算力网络+机器人"
     },
     {
       "rank": 24,
@@ -244,7 +256,9 @@
       "price": null,
       "changePct": null,
       "heat": 182853,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "风电光伏+疆电外送+三季报增长"
     },
     {
       "rank": 25,
@@ -274,7 +288,9 @@
       "price": null,
       "changePct": null,
       "heat": 178131,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "“东方”+储能+空气能热泵+光伏"
     },
     {
       "rank": 28,
@@ -284,7 +300,9 @@
       "price": null,
       "changePct": null,
       "heat": 177577,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "光伏银粉+低温光伏浆料+电子皮肤+次新股"
     },
     {
       "rank": 29,
@@ -384,7 +402,9 @@
       "price": null,
       "changePct": null,
       "heat": 142830,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "7天3板",
+      "reason": "冰雪旅游保障+高速公路运营+黑龙江国资"
     },
     {
       "rank": 39,
@@ -404,7 +424,9 @@
       "price": null,
       "changePct": null,
       "heat": 135234,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天4板",
+      "reason": "光伏+电池铝箔+人形机器人+三季报增长"
     },
     {
       "rank": 41,
@@ -814,7 +836,9 @@
       "price": null,
       "changePct": null,
       "heat": 82284,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "首板",
+      "reason": "光伏玻璃+高透产品+河南国资"
     },
     {
       "rank": 82,
@@ -874,7 +898,9 @@
       "price": null,
       "changePct": null,
       "heat": 77577,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "首板",
+      "reason": "储能并网+风光储一体化+宁夏国资"
     },
     {
       "rank": 88,
@@ -894,7 +920,9 @@
       "price": null,
       "changePct": null,
       "heat": 76403,
-      "exchange": "沪"
+      "exchange": "沪",
+      "boardType": "4天2板",
+      "reason": "“东方”+百货零售+儿科医疗+回购注销"
     },
     {
       "rank": 90,
@@ -909,7 +937,7 @@
     {
       "rank": 91,
       "ticker": "920085",
-      "thscode": "920085.BJ",
+      "thscode": "920085.SZ",
       "name": "森峰激光",
       "price": null,
       "changePct": null,
@@ -934,7 +962,9 @@
       "price": null,
       "changePct": null,
       "heat": 75816,
-      "exchange": "深"
+      "exchange": "深",
+      "boardType": "3天3板",
+      "reason": "电解液+固态电池+启元气体收购+AI服务器电源"
     },
     {
       "rank": 94,
