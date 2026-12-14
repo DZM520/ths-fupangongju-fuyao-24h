@@ -1,12 +1,12 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
-  version: '13.7.18',
+  version: '13.7.19',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   ios: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/ios/index.html',
   date: '2026-12-14',
-  notes: '高频上榜：点名次序列改为左→右=最新→最早；「前N名」列改显示真正的进前N名档数（原来一直显示进前20名档数，3天区间全是72看着没区别）；点「上榜排行」可切换排序口径（按上榜档数 / 按前N名档数），选择本地记忆。',
-  apkSha: '9d931417fbe728512603e05e16d2e6b36d65259c983cd323628f4dd43d8e12c1',
+  notes: '高频页两处放开：①「前N名次数」下限从 5 改到 1，可统计「进第1名的档数」；②快捷区间改成 近1天/近2天/近3天/近5天/近7天/全部（原来的近6时、近12时取消，手机端默认近1天）。',
+  apkSha: '17f3c59a2dccca9783ea7a50048404418b3799ddcca38f7c25b2c2aa2ecf9e9f',
   exeSha: 'ba8d0a072eb7d721f7fe466063bb5b0e3657c16b2b1a6538fbf0abaf41f36df8',
   apkSize: '2 MB',
   exeSize: '33.8 MB',
