@@ -1412,7 +1412,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.18';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.19';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -2393,7 +2393,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.18';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.19';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     $('setModal').style.display = 'flex';
     document.body.style.overflow = 'hidden';

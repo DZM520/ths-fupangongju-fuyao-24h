@@ -1,7 +1,7 @@
 /* 同花顺热榜 PWA Service Worker
    策略：页面导航一律走网络（避免旧版 HTML 被缓存后闪回），
    静态资源网络优先 + 缓存兜底；/api/ 一律走网络（数据不能是旧的） */
-const CACHE = 'fuyao-hot-v13.7.18';
+const CACHE = 'fuyao-hot-v13.7.19';
 const SHELL = [
   '/',
   '/trend',

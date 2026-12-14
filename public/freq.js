@@ -125,12 +125,13 @@
     if (qh === 'all') { state.rangeMode = 'all'; }
     else {
       var hv = Number(qh);
-      if ([6, 12, 24, 72].indexOf(hv) >= 0) state.hours = hv;
+      /* 接受任意合理小时数：高频页用 24/48/72/120/168（近1/2/3/5/7天），排名页沿用 6/12/24/72 */
+      if (isFinite(hv) && hv > 0 && hv <= 720) state.hours = hv;
     }
   }
-  // 手机上默认近 12 时，横轴不至于挤成一团
+  // 手机上默认也是近 1 天（24h），区间按钮已去掉 6/12 小时档
   var narrow = window.matchMedia('(max-width:700px)').matches;
-  if (narrow && !qs.get('hours') && !qs.get('from') && !qs.get('limit')) state.hours = 12;
+  if (narrow && !qs.get('hours') && !qs.get('from') && !qs.get('limit')) state.hours = 24;
 
   /* 设置记忆：上次看的名次上限 / 时间范围，下次进来沿用（URL 参数优先级最高） */
   var PREF_KEY = 'fuyao_freq_pref';
@@ -538,7 +539,7 @@
   var FREQ_N_KEY = 'fuyao_freq_rankn';
   try {
     var savedN = parseInt(localStorage.getItem(FREQ_N_KEY), 10);
-    if (isFinite(savedN) && savedN >= 5 && savedN <= 100) {
+    if (isFinite(savedN) && savedN >= 1 && savedN <= 100) {
       freqRankN = savedN;
       if (freqRankEl) freqRankEl.value = savedN;
     }
@@ -546,7 +547,7 @@
   if (freqRankEl) freqRankEl.addEventListener('change', function () {
     var v = parseInt(freqRankEl.value, 10);
     if (!isFinite(v)) v = 10;
-    v = Math.max(v, 5);   /* 只保留下限，上限交给 stage */
+    v = Math.max(v, 1);   /* 下限 1（统计「进第 1 名的档数」也成立），上限交给 stage */
     freqRankEl.value = v; freqRankN = v;
     try { localStorage.setItem(FREQ_N_KEY, String(v)); } catch (e) {}
     if (state.data) renderFreqBoard(state.data, state.src === 'em');

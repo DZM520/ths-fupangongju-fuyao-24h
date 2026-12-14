@@ -467,10 +467,11 @@ document.write('<script src="'+src+'"><\/script>');
       </div>
       <div class="row" style="width:100%;margin-top:2px">
         <div class="seg" id="rangeSeg" title="快捷时间区间">
-          <button data-hours="6">近 6 时</button>
-          <button data-hours="12">近 12 时</button>
-          <button data-hours="24" class="on">近 24 时</button>
+          <button data-hours="24" class="on">近 1 天</button>
+          <button data-hours="48">近 2 天</button>
           <button data-hours="72">近 3 天</button>
+          <button data-hours="120">近 5 天</button>
+          <button data-hours="168">近 7 天</button>
           <button data-hours="all">全部</button>
         </div>
         <div class="custom-range" id="customRange">
@@ -491,7 +492,7 @@ document.write('<script src="'+src+'"><\/script>');
     <div class="freq-panel" id="freqPanel">
       <div class="freq-head">
         <span class="freq-title" id="freqSortTitle" title="点击切换排序口径：按上榜档数 ↔ 按进前N名档数">上榜排行<i class="freq-sort-hint" id="freqSortHint">按上榜</i></span>
-        <label class="freq-count" title="统计每只股票进入前N名的档数（不超过顶部前N名设置）">前 <input type="number" id="freqRankN" value="10" min="5" step="1" aria-label="前N名次数统计口径"> 名次数</label>
+        <label class="freq-count" title="统计每只股票进入前N名的档数（不超过顶部前N名设置）">前 <input type="number" id="freqRankN" value="10" min="1" step="1" aria-label="前N名次数统计口径"> 名次数</label>
         <label class="freq-count">显示前 <input type="number" id="freqCount" value="20" min="1" step="1" aria-label="高频榜显示条数"> 只</label>
         <button class="ghost all-btn" id="countAllBtn" title="显示全部上榜股票">全部</button>
       </div>
@@ -1470,7 +1471,7 @@ if ('serviceWorker' in navigator) {
   };
   // 统一设置面板：版本更新（与 dashboard 共用公网版本清单）
   (function () {
-    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.18';
+    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.19';
     var VERSION_URL = window.__FUYAO_VERSION_URL__ || 'https://fuyao-hot-download-v2.app.workbuddy.host/version.js?sharecode=POGJGT7FPB';
     var DOWNLOAD_URL = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
     function cmp(a, b) {
