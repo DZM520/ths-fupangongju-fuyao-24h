@@ -533,15 +533,42 @@
         changePct: at(row, 'chg', null),
         heat: at(row, 'heat', null),
         exchange: ex,
-        emRank: at(row, 'em', null)
+        emRank: at(row, 'em', null),
+        // 连板类型（首板/2板/3板…）：云端 13.7.15 起才带这一列，老档案没有就是空
+        boardType: String(at(row, 'board', '') || '')
       };
     }).filter(Boolean);
     if (!rows.length) return null;
     var time = String(doc.time || id.replace('_', ' '));
+    // 东财独有（同花顺榜外）的那几十只，13.7.15 起随记录一起下发；
+    // 缺了它历史档的东财列只能排到 75，并集也就拼不到 125 行
+    var emExtra = [];
+    if (Array.isArray(doc.emExtra) && doc.emExtra.length) {
+      emExtra = doc.emExtra.map(function (x) {
+        if (!x || !x.code) return null;
+        var suf = x.ex === '沪' ? '.SH' : (x.ex === '京' || x.ex === '北' ? '.BJ' : '.SZ');
+        return {
+          ticker: String(x.code),
+          thscode: String(x.code) + suf,
+          name: String(x.name || ''),
+          price: x.price == null ? null : x.price,
+          changePct: x.chg == null ? null : x.chg,
+          heat: null,
+          rank: null,
+          emRank: x.em == null ? null : x.em,
+          emRankChange: null,
+          emHisChange: null,
+          exchange: x.ex || (suf === '.SH' ? '沪' : suf === '.BJ' ? '北' : '深'),
+          from: 'em'
+        };
+      }).filter(function (x) { return x && x.name; });
+    }
     return {
       id: id, sheetName: id, capturedAt: time,
       capturedAtIso: cloudIso(time), reason: 'cloud',
-      count: rows.length, rows: rows
+      count: rows.length, rows: rows,
+      emExtra: emExtra,
+      emMeta: { at: time, count: emExtra.length, error: null }
     };
   }
 
