@@ -70,7 +70,7 @@ async function fetchEmHot() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'User-Agent': UA, Referer: 'https://quote.eastmoney.com/' },
     body: EM_HOT_BODY,
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const json = await resp.json();
@@ -94,7 +94,7 @@ async function fetchTxSnapshot(list) {
     try {
       const resp = await fetch(TX_QUOTE_URL + q, {
         headers: { Referer: 'https://gu.qq.com/', 'User-Agent': UA },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(30000),
       });
       const text = new TextDecoder('gbk').decode(Buffer.from(await resp.arrayBuffer()));
       for (const line of text.split(';')) {
@@ -116,7 +116,7 @@ async function fetchTxSnapshot(list) {
 }
 
 /** 同花顺涨停池：code → { reason, boardType } */
-async function fetchThsReasons(dateYmd) {
+export async function fetchThsReasons(dateYmd) {
   const qs = new URLSearchParams({
     page: '1',
     limit: '200',
@@ -126,18 +126,28 @@ async function fetchThsReasons(dateYmd) {
     order_type: '0',
     date: dateYmd,
   });
-  const resp = await fetch(`${THS_POOL_URL}?${qs.toString()}`, {
+  const url = `${THS_POOL_URL}?${qs.toString().replace(/%2C/g, ',')}`;
+  if (process.env.FUYAO_DEBUG) console.log('[dbg] ths url =', url, 'date =', dateYmd);
+  const resp = await fetch(url, {
     headers: { 'User-Agent': UA, Referer: 'https://data.10jqka.com.cn/datacenterph/limitup/limtupInfo.html', Accept: '*/*' },
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
-  const json = await resp.json();
+  const raw = await resp.text();
+  if (process.env.FUYAO_DEBUG) console.log('[dbg] ths len =', raw.length, 'head =', raw.slice(0, 120));
+  const json = JSON.parse(raw);
   if (!json || json.status_code !== 0) throw new Error('同花顺返回异常');
+  if (process.env.FUYAO_DEBUG) console.log('[dbg] ths info =', ((json.data && json.data.info) || []).length);
   const map = new Map();
   for (const it of (json.data && json.data.info) || []) {
     const code = String(it.code || '');
     if (!code) continue;
-    map.set(code, { reason: String(it.reason_type || '').trim(), boardType: String(it.limit_up_type || '').trim() });
+    // high_days = 首板/2板/3板…（连板高度）；limit_up_type 是板型（换手板/一字板），不是连板数
+    map.set(code, {
+      reason: String(it.reason_type || '').trim(),
+      boardType: String(it.high_days || '').trim(),
+      boardShape: String(it.limit_up_type || '').trim(),
+    });
   }
   return map;
 }
@@ -360,7 +370,11 @@ async function capture() {
     let hit = 0;
     for (const s of rows) {
       const r = reasons.get(s.ticker);
-      if (r && r.reason) { s.reason = r.reason; hit++; }
+      if (!r) continue;
+      if (r.reason) { s.reason = r.reason; hit++; }
+      // 连板类型（首板 / 2板 / 3板…）：以前只取 reason，boardType 被丢掉了，
+      // 导致云端历史档的「连板」列整列空。这里一并落进记录。
+      if (r.boardType) s.boardType = r.boardType;
     }
     console.log(`[ok] 涨停原因命中 ${hit} 只`);
   } catch (e) {
@@ -545,7 +559,7 @@ export function writeRecordFeed() {
     const m = id.match(/^(\d{4}-\d{2}-\d{2})_(\d{2})-(\d{2})$/);
     const time = rec.capturedAt || (m ? `${m[1]} ${m[2]}:${m[3]}` : id);
 
-    // 数组代替对象压缩体积：[排名, 代码, 名称, 现价, 涨幅, 热度, 市场, 东财名次, 概念]
+    // 数组代替对象压缩体积：[排名, 代码, 名称, 现价, 涨幅, 热度, 市场, 东财名次, 连板, 概念]
     const rows = rec.rows.map((s) => [
       s.rank,
       s.ticker || '',
@@ -555,13 +569,26 @@ export function writeRecordFeed() {
       s.heat != null && Number.isFinite(s.heat) ? Math.round(s.heat) : null,
       s.exchange || '',
       s.emRank != null && Number.isFinite(Number(s.emRank)) ? Number(s.emRank) : null,
+      s.boardType || '',
       s.reason || '',
     ]);
 
+    // 东财独有（没进同花顺热榜）的那几十只。以前这里只写 rows，emExtra 被整个丢掉，
+    // 手机从云端拉历史档就只能看到 75 个东财名次 —— 现在原样带出去。
+    const emExtra = Array.isArray(rec.emExtra) ? rec.emExtra.map((x) => ({
+      code: x.ticker || '',
+      name: x.name || '',
+      price: num2(x.price),
+      chg: num2(x.changePct),
+      em: x.emRank != null && Number.isFinite(Number(x.emRank)) ? Number(x.emRank) : null,
+      ex: x.exchange || '',
+    })).filter((x) => x.code && x.name) : [];
+
     const json = JSON.stringify({
       id, time,
-      fields: ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex', 'em', 'reason'],
+      fields: ['rank', 'code', 'name', 'price', 'chg', 'heat', 'ex', 'em', 'board', 'reason'],
       rows,
+      emExtra,
     });
     // 内容没变就不重写，避免每小时把全量历史文件全部改动一遍
     const target = path.join(outDir, `${id}.json`);
