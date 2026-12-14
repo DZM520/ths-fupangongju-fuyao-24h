@@ -67,6 +67,15 @@ jobs:
           KEEP_DAYS: "3650"
         run: node scripts/capture-limit.mjs
 
+      # capture 若因"本小时已抓过"skipped，就不会重建 docs/records。
+      # 这一步无条件重建，保证历史档全部带 board/emExtra（幂等，内容没变不重写）。
+      - name: 重建榜单明细（无条件）
+        continue-on-error: true
+        env:
+          TZ: Asia/Shanghai
+          KEEP_DAYS: "400"
+        run: node scripts/rebuild-feed.mjs
+
       - name: 提交结果
         run: |
           git config user.name "fuyao-bot"
