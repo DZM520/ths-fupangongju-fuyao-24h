@@ -68,7 +68,15 @@
     { p: '/limit',  name: '情绪',   key: 'limit' },
     { p: '/notes.html', name: '笔记', key: 'notes' }
   ];
-  var DEFAULT_ORDER = ['dashboard', 'trend', 'freq', 'lianban', 'limit', 'notes'];
+  /* 安卓 App 跑在 file:///android_asset/www 下，包里只有 24h 一页：
+     其余 5 页已从 APK 裁掉，导航裁到只剩 24h，避免点出 404。
+     网页版与桌面端（http://）不受影响，仍是全量 6 页。 */
+  try {
+    if (location.protocol === 'file:') {
+      PAGES = PAGES.filter(function (pg) { return pg.key === 'dashboard'; });
+    }
+  } catch (e) {}
+  var DEFAULT_ORDER = PAGES.map(function (pg) { return pg.key; });
   var ORDER_KEY = 'fuyao_nav_order_v3';
   var PAGES_BY_KEY = {};
   PAGES.forEach(function (pg) { PAGES_BY_KEY[pg.key] = pg; });
