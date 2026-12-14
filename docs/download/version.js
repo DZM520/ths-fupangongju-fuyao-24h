@@ -1,13 +1,13 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
-  version: '13.7.14',
+  version: '13.7.15',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   ios: 'https://fuyao-hot-download-v2.app.workbuddy.host/ios/index.html?sharecode=POGJGT7FPB',
   date: '2026-12-14',
-  notes: '手机端历史档修复：原生层补上 /api/limit/day，历史档的连板数/概念改用本地涨停池（原来整列显示「—」），表头与列宽和最近一档完全对齐。',
-  apkSha: '7eb1125b344f9ab1a7cd28a14398573735af688df9a95fc83f6c3d030265cc59',
-  exeSha: '13515bd8d3ff4a8793f08f239606b15f3aa9d1fef71632411d6f99c8529ab196',
+  notes: '手机端东财榜补齐 100 个名次：没进同花顺热榜的东财股票单列进「两榜并集」，现价涨幅由腾讯行情补；历史档连板/概念继续走本地涨停池。',
+  apkSha: 'a01e1553c0096fe51abd774e00a2fcb948906730f4c8eda15c8c9f78f72ade4d',
+  exeSha: 'a8df22656aedf4607315bd2483cccfaced04cc6e5bdeaaae33f698015d6fac81',
   apkSize: '2 MB',
   exeSize: '33.8 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
