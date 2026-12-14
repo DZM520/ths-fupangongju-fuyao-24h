@@ -6,7 +6,7 @@ window.FuyaoVersion = {
   ios: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/ios/index.html',
   date: '2026-12-14',
   notes: '安卓端「记录管理」删除加墓碑：手删的档不再被整点补抓或云同步写回；云端历史档补齐连板高度与概念，东财补全随档保留。',
-  apkSha: 'aac558830a942811f4e889f9700092aff8eab11ff9da0fcbc32901474831646b',
+  apkSha: '1d34db6862c6678caeeb9dcad87cf0968c517714604eeb19f70bcc98d4f3dd9f',
   exeSha: 'ba8d0a072eb7d721f7fe466063bb5b0e3657c16b2b1a6538fbf0abaf41f36df8',
   apkSize: '2 MB',
   exeSize: '33.8 MB',
