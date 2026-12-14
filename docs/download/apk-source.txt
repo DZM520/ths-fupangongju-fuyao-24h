@@ -1,5 +1,6 @@
-source=https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/download/v13.7.1/FuyaoHotLocal.apk
-apk_sha256=66873bd784b3ed90d59e9f285bc0e16fe90d3c645328f396c7c1d0aa802a0e53
-exe_source=https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/download/v13.7.1/FuyaoHotSetupCN.exe
-version=13.7.1
-updated=2026-12-12 22:30 +08:00
+source=https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/download/v13.7.20/FuyaoHotLocal.apk
+apk_sha256=dd0558f0c935299b1c5093b1b23e251b721f89b757e3fe746f6efa13ef2dc786
+exe_source=https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/download/v13.7.20/FuyaoHotSetupCN.exe
+version=13.7.20
+updated=2026-12-14 04:20 +08:00
+release_policy=仅保留最近三版（13.7.18 / 13.7.19 / 13.7.20），更早版本已全部下线
