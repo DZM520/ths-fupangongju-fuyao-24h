@@ -209,7 +209,7 @@ document.write('<script src="'+src+'"><\/script>');
     <h2>
       <span class="seg" id="viewSeg">
         <button data-v="pool" class="on">今日涨停池</button>
-        <button data-v="ladder">14 日天梯</button>
+        <button data-v="ladder">连板天梯</button>
       </span>
       <span class="sp"></span>
       <small id="viewHint"></small>
@@ -671,9 +671,9 @@ document.write('<script src="'+src+'"><\/script>');
 
   var POOL = '/api/a-share/special-data/limit-up-pool';
   var LADDER = '/api/a-share/special-data/limit-up-ladder';
+  var LADDER_JSON = 'lianban-ladder.json';   // 构建时从云端收盘快照聚合好的天梯
   var EM = 'https://push2ex.eastmoney.com/';
   var UT = '7eea3edcaed734bea9cbfc24409ed989';
-  var MAX_DAYS = 14;          // 天梯覆盖的交易日数（桌面端是 30，静态站控制请求量）
   var cache = null, cacheAt = 0, CACHE_MS = 3 * 60 * 1000;
 
   function pad2(n) { return String(n).padStart(2, '0'); }
@@ -756,81 +756,49 @@ document.write('<script src="'+src+'"><\/script>');
     };
   }
 
-  function buildLadder(dayPools) {
-    var days = [];
-    dayPools.forEach(function (p) {
-      if (!p || !p.list || !p.list.length) return;
-      var counts = {}, members = {}, maxStreak = 0;
-      p.list.forEach(function (r) {
-        var k = Math.max(1, r.lbc || 1);
-        counts[k] = (counts[k] || 0) + 1;
-        if (!members[k]) members[k] = [];
-        members[k].push({ code: String(r.c), name: r.n, seal: r.fund || 0, t: fmtTime(r.fbt) });
-        if (k > maxStreak) maxStreak = k;
-      });
-      days.push({
-        date: p.date,
-        total: p.list.length,
-        broken: 0,
-        down: 0,
-        max_streak: maxStreak,
-        counts: counts,
-        members: members
-      });
+  function dayFromPool(list, date) {
+    var counts = {}, members = {}, maxStreak = 0;
+    (list || []).forEach(function (r) {
+      var k = Math.max(1, r.lbc || 1);
+      counts[k] = (counts[k] || 0) + 1;
+      if (!members[k]) members[k] = [];
+      members[k].push({ code: String(r.c), name: r.n, seal: r.fund || 0, t: fmtTime(r.fbt) });
+      if (k > maxStreak) maxStreak = k;
     });
     return {
-      ok: true,
-      days: days,
-      count: days.length,
-      range: days.length ? [days[0].date, days[days.length - 1].date] : [],
-      note: '按东财涨停池按日聚合，覆盖最近 ' + days.length + ' 个交易日；炸板/跌停家数静态版不单列',
-      source: 'eastmoney-web'
+      date: date, total: (list || []).length, broken: 0, down: 0,
+      max_streak: maxStreak, counts: counts, members: members, live: true
     };
+  }
+
+  // 天梯的历史交易日来自构建时聚合好的 lianban-ladder.json（云端收盘快照），页面只读一个本地小文件
+  function readStaticLadder() {
+    return origFetch(LADDER_JSON, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function () { return { days: [] }; });
   }
 
   function loadAll() {
     if (cache && Date.now() - cacheAt < CACHE_MS) return Promise.resolve(cache);
     var today = ymd(new Date());
-    return emPool(today).then(function (t) {
+    return Promise.all([emPool(today), readStaticLadder()]).then(function (res) {
+      var t = res[0], stat = res[1] || { days: [] };
       var tradeDate = t.qdate || today;
-      var dates = [];
-      for (var i = 1; i <= 26; i++) dates.push({ raw: shiftYmd(tradeDate, -i) });
-      var out = [{ date: tradeDate, list: t.list }];
-      var done = 0;
-      // 每次并发 3 个，够快又不容易被限流
-      return new Promise(function (resolve) {
-        var cursor = 0, running = 0;
-        function pump() {
-          while (running < 3 && cursor < dates.length && out.length < MAX_DAYS) {
-            (function (idx) {
-              cursor++; running++;
-              var d = dates[idx].raw;
-              emPool(d).then(function (r) {
-                if (r.list && r.list.length) out.push({ date: d, list: r.list });
-              }).catch(function () {}).then(function () {
-                running--;
-                if (out.length >= MAX_DAYS || (cursor >= dates.length && running === 0)) {
-                  out.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
-                  resolve({
-                    pool: buildPool(t.list, tradeDate),
-                    ladder: buildLadder(out),
-                    at: Date.now()
-                  });
-                } else pump();
-              });
-            })(cursor);
-          }
-          if (cursor >= dates.length && running === 0) {
-            out.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
-            resolve({ pool: buildPool(t.list, tradeDate), ladder: buildLadder(out), at: Date.now() });
-          }
-        }
-        pump();
-      });
-    }).then(function (d) {
-      cache = d; cacheAt = Date.now();
-      return d;
-    });
+      var days = (stat.days || []).filter(function (d) { return d && d.date !== tradeDate; });
+      if (t.list && t.list.length) days.push(dayFromPool(t.list, tradeDate));
+      days.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+      return {
+        pool: buildPool(t.list, tradeDate),
+        ladder: {
+          ok: true, days: days, count: days.length,
+          range: days.length ? [days[0].date, days[days.length - 1].date] : [],
+          note: '收盘快照 + 今日实时聚合，覆盖 ' + days.length + ' 个交易日',
+          source: 'cloud-snapshots+eastmoney'
+        },
+        at: Date.now()
+      };
+    }).then(function (d) { cache = d; cacheAt = Date.now(); return d; });
   }
 
   window.fetch = function (input, opts) {
