@@ -9515,35 +9515,63 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 <script>
-/* 公开站：首次访问本机无记录时，自动从云端源同步一次；同步完成后刷新一次把数据画出来 */
+/* 公开站：每次打开（以及页面长时间挂着时）主动向云端增量同步，10 分钟冷却。
+   之前只在「本机一条记录都没有」时同步一次，导致第二次打开永远停在旧数据。 */
 (function () {
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      try {
-        var N = window.Native;
-        if (!N || !N.stats || !N.cloudSync) return;
-        var st = JSON.parse(N.stats() || '{}');
-        if (st && st.total > 0) return;
-        if (sessionStorage.getItem('fuyao.autoSyncTried') === '1') return;
-        sessionStorage.setItem('fuyao.autoSyncTried', '1');
-        var b = document.getElementById('cloudSyncBtn');
-        if (!b) return;
-        b.click();
-        var t0 = Date.now();
-        var timer = setInterval(function () {
-          try {
-            var s = JSON.parse(N.cloudSyncStatus() || '{}');
-            if (s && !s.running) {
-              clearInterval(timer);
-              if ((s.added || 0) > 0) location.reload();
-            } else if (Date.now() - t0 > 150000) {
-              clearInterval(timer);
+  var EVERY = 10 * 60 * 1000;
+  var TIP = null;
+  function tip(text, keep) {
+    if (!TIP) {
+      TIP = document.createElement('div');
+      TIP.style.cssText = 'position:fixed;left:16px;bottom:16px;z-index:99999;padding:8px 12px;' +
+        'border-radius:8px;background:rgba(32,28,26,.86);color:#fff;font-size:12px;' +
+        'line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .3s';
+      document.body.appendChild(TIP);
+    }
+    TIP.textContent = text;
+    TIP.style.opacity = '1';
+    if (!keep) setTimeout(function () { if (TIP) TIP.style.opacity = '0'; }, 2600);
+  }
+  function run(force) {
+    try {
+      var N = window.Native;
+      if (!N || !N.stats || !N.cloudSync) return;
+      var last = +(localStorage.getItem('fuyao.autoSyncAt') || 0);
+      if (!force && Date.now() - last < EVERY) return;
+      var st = JSON.parse(N.stats() || '{}');
+      var s0 = JSON.parse(N.cloudSyncStatus() || '{}');
+      if (s0 && s0.running) return;
+      localStorage.setItem('fuyao.autoSyncAt', String(Date.now()));
+      var first = !(st && st.total > 0);
+      tip(first ? '首次打开，正在从云端同步历史数据…（约 30–60 秒）' : '正在检查云端新数据…', true);
+      var b = document.getElementById('cloudSyncBtn');
+      if (b) b.click(); else N.cloudSync();
+      var t0 = Date.now();
+      var timer = setInterval(function () {
+        try {
+          var s = JSON.parse(N.cloudSyncStatus() || '{}');
+          if (s && !s.running) {
+            clearInterval(timer);
+            if (s.error) { tip('云端同步失败：' + s.error); return; }
+            if ((s.added || 0) > 0) {
+              tip('云端有 ' + s.added + ' 条新数据，正在刷新…', true);
+              setTimeout(function () { location.reload(); }, 900);
+            } else {
+              tip('已是最新（云端共 ' + (s.cloudTotal || 0) + ' 条）');
             }
-          } catch (e) { clearInterval(timer); }
-        }, 1200);
-      } catch (e) {}
-    }, 400);
+          } else if (Date.now() - t0 > 180000) {
+            clearInterval(timer);
+            tip('云端同步超时，可到「设置」手动重试');
+          }
+        } catch (e) { clearInterval(timer); }
+      }, 1000);
+    } catch (e) {}
+  }
+  window.addEventListener('load', function () { setTimeout(function () { run(false); }, 600); });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) setTimeout(function () { run(false); }, 300);
   });
+  setInterval(function () { if (!document.hidden) run(false); }, 5 * 60 * 1000);
 })();
 </script>
 <script>

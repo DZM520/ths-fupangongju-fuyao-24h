@@ -771,21 +771,76 @@ document.write('<script src="'+src+'"><\/script>');
     };
   }
 
-  // 天梯的历史交易日来自构建时聚合好的 lianban-ladder.json（云端收盘快照），页面只读一个本地小文件
+  // 天梯：本地 lianban-ladder.json 是构建期快照，先读它；再向云端 data/ 增量补齐更新的交易日，
+  // 这样桌面端每天传的收盘快照不用等我重新发版也能出现在站上。
+  var CLOUD = 'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/data/';
+
+  function dayFromSnapshot(snap, date) {
+    var up = (snap && snap.limitUp) || [];
+    if (!up.length || up.length > 200) return null;   // >200 家基本是抓取串数，不进天梯
+    var counts = {}, members = {}, mx = 0;
+    up.forEach(function (s) {
+      var k = Math.max(1, s.streak || 1);
+      counts[k] = (counts[k] || 0) + 1;
+      (members[k] = members[k] || []).push({
+        code: s.code, name: s.name, seal: s.sealFund || 0, t: s.firstSealAt || ''
+      });
+      if (k > mx) mx = k;
+    });
+    return {
+      date: date, total: up.length,
+      broken: (snap.broken || []).length, down: (snap.down || []).length,
+      max_streak: mx, counts: counts, members: members
+    };
+  }
+
+  function readCloudExtra(stat) {
+    var base = stat && stat.days ? stat.days : [];
+    return origFetch(CLOUD + 'limit-index.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var items = (j.items || []).slice(0, 30);
+      var latest = {};
+      items.forEach(function (it) {
+        var td = it.tradeDate;
+        if (td && !latest[td]) latest[td] = it;   // 同一交易日只取 index 里最新的一份
+      });
+      var have = {};
+      base.forEach(function (d) { have[d.date] = 1; });
+      var need = Object.keys(latest).filter(function (td) { return !have[td]; })
+        .map(function (td) { return latest[td]; });
+      if (!need.length) return base;
+      return Promise.all(need.map(function (it) {
+        return origFetch(CLOUD + 'limit/' + encodeURIComponent(it.id) + '.json', { cache: 'no-store' })
+          .then(function (r) { return r.json(); })
+          .then(function (s) { return dayFromSnapshot(s, it.tradeDate); })
+          .catch(function () { return null; });
+      })).then(function (extra) {
+        var days = base.slice();
+        extra.forEach(function (d) {
+          if (d && !days.some(function (x) { return x.date === d.date; })) days.push(d);
+        });
+        days.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+        return days;
+      });
+    }).catch(function () { return base; });
+  }
+
   function readStaticLadder() {
     return origFetch(LADDER_JSON, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    }).catch(function () { return { days: [] }; });
+    }).catch(function () { return { days: [] }; })
+      .then(readCloudExtra);
   }
 
   function loadAll() {
     if (cache && Date.now() - cacheAt < CACHE_MS) return Promise.resolve(cache);
     var today = ymd(new Date());
     return Promise.all([emPool(today), readStaticLadder()]).then(function (res) {
-      var t = res[0], stat = res[1] || { days: [] };
-      var tradeDate = t.qdate || today;
-      var days = (stat.days || []).filter(function (d) { return d && d.date !== tradeDate; });
+      var t = res[0], tradeDate = t.qdate || today;
+      var days = (res[1] || []).filter(function (d) { return d && d.date !== tradeDate; });
       if (t.list && t.list.length) days.push(dayFromPool(t.list, tradeDate));
       days.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
       return {
