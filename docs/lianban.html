@@ -814,5 +814,25 @@ document.write('<script src="'+src+'"><\/script>');
   };
 })();
 
-</script></body>
+</script><script>
+/* 静态站兜底：页面里 goPage 有多份（shared-nav 一份、各页骨架一份），最后一份对
+   不认识的页会直接 location.href = '/lianban.html'；Pages 站点在仓库子目录下，
+   这个绝对路径会变成域名根的 404。这里统一改写成同目录相对文件名。 */
+(function () {
+  if (!window.__FUYAO_STATIC_HOST) return;
+  var M = { '/': 'index.html', '/index.html': 'index.html', '/trend': 'trend.html',
+            '/limit': 'limit.html', '/freq': 'freq.html', '/heat': 'heat.html',
+            '/history': 'history.html', '/lianban': 'lianban.html', '/lianban.html': 'lianban.html' };
+  window.goPage = function (p) {
+    if (!p) return;
+    var k = M[p];
+    if (!k) {
+      k = String(p).replace(/^\/+/, '');
+      if (!/\.html?$/.test(k)) k = k.replace(/\/$/, '') + '.html';
+    }
+    location.href = k + location.search;
+  };
+})();
+</script>
+</body>
 </html>
