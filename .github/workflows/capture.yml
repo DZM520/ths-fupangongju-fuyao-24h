@@ -37,6 +37,22 @@ jobs:
         with:
           node-version: "20"
 
+      # 历史数据同步包（一次性）：内含每档的连板高度/概念/东财补全。
+      # 解压到 data/records 后，capture.mjs 的 writeRecordFeed 会按新格式重建
+      # docs/records，历史档就不再是整列「—」。
+      - name: 解压历史数据同步包（如存在）
+        run: |
+          if [ -f data/records.zip ]; then
+            echo "发现 data/records.zip ($(du -h data/records.zip | cut -f1))，解压"
+            mkdir -p data/records
+            unzip -o -q data/records.zip -d data/records
+            echo "data/records 现有 $(ls data/records | wc -l) 个文件"
+            # 解压后删包，避免每次 checkout 都拖 4.7MB 且重复解压
+            rm -f data/records.zip
+          else
+            echo "无 data/records.zip，跳过（已同步过或首次运行）"
+          fi
+
       - name: 抓取热榜 + 生成数据
         env:
           FUYAO_API_KEY: ${{ secrets.FUYAO_API_KEY }}
