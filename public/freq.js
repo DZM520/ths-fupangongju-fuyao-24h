@@ -8,7 +8,7 @@
   // rangeMode: 'quick'（hours）| 'custom'（from/to 时间戳）| 'all'
   var state = { top: 20, hours: 24, from: 0, to: 0, rangeMode: 'quick',
     data: null, hidden: new Set(), query: '', resetScroll: true, pick: -1,
-    focus: '', boardMap: null, downSet: null, src: 'ths' };   /* src: ths=同花顺名次 / em=东财名次 */
+    focus: '', boardMap: null, downSet: null, src: 'ths', sortBy: 'cnt' /* 排序口径：cnt=按上榜档数 / enterN=按进前N名档数 */ };   /* src: ths=同花顺名次 / em=东财名次 */
   var freqRankN = 10; // 高频榜「前N名X档」列统计口径（默认前10名）
   var customOpen = false;
   var colorCache = new Map();
@@ -457,12 +457,21 @@
           emCnt: emCnt, emBest: emBest, emLast: emLast });
       }
     });
-    list.sort(function (a, b) { return b.cnt - a.cnt || a.best - b.best; });
+    /* 排序口径：默认按上榜档数；切到「前N名」时按进前 N 名档数，同档再用最好名次兜底 */
+    var sortBy = state.sortBy;
+    list.sort(function (a, b) {
+      if (sortBy === 'enterN') return (b.enterN - a.enterN) || (a.best - b.best) || (b.cnt - a.cnt);
+      return (b.cnt - a.cnt) || (a.best - b.best) || (b.enterN - a.enterN);
+    });
     var total = list.length;
     list = list.slice(0, showN);
 
+    var hintEl = $('freqSortHint');
+    if (hintEl) hintEl.textContent = sortBy === 'enterN' ? ('按前' + fN + '名') : '按上榜';
+
     var desc = $('freqDesc');
-    if (desc) desc.textContent = '共 ' + total + ' 只 · 按上榜档数排序 · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数 · ' +
+    if (desc) desc.textContent = '共 ' + total + ' 只 · 排序=' + (sortBy === 'enterN' ? ('进前' + fN + '名的档数') : '上榜档数') +
+      ' · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数 · ' +
       '口径：' + (useEm ? '东财' : '同花顺');
     if (!list.length) { box.innerHTML = '<div class="empty">所选区间没有上榜记录</div>'; return; }
 
@@ -540,6 +549,20 @@
     v = Math.max(v, 5);   /* 只保留下限，上限交给 stage */
     freqRankEl.value = v; freqRankN = v;
     try { localStorage.setItem(FREQ_N_KEY, String(v)); } catch (e) {}
+    if (state.data) renderFreqBoard(state.data, state.src === 'em');
+  });
+  /* 排序口径：点「上榜排行」在 按上榜档数 ↔ 按进前N名档数 之间切换，选择记在本地 */
+  var FREQ_SORT_KEY = 'fuyao_freq_sort';
+  try {
+    var savedSort = localStorage.getItem(FREQ_SORT_KEY);
+    if (savedSort === 'enterN' || savedSort === 'cnt') state.sortBy = savedSort;
+  } catch (e) {}
+  var freqSortTitle = $('freqSortTitle');
+  var freqSortHintEl0 = $('freqSortHint');
+  if (freqSortHintEl0) freqSortHintEl0.textContent = state.sortBy === 'enterN' ? ('按前' + freqRankN + '名') : '按上榜';
+  if (freqSortTitle) freqSortTitle.addEventListener('click', function () {
+    state.sortBy = state.sortBy === 'enterN' ? 'cnt' : 'enterN';
+    try { localStorage.setItem(FREQ_SORT_KEY, state.sortBy); } catch (e) {}
     if (state.data) renderFreqBoard(state.data, state.src === 'em');
   });
   /* 「全部」：条数直接给到足够大，渲染时按实际上榜数截断 */
