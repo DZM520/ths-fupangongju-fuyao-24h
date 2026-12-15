@@ -398,7 +398,7 @@
   /* ===== 高频上榜榜：按上榜次数排 TOP ===== */
   /* 各档时间的排名序列：紧凑名次 chip，悬停显示完整日期时刻与名次；最好名次高亮
      顺序：左→右 = 最新→最早（ranks/times 本身是按时间升序建的，所以这里倒着遍历） */
-  function rankSeq(ranks, times, n, best, fN) {
+  function rankSeq(ranks, times, n, best, fN, stage) {
     var html = '';
     for (var i = n - 1; i >= 0; i--) {
       var r = ranks[i];
@@ -410,8 +410,10 @@
       }
       var isBest = (r === best);
       var isHot = (r <= fN);
-      html += '<i class="freq-rk' + (isHot ? ' hot' : '') + (isBest ? ' best' : '') +
-        '" title="' + esc(at) + ' · 第 ' + r + ' 名">' + r + '</i>';
+      /* 超出顶部「前N名」的名次照实显示，但灰掉且不计入上榜档数 */
+      var isOver = stage != null && r > stage;
+      html += '<i class="freq-rk' + (isHot ? ' hot' : '') + (isBest ? ' best' : '') + (isOver ? ' over' : '') +
+        '" title="' + esc(at) + ' · 第 ' + r + ' 名' + (isOver ? '（未进前' + stage + '）' : '') + '">' + r + '</i>';
     }
     return '<span class="freq-seq">' + html + '</span>';
   }
@@ -437,6 +439,9 @@
       for (var i = 0; i < n; i++) {
         var r = src[i];
         if (r == null || !isFinite(r)) continue;
+        /* 「上榜」= 进前 stage 名。超过 stage 的名次照实画在序列里，但不计入档数，
+           否则几乎所有热门股都会满区间档数，排序退化成按最好名次。 */
+        if (r > stage) continue;
         if (cnt === 0) first = r;
         cnt++;
         if (r < best) best = r;
@@ -472,7 +477,7 @@
 
     var desc = $('freqDesc');
     if (desc) desc.textContent = '共 ' + total + ' 只 · 排序=' + (sortBy === 'enterN' ? ('进前' + fN + '名的档数') : '上榜档数') +
-      ' · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数 · ' +
+      ' · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数（超出前' + stage + '的名次灰显不计） · ' +
       '口径：' + (useEm ? '东财' : '同花顺');
     if (!list.length) { box.innerHTML = '<div class="empty">所选区间没有上榜记录</div>'; return; }
 
@@ -481,12 +486,17 @@
       var dcls = delta > 0 ? 'freq-up' : delta < 0 ? 'freq-down' : 'freq-flat';
       var dtxt = delta > 0 ? '↑' + delta : delta < 0 ? '↓' + Math.abs(delta) : '—';
       var emTxt = x.emLast == null ? '—' : ('#' + x.emLast);
+      /* 第一个统计格跟着「排序口径」走：按上榜时显示上榜档数，按前N名时显示前N名档数，
+         这样列表顺序永远能用眼前这个数字解释，不用心算另一个口径 */
+      var leadStat = sortBy === 'enterN'
+        ? '<span class="freq-stat" title="区间内进入前 ' + fN + ' 名的档数（其中上榜 ' + x.cnt + ' 档）">前' + fN + '名<b>' + x.enterN + '</b></span>'
+        : '<span class="freq-stat" title="区间内进入前 ' + stage + ' 名的档数（其中前' + fN + '名 ' + x.enterN + ' 档）">上榜<b>' + x.cnt + '</b></span>';
       return '<div class="freq-row' + (state.focus === x.ticker ? ' focused' : '') + '" data-t="' + esc(x.ticker) + '">' +
         '<span class="freq-idx">' + (idx + 1) + '</span>' +
         '<span class="freq-name-cell"><span class="freq-name" data-code="' + esc(x.ticker) + '" title="点看 K 线">' + esc(x.name || x.ticker) + '</span>' +
           '<i class="freq-delta ' + dcls + '" title="区间内名次变化">' + dtxt + '</i></span>' +
-        rankSeq(x.ranks, d.times, n, x.best, fN) +
-        '<span class="freq-stat" title="区间内进入前 ' + fN + ' 名的档数（区间上榜共 ' + x.cnt + ' 档）">前' + fN + '名<b>' + x.enterN + '</b></span>' +
+        rankSeq(x.ranks, d.times, n, x.best, fN, stage) +
+        leadStat +
         '<span class="freq-stat" title="同花顺热榜 · 区间最好名次 #' + x.best + '">同花顺<b>#' + x.best + '</b></span>' +
         '<span class="freq-stat em-stat" title="东财人气榜 · 最新 #' + (x.emLast == null ? '未上榜' : x.emLast) + (x.emBest === 999 ? '' : ' · 区间最好 #' + x.emBest) + '">东财<b>' + emTxt + '</b></span>' +
 

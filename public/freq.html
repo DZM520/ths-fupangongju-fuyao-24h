@@ -187,6 +187,8 @@
   .freq-rk.best{background:rgba(255,154,94,.24);color:var(--accent);font-weight:700}
   .freq-rk.empty{background:transparent;color:rgba(120,132,148,.38);font-weight:400}
   /* 前N名（含N）chip 标红，跟随顶部「前N名次数」控件；best 用更深红强调 */
+  /* 超出顶部「前N名」的名次：灰显，只作参考，不计入上榜档数 */
+  .freq-rk.over{opacity:.34;background:transparent;font-weight:400}
   .freq-rk.hot{background:rgba(255,82,82,.16);color:#ff7675;font-weight:600}
   .freq-rk.best.hot{background:rgba(255,82,82,.3);color:#ff5252;font-weight:700;box-shadow:0 0 0 1px rgba(255,82,82,.5) inset}
   body.on-light .freq-rk.hot{background:rgba(198,40,40,.12);color:#c62828}
@@ -1471,7 +1473,7 @@ if ('serviceWorker' in navigator) {
   };
   // 统一设置面板：版本更新（与 dashboard 共用公网版本清单）
   (function () {
-    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.20';
+    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.21';
     var VERSION_URL = window.__FUYAO_VERSION_URL__ || 'https://fuyao-hot-download-v2.app.workbuddy.host/version.js?sharecode=POGJGT7FPB';
     var DOWNLOAD_URL = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
     function cmp(a, b) {
