@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.20';
+  var VERSION = '13.7.21';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -947,6 +947,8 @@
   .freq-rk.best{background:rgba(255,154,94,.24);color:var(--accent);font-weight:700}
   .freq-rk.empty{background:transparent;color:rgba(120,132,148,.38);font-weight:400}
   /* 前N名（含N）chip 标红，跟随顶部「前N名次数」控件；best 用更深红强调 */
+  /* 超出顶部「前N名」的名次：灰显，只作参考，不计入上榜档数 */
+  .freq-rk.over{opacity:.34;background:transparent;font-weight:400}
   .freq-rk.hot{background:rgba(255,82,82,.16);color:#ff7675;font-weight:600}
   .freq-rk.best.hot{background:rgba(255,82,82,.3);color:#ff5252;font-weight:700;box-shadow:0 0 0 1px rgba(255,82,82,.5) inset}
   body.on-light .freq-rk.hot{background:rgba(198,40,40,.12);color:#c62828}
@@ -5714,7 +5716,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
   /* ===== 高频上榜榜：按上榜次数排 TOP ===== */
   /* 各档时间的排名序列：紧凑名次 chip，悬停显示完整日期时刻与名次；最好名次高亮
      顺序：左→右 = 最新→最早（ranks/times 本身是按时间升序建的，所以这里倒着遍历） */
-  function rankSeq(ranks, times, n, best, fN) {
+  function rankSeq(ranks, times, n, best, fN, stage) {
     var html = '';
     for (var i = n - 1; i >= 0; i--) {
       var r = ranks[i];
@@ -5726,8 +5728,10 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       }
       var isBest = (r === best);
       var isHot = (r <= fN);
-      html += '<i class="freq-rk' + (isHot ? ' hot' : '') + (isBest ? ' best' : '') +
-        '" title="' + esc(at) + ' · 第 ' + r + ' 名">' + r + '</i>';
+      /* 超出顶部「前N名」的名次照实显示，但灰掉且不计入上榜档数 */
+      var isOver = stage != null && r > stage;
+      html += '<i class="freq-rk' + (isHot ? ' hot' : '') + (isBest ? ' best' : '') + (isOver ? ' over' : '') +
+        '" title="' + esc(at) + ' · 第 ' + r + ' 名' + (isOver ? '（未进前' + stage + '）' : '') + '">' + r + '</i>';
     }
     return '<span class="freq-seq">' + html + '</span>';
   }
@@ -5753,6 +5757,9 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       for (var i = 0; i < n; i++) {
         var r = src[i];
         if (r == null || !isFinite(r)) continue;
+        /* 「上榜」= 进前 stage 名。超过 stage 的名次照实画在序列里，但不计入档数，
+           否则几乎所有热门股都会满区间档数，排序退化成按最好名次。 */
+        if (r > stage) continue;
         if (cnt === 0) first = r;
         cnt++;
         if (r < best) best = r;
@@ -5788,7 +5795,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
 
     var desc = $('freqDesc');
     if (desc) desc.textContent = '共 ' + total + ' 只 · 排序=' + (sortBy === 'enterN' ? ('进前' + fN + '名的档数') : '上榜档数') +
-      ' · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数 · ' +
+      ' · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数（超出前' + stage + '的名次灰显不计） · ' +
       '口径：' + (useEm ? '东财' : '同花顺');
     if (!list.length) { box.innerHTML = '<div class="empty">所选区间没有上榜记录</div>'; return; }
 
@@ -5797,12 +5804,17 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       var dcls = delta > 0 ? 'freq-up' : delta < 0 ? 'freq-down' : 'freq-flat';
       var dtxt = delta > 0 ? '↑' + delta : delta < 0 ? '↓' + Math.abs(delta) : '—';
       var emTxt = x.emLast == null ? '—' : ('#' + x.emLast);
+      /* 第一个统计格跟着「排序口径」走：按上榜时显示上榜档数，按前N名时显示前N名档数，
+         这样列表顺序永远能用眼前这个数字解释，不用心算另一个口径 */
+      var leadStat = sortBy === 'enterN'
+        ? '<span class="freq-stat" title="区间内进入前 ' + fN + ' 名的档数（其中上榜 ' + x.cnt + ' 档）">前' + fN + '名<b>' + x.enterN + '</b></span>'
+        : '<span class="freq-stat" title="区间内进入前 ' + stage + ' 名的档数（其中前' + fN + '名 ' + x.enterN + ' 档）">上榜<b>' + x.cnt + '</b></span>';
       return '<div class="freq-row' + (state.focus === x.ticker ? ' focused' : '') + '" data-t="' + esc(x.ticker) + '">' +
         '<span class="freq-idx">' + (idx + 1) + '</span>' +
         '<span class="freq-name-cell"><span class="freq-name" data-code="' + esc(x.ticker) + '" title="点看 K 线">' + esc(x.name || x.ticker) + '</span>' +
           '<i class="freq-delta ' + dcls + '" title="区间内名次变化">' + dtxt + '</i></span>' +
-        rankSeq(x.ranks, d.times, n, x.best, fN) +
-        '<span class="freq-stat" title="区间内进入前 ' + fN + ' 名的档数（区间上榜共 ' + x.cnt + ' 档）">前' + fN + '名<b>' + x.enterN + '</b></span>' +
+        rankSeq(x.ranks, d.times, n, x.best, fN, stage) +
+        leadStat +
         '<span class="freq-stat" title="同花顺热榜 · 区间最好名次 #' + x.best + '">同花顺<b>#' + x.best + '</b></span>' +
         '<span class="freq-stat em-stat" title="东财人气榜 · 最新 #' + (x.emLast == null ? '未上榜' : x.emLast) + (x.emBest === 999 ? '' : ' · 区间最好 #' + x.emBest) + '">东财<b>' + emTxt + '</b></span>' +
 
@@ -7100,7 +7112,7 @@ if ('serviceWorker' in navigator) {
   };
   // 统一设置面板：版本更新（与 dashboard 共用公网版本清单）
   (function () {
-    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.20';
+    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.21';
     var VERSION_URL = window.__FUYAO_VERSION_URL__ || 'https://fuyao-hot-download-v2.app.workbuddy.host/version.js?sharecode=POGJGT7FPB';
     var DOWNLOAD_URL = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
     function cmp(a, b) {

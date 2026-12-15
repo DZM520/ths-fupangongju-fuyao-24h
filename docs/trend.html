@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.20';
+  var VERSION = '13.7.21';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -7471,7 +7471,7 @@ if ('serviceWorker' in navigator) {
   };
   // 统一设置面板：版本更新（与 dashboard 共用公网版本清单）
   (function () {
-    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.20';
+    var APP_VERSION = (window.FuyaoVersion && window.FuyaoVersion.version) || '13.7.21';
     var VERSION_URL = window.__FUYAO_VERSION_URL__ || 'https://fuyao-hot-download-v2.app.workbuddy.host/version.js?sharecode=POGJGT7FPB';
     var DOWNLOAD_URL = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
     function cmp(a, b) {
