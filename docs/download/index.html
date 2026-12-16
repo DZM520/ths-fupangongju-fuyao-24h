@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>聚焦 — 下载电脑版 / 安卓版</title>
+<title>下载</title>
 <link rel="icon" href="./favicon.ico"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <style>
 :root{--bg:#0b1220;--card:#141d2f;--line:rgba(255,255,255,.09);--txt:#e8eef7;--dim:#8fa3c0;--faint:#5d6f8c;--red:#e8384f;--red2:#ff6b6b;--redline:rgba(232,56,79,.55);--keybg:rgba(79,195,247,.08);--keyline:rgba(79,195,247,.3);--keytxt:#bfe7ff;--keylink:#7fd4ff}
@@ -48,8 +48,8 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
   <div class="hero">
     <img src="./icon-512.png" alt="应用图标">
     <div>
-      <h1>聚焦</h1>
-      <p class="sub">电脑 · 安卓 两端免费 · 下载即用</p>
+      <h1>下载</h1>
+      <p class="sub">电脑 / 安卓</p>
       <p class="updated">更新于 <b id="updatedAt">2026-12-15</b></p>
     </div>
   </div>
@@ -57,9 +57,9 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
   <div class="cards">
 
     <div class="card" id="apkCard">
-      <span class="badge">安卓推荐</span>
+      
       <h2><span class="ico"><svg width="17" height="17" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L116.18,64.35a10,10,0,1,0-17.27,10.06l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/></svg></span> 安卓版（APK）</h2>
-      <p class="desc">装到手机每小时自动抓取记录，电脑关机也照常跑</p>
+      <p class="desc">安卓</p>
       <a class="dl" id="apkBtn" href="https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>下载安卓 APK</a>
       <div class="meta">
         <span>版本 <b class="ver">v13.7.21</b></span>
@@ -70,9 +70,9 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
     </div>
 
     <div class="card" id="exeCard">
-      <span class="badge">电脑推荐</span>
+      
       <h2><span class="ico"><svg width="17" height="17" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg></span> 电脑版（Windows exe）</h2>
-      <p class="desc">一键安装，自带运行环境，无需 Node / Python / 数据库</p>
+      <p class="desc">Windows</p>
       <a class="dl alt" id="dlBtn" href="https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 21h14"/></svg>下载 Windows 安装包</a>
       <div class="meta">
         <span>版本 <b class="ver">v13.7.21</b></span>
@@ -83,30 +83,7 @@ footer{text-align:center;color:var(--faint);font-size:11.5px;margin-top:26px}
     </div>
   </div>
 
-  <div class="card">
-    <h2 class="sec"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span> 快速上手</h2>
-    <ol>
-      <li><b>安卓</b>：下载 APK → 允许「未知来源」→ 安装即用。</li>
-      <li><b>电脑</b>：双击 exe → 中文向导点「是」→ 自动打开 <code>127.0.0.1:8790</code>。</li>
-    </ol>
-    <p class="note">首次打开填 API Key（见下）；重装 / 更新不会覆盖已有配置和记录。</p>
-  </div>
-
-  <div class="card">
-    <h2 class="sec"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3z"/></svg></span> API Key（免费获取）</h2>
-    <div class="key"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3z"/></svg></span><span>数据来自扶摇 API（同花顺金融数据接口，<b>免费</b>）：<a href="https://fuyao.aicubes.cn/" target="_blank" rel="noreferrer">fuyao.aicubes.cn</a> → 注册登录 → 控制台复制 <code>sk-fuyao-...</code> Key → 粘贴进 App 点「保存并校验」。</span></div>
-  </div>
-
-  <div class="card">
-    <h2 class="sec"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M12 11.5V16"/></svg></span> 安装说明</h2>
-    <ul class="flat">
-      <li>各自设备独立记录：安装后从零开始，不共享、不回连分享者的数据。</li>
-      <li>安装包未签名：Windows 提示「已保护你的电脑」→ 点「更多信息」→「仍要运行」。</li>
-      <li>包内为纯净副本：不含 API Key 与历史记录，数据只存本机；仅供学习研究，不构成投资建议。</li>
-    </ul>
-  </div>
-
-  <footer>同花顺热榜 · 24h 无人值守记录 · 页面托管于 GitHub Pages，安装包来自 GitHub Releases</footer>
+  <footer>GitHub Pages</footer>
 </div>
 <script>
 (function () {
