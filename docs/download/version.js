@@ -6,7 +6,7 @@ window.FuyaoVersion = {
   date: '2026-12-18',
   notes: '时间段选择改为双月日历：先点开始日期、再点结束日期立即生效，起止时分可调；数据自动备份保留期提升到 500 天。',
   apkSha: '0903f3b3ac366af18f4cf3057c5e93a00c7d2027a474765e42cc075e63a7de3a',
-  exeSha: '54ca58a7677d28c84c6a76ebc9f01190d804646224bf7ad512ed2e0054c07e96',
+  exeSha: 'c04d08c8083db1728142bc5e61b001e1174dd77a84f2b4f8a1f97922a4a81852',
   apkSize: '1.3 MB',
   exeSize: '33.1 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
