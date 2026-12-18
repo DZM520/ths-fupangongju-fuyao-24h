@@ -1,12 +1,12 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
-  version: '13.7.28',
+  version: '13.7.29',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
-  date: '2026-12-18',
-  notes: '时间段选择改为双月日历：先点开始日期、再点结束日期立即生效，起止时分可调；数据自动备份保留期提升到 500 天。',
-  apkSha: '0903f3b3ac366af18f4cf3057c5e93a00c7d2027a474765e42cc075e63a7de3a',
-  exeSha: 'c04d08c8083db1728142bc5e61b001e1174dd77a84f2b4f8a1f97922a4a81852',
+  date: '2026-12-19',
+  notes: '从历史档点股票看日K时，自动定位到当天那根K线并高亮，读数显示当天行情与涨跌停状态。',
+  apkSha: 'b67309075973bd590993fc064e1bbff3f1685c1765c3012253b17884aad13649',
+  exeSha: 'd6657931484c7b1d942031265ba853655ec46a1ae567afaa8f0327453c8ceaf1',
   apkSize: '1.3 MB',
   exeSize: '33.1 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
