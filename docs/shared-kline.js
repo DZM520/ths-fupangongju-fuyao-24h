@@ -366,6 +366,9 @@
       '#fkModal .fk-chart svg{display:block}',
       '#fkModal .fk-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;',
       '  color:var(--fk-dim);font-size:12.5px;text-align:center;padding:20px}',
+      '#fkModal .fk-err{display:flex;flex-direction:column;align-items:center;gap:10px}',
+      '#fkModal .fk-retry{font:inherit;font-size:12.5px;font-weight:600;padding:5px 16px;border-radius:8px;',
+      '  border:1px solid var(--fk-accent);background:var(--fk-accent);color:#2a1608;cursor:pointer}',
       '#fkModal .fk-cursor{position:absolute;inset:0;pointer-events:none;display:none}',
       '#fkModal .fk-cursor i{position:absolute;top:0;bottom:0;width:1px;background:var(--fk-dim);opacity:.5}',
       '#fkModal .fk-cursor u{position:absolute;right:0;height:1px;background:var(--fk-dim);opacity:.45}',
@@ -589,6 +592,14 @@
       if (st.mode === 'min') drawMinute();
     });
     dom.chart = mask.querySelector('#fkChart');
+    /* 加载失败时的「重试」：按当前股票 + 当前锚点日期重新拉一次 */
+    dom.chart.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.fk-retry') : null;
+      if (!b) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (st.code) open(st.code, st.name, { keepNav: true, date: st.pinDate || '', mode: st.mode });
+    });
     dom.cursor = mask.querySelector('.fk-cursor');
     dom.maOv = mask.querySelector('#fkMaOv');
     dom.vmaOv = mask.querySelector('#fkVmaOv');
@@ -781,24 +792,57 @@
     return '';
   }
 
+  /* 带超时的 fetch：上游/本机服务卡住时不能让弹窗永远停在「加载中…」 */
+  function fetchT(url, opt, ms) {
+    opt = opt || {};
+    if (typeof AbortController === 'undefined') return fetch(url, opt);
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 12000);
+    var o2 = {};
+    for (var k in opt) o2[k] = opt[k];
+    o2.signal = ctl.signal;
+    return fetch(url, o2).then(function (r) { clearTimeout(timer); return r; }, function (e) {
+      clearTimeout(timer);
+      if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
+        var te = new Error('timeout'); te.name = 'TimeoutError'; throw te;
+      }
+      throw e;
+    });
+  }
+
   async function fetchCandles(code) {
     /* ① 本机服务 / APK 原生桥 */
+    var why = '';
     try {
-      var r = await fetch('/api/kline?code=' + encodeURIComponent(fullCodeOf(code)) + '&days=0', { cache: 'no-store' });
+      var r = await fetchT('/api/kline?code=' + encodeURIComponent(fullCodeOf(code)) + '&days=0', { cache: 'no-store' }, 12000);
       if (r && r.ok) {
         var j = await r.json();
         if (j && j.ok && j.items && j.items.length) return j.items;
-        if (j && j.error && /Key/.test(j.error)) { /* 服务端没配 Key，继续走官方 */ }
+        if (j && j.error) why = String(j.error);
+      } else if (r) {
+        why = '服务返回 HTTP ' + r.status;
       }
-    } catch (e) { /* file:// 或断网，走官方 */ }
+    } catch (e) {
+      if (e && e.name === 'TimeoutError') why = 'K线加载超时';
+      /* file:// 或断网，走官方 */
+    }
 
     /* ② 官方接口（需要 Key） */
     var key = defaultKey();
-    if (!key) throw new Error('取不到 K 线数据：本机服务不可用，且没有配置 API Key');
+    if (!key) {
+      if (why) throw new Error(/超时/.test(why) ? 'K线加载超时，请点重试' : why);
+      throw new Error('取不到 K 线数据：本机服务不可用，且没有配置 API Key');
+    }
     var end = Date.now(), start = end - 9 * 365 * 86400000;
     var url = API_BASE + '/api/a-share/prices/historical?thscode=' + encodeURIComponent(fullCodeOf(code)) +
       '&interval=1d&start=' + start + '&end=' + end + '&adjust=forward';
-    var resp = await fetch(url, { headers: { 'X-api-key': key, 'Accept': 'application/json' } });
+    var resp;
+    try {
+      resp = await fetchT(url, { headers: { 'X-api-key': key, 'Accept': 'application/json' } }, 12000);
+    } catch (e) {
+      if (e && e.name === 'TimeoutError') throw new Error('K线加载超时，请点重试');
+      throw e;
+    }
     if (!resp.ok) throw new Error('接口返回 HTTP ' + resp.status);
     var data = await resp.json();
     var arr = (data && data.item) || (data && data.data && data.data.item) || [];
@@ -1605,7 +1649,9 @@
   function hideMinCursor() {
     if (dom.cursor) dom.cursor.style.display = 'none';
     st.minHover = -1;
-    renderMinMeta(st.min && st.min.points ? st.min.points.length - 1 : 0);
+    /* 分时还在加载/没取到时，别把顶部「加载分时…」或错误提示清掉 */
+    if (!st.min || !st.min.ok || !st.min.points || !st.min.points.length) return;
+    renderMinMeta(st.min.points.length - 1);
   }
 
   /* 点日 K 的某根 -> 看那天的分时 */
@@ -2468,6 +2514,9 @@
     if (st.mode === 'min') { hideMinCursor(); return; }
     if (dom.cursor) dom.cursor.style.display = 'none';
     st.hover = -1;
+    /* 还在加载（或加载失败）时 items 为空：这时候离开图表不能去 renderMeta(-1)，
+       否则会把顶部的「加载中…」/错误提示清掉，只剩中间一行字 */
+    if (!st.items.length) return;
     /* 鼠标离开后回到指定日期（在视窗内的话），没有指定日期才回到最后一根 */
     var end = st.view.start + st.view.len - 1;
     var back = (st.pinned >= st.view.start && st.pinned <= end) ? st.pinned : st.items.length - 1;
@@ -2603,11 +2652,16 @@
       if (start !== st.view.start) { st.view.start = start; draw(); }
     });
     window.addEventListener('pointerup', function () {
-      var was = drag;
+      if (!drag) return;
       drag = null;
       stage.style.cursor = 'crosshair';
-      /* 没拖动 = 单击：点哪根日 K 就看那天的分时 */
-      if (was && !was.moved && was.cx != null && st.mode === 'day') openMinuteAt(was.cx, was.cy);
+      /* 鼠标单击不再跳分时：以前点一下图面就切到当天分时，看日K时随手点一下/对焦就误跳。
+         现在电脑端改成双击某根日K才看那天分时，单击只留给拖动和看读数。 */
+    });
+    stage.addEventListener('dblclick', function (e) {
+      if (st.mode !== 'day') return;
+      var r = stage.getBoundingClientRect();
+      openMinuteAt(e.clientX - r.left, e.clientY - r.top);
     });
 
     // 滚轮：先按 deltaMode 归一化，再合并 16ms 内的连续事件，一格只缩一点点
@@ -2650,18 +2704,21 @@
         var tx = e.touches[0].clientX, ty = e.touches[0].clientY;
         var now = Date.now();
         /* 双击（320ms 内、位移 28px 内）才进当天的分时；
-           以前是长按 0.5 秒，手指刚按下去还没滑就先触发，很容易误跳分时。 */
-        if (now - lastTap.t < 320 && Math.abs(tx - lastTap.x) < 28 && Math.abs(ty - lastTap.y) < 28) {
+           以前是长按 0.5 秒，手指刚按下去还没滑就先触发，很容易误跳分时。
+           lastTap 只在上一根手指「干净地点了一下就抬起」（没滑动、没捏合）时写入，
+           这样滑完图紧接着再碰一下，不会被误判成双击。 */
+        if (lastTap.t && now - lastTap.t < 320 && Math.abs(tx - lastTap.x) < 28 && Math.abs(ty - lastTap.y) < 28) {
           lastTap.t = 0;
           drag = null;
           var r2 = stage.getBoundingClientRect();
           openMinuteAt(tx - r2.left, ty - r2.top);
           return;
         }
-        lastTap = { t: now, x: tx, y: ty };
+        lastTap.t = 0;
         drag = {
           x0: tx,
           y0: ty,
+          t0: now,
           start0: st.view.start,
           barW: Math.max(1, innerW() / (st.view.len || 1)),
           moved: false,
@@ -2707,6 +2764,8 @@
       if (was && !was.moved) {
         clearTimeout(touchTimer);
         touchTimer = setTimeout(hideCursor, 2400);
+        /* 只有 260ms 内干净抬起的一次轻点才算「第一下」，留给第二次轻点配对成双击 */
+        if (Date.now() - (was.t0 || 0) < 260) lastTap = { t: Date.now(), x: was.x0, y: was.y0 };
       }
     }, { passive: true });
 
@@ -2827,6 +2886,11 @@
     dom.code.textContent = sameName ? '' : code;
     dom.meta.innerHTML = '<span>加载中…</span>';
     dom.legend.innerHTML = '';
+    dom.stat.innerHTML = '';
+    /* 均线/量均读数是在图表层（fk-ma-ov / fk-vma-ov）里；换股票时先清掉上一只的数值，
+       否则加载期间还挂着上一只股票的 MA，看起来像数据串了 */
+    if (dom.maOv) dom.maOv.innerHTML = '';
+    if (dom.vmaOv) dom.vmaOv.innerHTML = '';
     dom.chart.style.cursor = 'crosshair';
     var svg = dom.chart.querySelector('svg');
     if (svg) svg.parentNode.removeChild(svg);
@@ -2889,9 +2953,11 @@
     } catch (err) {
       if (myReq !== st.reqId) return;
       dom.meta.innerHTML = '';
+      dom.stat.innerHTML = '';
+      var emsg = (err && err.message) || '加载失败';
       var e2 = dom.chart.querySelector('.fk-empty');
-      if (e2) e2.textContent = (err && err.message) || '加载失败';
-      else dom.chart.insertAdjacentHTML('beforeend', '<div class="fk-empty">' + esc((err && err.message) || '加载失败') + '</div>');
+      if (!e2) { dom.chart.insertAdjacentHTML('beforeend', '<div class="fk-empty"></div>'); e2 = dom.chart.querySelector('.fk-empty'); }
+      e2.innerHTML = '<div class="fk-err"><span>' + esc(emsg) + '</span><button type="button" class="fk-retry">重试</button></div>';
     }
   }
 
