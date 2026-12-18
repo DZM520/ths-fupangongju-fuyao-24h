@@ -251,21 +251,22 @@
   }
   /* 各页 HTML 里还各带一份旧版 apply()，明暗判断各有各的错法（把深底当浅底）。
      这里统一按「真正渲染出来的底色」再校正一次，谁的错都兜住。 */
+  function applyContrast(light) {
+    var b = document.body; if (!b) return;
+    var r = document.documentElement;
+    b.classList.toggle('on-light', !!light);
+    r.style.setProperty('--panel', light ? 'rgba(255,255,255,.92)' : '#141d2f');
+    r.style.setProperty('--panelSolid', light ? '#ffffff' : '#0e1727');
+    r.style.setProperty('--text', light ? '#16202e' : '#e6edf7');
+    r.style.setProperty('--dim', light ? '#4a5f78' : '#8fa3c0');
+    r.style.setProperty('--line', light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.07)');
+  }
+  /* 明暗判定统一归 FuyaoBg 管（背景、壁纸、遮罩浓度都在那边算），这里只负责同步文字/面板变量 */
   function fixContrastByRealBg() {
     try {
-      var b = document.body;
-      if (!b) return;
-      var lum = lumOfColor(getComputedStyle(b).backgroundColor);
-      if (lum == null) return;
-      var light = lum > 0.42;
-      if (b.classList.contains('on-light') === light) return;
-      b.classList.toggle('on-light', light);
-      var r = document.documentElement;
-      r.style.setProperty('--panel', light ? 'rgba(255,255,255,.92)' : '#141d2f');
-      r.style.setProperty('--panelSolid', light ? '#ffffff' : '#0e1727');
-      r.style.setProperty('--text', light ? '#16202e' : '#e6edf7');
-      r.style.setProperty('--dim', light ? '#4a5f78' : '#8fa3c0');
-      r.style.setProperty('--line', light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.07)');
+      if (!document.body) return;
+      var light = window.FuyaoBg ? window.FuyaoBg.isLight() : true;
+      applyContrast(light);
     } catch (e) {}
   }
   window.__fuyaoFixContrast = fixContrastByRealBg;
@@ -292,7 +293,7 @@
     return 0.05;
   }
   // ---------- 每块独立调节大小 ----------
-  var BLOCK_SEL = '.panel,.card,.ov-box,.idx-card,.qcell,.stat-cell,.mini-list,.kline-wrap';
+  var BLOCK_SEL = '.panel,.card,.ov-box,.idx-card,.qcell,.stat-cell,.mini-list,.kline-wrap,.sidebar';
   function pageKeyOf() { return (location.pathname || 'page').replace(/[^\w]/g, '_'); }
   function blockKeyOf(el) {
     var sels = BLOCK_SEL.split(',');
@@ -318,16 +319,11 @@
     });
   }
   function applyBlockSizes(t) {
-    var m = (t && t.blockSizes) || {};
-    // 绝大多数用户没有单独缩放区块：直接返回，避免每次 DOM 变化都全页 querySelector
-    if (!m || !Object.keys(m).length) return;
-    topBlocks().forEach(function (el) {
-      var k = blockKeyOf(el), sc = m[k];
-      try {
-        if (sc && +sc !== 1) el.style.zoom = String(+sc);
-        else el.style.removeProperty('zoom');
-      } catch (_) {}
-    });
+    if (window.FuyaoBlockResize) { window.FuyaoBlockResize.apply(t); return; }
+    try {
+      topBlocks().forEach(function (el) { el.style.removeProperty('zoom'); });
+      var sh = document.querySelector('.shell'); if (sh) sh.style.removeProperty('--bk-side-w');
+    } catch (_) {}
   }
   function escMini(x) {
     return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) {
@@ -335,24 +331,9 @@
     });
   }
   function renderBlockControls(t) {
-    var host = $('stBlocks'); if (!host) return;
-    var m = (t && t.blockSizes) || {};
-    var els = topBlocks();
-    if (!els.length) { host.innerHTML = '<span style="opacity:.6;font-size:11px">本页暂无可调区块</span>'; return; }
-    var html = '', seen = {};
-    els.forEach(function (el, i) {
-      var k = blockKeyOf(el); if (!k || seen[k]) return; seen[k] = 1;
-      var h = el.querySelector('h2,h3,.nm,.k');
-      var label = h ? (h.textContent || '') : '';
-      label = label.trim().slice(0, 12) || ('区块' + (i + 1));
-      var sc = m[k] != null ? +m[k] : 1;
-      html += '<div class="st-row" style="margin-top:6px;align-items:center;gap:6px">' +
-        '<span style="min-width:72px;font-size:11px;opacity:.85">' + escMini(label) + '</span>' +
-        '<input type="range" data-bk="' + escMini(k) + '" min="60" max="160" step="1" value="' + Math.round(sc * 100) + '" style="flex:1">' +
-        '<span class="bk-val" style="min-width:36px;text-align:right;font-size:11px">' + Math.round(sc * 100) + '%</span></div>';
-    });
-    html += '<div class="st-row" style="margin-top:8px"><button class="st-btn" id="stBlockReset">重置本页区块</button></div>';
-    host.innerHTML = html;
+    if (window.FuyaoBlockResize) { window.FuyaoBlockResize.renderControls(t); return; }
+    var host = $('setBlocks') || $('stBlocks');
+    if (host) host.innerHTML = '<div style="font-size:11px;opacity:.65">拖动区块右缘 / 下缘 / 右下角调整大小</div>';
   }
 
   // 本地即时应用（storage 事件在别的页触发时也会走这里）
@@ -378,26 +359,8 @@
     // 字号：zoom 等比缩放（各页原字号为 px，zoom 是跨页统一缩放字号的可靠方式）
     var fs = t.fontSize != null ? t.fontSize : 1;
     b.style.zoom = (fs === 1 ? '' : String(fs));
-    b.classList.toggle('bg-default', t.bgType === 'default');
-    b.style.removeProperty('--bg-image'); b.style.removeProperty('--bg'); b.style.removeProperty('--bg-overlay');
-    if (t.bgType === 'pure') b.style.setProperty('--bg', t.pureColor);
-    else if (t.bgType === 'gradient') { b.style.setProperty('--bg', '#0b1220'); b.style.setProperty('--bg-image', t.gradient); }
-    else if (t.bgType === 'image' && t.imageDataUrl) {
-      b.style.setProperty('--bg', '#0b1220');
-      b.style.setProperty('--bg-image', 'url("' + t.imageDataUrl + '")');
-      b.style.setProperty('--bg-overlay', 'rgba(0,0,0,' + (1 - t.opacity).toFixed(2) + ')');
-    }
-    /* 以真正渲染出来的底色为准：壁纸缺失、图没加载出来时，配置里的亮度会说谎 */
-    var realLum = lumOfColor(getComputedStyle(b).backgroundColor);
-    var light = realLum != null ? realLum > 0.42 : (bgLum(t) > 0.42);
-    b.classList.toggle('on-light', light);
-    /* 自适应适宜：底色一换，面板/文字/分隔线整组跟着调到看得清的档位，
-       浅底不会再顶着浅色字，深底也不会出现白得刺眼的面板 */
-    root.style.setProperty('--panel', light ? 'rgba(255,255,255,.92)' : '#141d2f');
-    root.style.setProperty('--panelSolid', light ? '#ffffff' : '#0e1727');
-    root.style.setProperty('--text', light ? '#16202e' : '#e6edf7');
-    root.style.setProperty('--dim', light ? '#4a5f78' : '#8fa3c0');
-    root.style.setProperty('--line', light ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.07)');
+    /* 背景/壁纸全部由 theme-bg.js（FuyaoBg）统一渲染，这里只同步明暗与字体 */
+    applyContrast(window.FuyaoBg ? window.FuyaoBg.isLight() : true);
     applyBlockSizes(t);
   }
   function commit() {
@@ -530,6 +493,11 @@
     '*::-webkit-scrollbar-thumb:hover{background:rgba(128,128,128,.6);background-clip:content-box}',
     '.btn,.plan-btn{border-radius:9px!important;transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}',
     '.btn:hover,.plan-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}',
+    '/* 记录列表（左栏）区块大小：zoom 放大同时同步 shell 左列宽，避免压到主区；手机抽屉固定不缩放 */',
+    '@media(min-width:981px){html[data-fn-page="dashboard"] .shell{grid-template-columns:var(--bk-side-w,250px) minmax(0,1fr)!important}}',
+    '@media(max-width:980px){html[data-fn-page="dashboard"] .sidebar{zoom:1!important}}',
+    '/* SPA 内嵌页：主文档导航条永远盖在最上层，设置抽屉整体下移到导航条下方 */',
+    (window.self !== window.top ? '@media(min-width:700px){#stPanel{margin-top:82px!important;height:calc(100% - 82px)!important}}' : ''),
     '/* ===== 美化增强结束 ===== */'
   ].join('');
   document.head.appendChild(css);
@@ -569,30 +537,9 @@
     '<div id="stPanel">',
     '  <h3>设置<button class="st-close" id="stClose">返回</button></h3>',
     '  <div class="st-tree">',
-    '  <details class="st-branch st-node"><summary class="st-sum">外观</summary><div class="st-body">',
-    '    <details class="st-subbranch st-node"><summary class="st-sum">背景</summary><div class="st-body">',
-    '      <div class="st-sec"><div class="st-row" id="stBgTypes">',
-    '        <button class="st-btn" data-bg="default">默认</button>',
-    '        <button class="st-btn" data-bg="pure">纯色</button>',
-    '        <button class="st-btn" data-bg="gradient">渐变</button>',
-    '        <button class="st-btn" data-bg="image">壁纸</button>',
-    '      </div></div>',
-    '      <div class="st-sec" id="stPureSec"><div class="st-label">纯色</div><div class="st-row" id="stPures"></div>',
-    '        <div class="st-colorrow"><span class="st-label">纯色自定义</span><input type="color" class="st-wheel" id="stPureWheel" value="#16213e"><span class="st-hex" id="stPureHex">#16213e</span></div>',
-    '      </div>',
-    '      <div class="st-sec" id="stGradSec"><div class="st-label">渐变</div><div class="st-row" id="stGrads"></div>',
-    '        <div class="st-colorrow"><span class="st-label">渐变自定义</span>',
-    '          <input type="color" class="st-wheel" id="stGradA" value="#ffecd2" title="起始色">',
-    '          <input type="color" class="st-wheel" id="stGradB" value="#fcb69f" title="结束色">',
-    '        </div>',
-    '      </div>',
-    '    </div></details>',
-    '    <details class="st-subbranch st-node"><summary class="st-sum">自定义壁纸</summary><div class="st-body">',
-    '      <div class="st-sec" id="stImgSec">',
-    '        <label class="st-file">选择图片<input type="file" id="stFile" accept="image/*" style="display:none"></label>',
-    '        <div style="margin-top:9px" id="stOpWrap"><div class="st-label">遮罩浓度 <span id="stOpVal">70%</span></div>',
-    '          <input type="range" id="stOp" min="0" max="100" value="70"></div>',
-    '      </div>',
+    '  <details class="st-branch st-node" open><summary class="st-sum">外观</summary><div class="st-body">',
+    '    <details class="st-subbranch st-node" open><summary class="st-sum">背景与壁纸</summary><div class="st-body">',
+    '      <div id="stBgMount"></div>',
     '    </div></details>',
     '  </div></details>',
     '  <details class="st-branch st-node"><summary class="st-sum">字体与样式</summary><div class="st-body">',
@@ -613,6 +560,16 @@
   ].join('');
   document.body.appendChild(btn);
   document.body.appendChild(mask);
+  /* SPA 内嵌页：主文档导航条盖在 iframe 最上层，抽屉整体下移，保证「设置/返回」可见 */
+  try {
+    if (window.self !== window.top && window.innerWidth >= 700) {
+      var _sp = mask.querySelector('#stPanel');
+      if (_sp) {
+        _sp.style.setProperty('margin-top', '82px', 'important');
+        _sp.style.setProperty('height', 'calc(100% - 82px)', 'important');
+      }
+    }
+  } catch (_) {}
   // 精简：隐藏文字阴影/描边设置（DOM保留以确保事件绑定不报错）
   try {
     document.querySelectorAll('#stPanel .st-sec').forEach(function(sec){
@@ -626,23 +583,8 @@
 
   function $(id) { return document.getElementById(id); }
   function syncUI(t) {
-    $('stPures').innerHTML = PURES.map(function (c) {
-      return '<div class="st-dot' + (c === t.pureColor ? ' on' : '') + '" data-p="' + c + '" style="background:' + c + '"></div>';
-    }).join('');
-    $('stGrads').innerHTML = GRADS.map(function (g, i) {
-      return '<div class="st-dot' + (g === t.gradient ? ' on' : '') + '" data-g="' + i + '" style="background:' + g + '"></div>';
-    }).join('');
-    document.querySelectorAll('#stBgTypes .st-btn').forEach(function (b) {
-      b.classList.toggle('on', b.dataset.bg === t.bgType);
-    });
-    $('stPureSec').style.display = t.bgType === 'pure' ? '' : 'none';
-    $('stGradSec').style.display = t.bgType === 'gradient' ? '' : 'none';
-    $('stImgSec').style.display = '';
-    $('stOpWrap').style.display = t.bgType === 'image' ? '' : 'none';
-    $('stOp').value = Math.round((t.opacity != null ? t.opacity : 0.7) * 100);
-    $('stOpVal').textContent = $('stOp').value + '%';
     // 字体/字号/阴影/粗体
-      var curF = t.fontFamily || '';
+    var curF = t.fontFamily || '';
     var presetHtml = FONTS.map(function (o) {
       return '<button class="st-btn' + (curF === o.v ? ' on' : '') + '" data-font="' + o.n + '" data-v="' + encodeURIComponent(o.v) + '">' + o.n + '</button>';
     }).join('');
@@ -711,18 +653,11 @@
   // ---------- 事件 ----------
   (function bindBlockControls() {
     var host = $('stBlocks'); if (!host) return;
-    host.addEventListener('input', function (e) {
-      var r = e.target.closest('input[data-bk]'); if (!r) return;
-      var k = r.getAttribute('data-bk'), v = (+r.value) / 100;
-      var t = load(); if (!t.blockSizes) t.blockSizes = {};
-      t.blockSizes[k] = v; save(t); applyBlockSizes(t);
-      var sp = r.parentNode.querySelector('.bk-val'); if (sp) sp.textContent = Math.round(v * 100) + '%';
-      // 区块大小按页独立，无需跨页同步；不 dispatch 以免重绘滑块打断拖动
-    });
     host.addEventListener('click', function (e) {
       if (!e.target.closest('#stBlockReset')) return;
       var t = load(), pk = pageKeyOf() + '::';
       if (t.blockSizes) Object.keys(t.blockSizes).forEach(function (k) { if (k.indexOf(pk) === 0) delete t.blockSizes[k]; });
+      if (t.blockBoxes) Object.keys(t.blockBoxes).forEach(function (k) { if (k.indexOf(pk) === 0) delete t.blockBoxes[k]; });
       save(t); apply(t); syncUI(t);
     });
   })();
@@ -739,52 +674,8 @@
   mask.addEventListener('click', function (e) { if (e.target === mask) closeSt(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mask.classList.contains('open')) closeSt(); });
 
-  document.querySelectorAll('#stBgTypes .st-btn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = load(); t.bgType = b.dataset.bg; save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
-      syncUI(t);
-    });
-  });
-  $('stPures').addEventListener('click', function (e) {
-    var d = e.target.closest('.st-dot'); if (!d) return;
-    var t = load(); t.pureColor = d.dataset.p; t.bgType = 'pure'; save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
-    syncUI(t);
-  });
-  $('stGrads').addEventListener('click', function (e) {
-    var d = e.target.closest('.st-dot'); if (!d) return;
-    var t = load(); t.gradient = GRADS[+d.dataset.g]; t.bgType = 'gradient'; save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
-    syncUI(t);
-  });
-
-  /* 取色器轮盘：纯色 / 渐变自定义 */
-  function __refreshWheels(){
-    var t=load();
-    var pw=document.getElementById('stPureWheel');
-    if(pw){ var v=t.pureColor||'#16213e'; pw.value=/^#[0-9a-f]{6}$/i.test(v)?v:'#16213e';
-      var hex=document.getElementById('stPureHex'); if(hex) hex.textContent=pw.value; }
-    var a=document.getElementById('stGradA'), b=document.getElementById('stGradB');
-    if(a&&b){ var m=/linear-gradient\([^,]+,\s*(#[0-9a-f]{6})[^#]*(#[0-9a-f]{6})/i.exec(t.gradient||'');
-      if(m){a.value=m[1];b.value=m[2];} }
-  }
-  (function bindWheels(){
-    var pw=document.getElementById('stPureWheel');
-    if(pw){ pw.addEventListener('input',function(){
-      var hex=document.getElementById('stPureHex'); if(hex) hex.textContent=pw.value;
-      var t=load(); t.pureColor=pw.value; t.bgType='pure'; save(t); apply(t);
-      try{window.dispatchEvent(new StorageEvent('storage',{key:KEY}));}catch(_){} syncUI(t);
-    }); }
-    var a=document.getElementById('stGradA'), b=document.getElementById('stGradB');
-    if(a&&b){
-      function upd(){
-        var t=load(); t.gradient='linear-gradient(135deg,'+a.value+' 0%,'+b.value+' 100%)'; t.bgType='gradient';
-        save(t); apply(t); try{window.dispatchEvent(new StorageEvent('storage',{key:KEY}));}catch(_){} syncUI(t);
-      }
-      a.addEventListener('input',upd); b.addEventListener('input',upd);
-    }
-    __refreshWheels();
-    document.addEventListener('storage',function(e){ if(!e.key||e.key===KEY) __refreshWheels(); });
-  })();
-
+  /* 背景与壁纸 UI 统一由 theme-bg.js（FuyaoBg）生成 */
+  if (window.FuyaoBg) window.FuyaoBg.mount($('stBgMount'));
 
   /* 云同步分区归入「数据同步」分支（shared-sync.js 异步注入 syncSec） */
   (function placeSync(){
@@ -797,10 +688,6 @@
     setTimeout(function(){mo.disconnect();},8000);
   })();
 
-  $('stOp').addEventListener('input', function (e) {
-    $('stOpVal').textContent = e.target.value + '%';
-    var t = load(); t.opacity = (+e.target.value) / 100; save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
-  });
   function onStFont(e) {
     var b = e.target.closest('.st-btn'); if (!b) return;
     var t = load(); t.fontFamily = decodeURIComponent(b.dataset.v); save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
@@ -827,37 +714,9 @@
   on('stShColor', 'input', function (e) { updt(function (t) { t.shadowColor = e.target.value; }); });
   on('stStWidth', 'input', function (e) { updt(function (t) { t.strokeWidth = +e.target.value; }); });
   on('stStrokeColor', 'input', function (e) { updt(function (t) { t.strokeColor = e.target.value; }); });
-  $('stFile').addEventListener('change', function (e) {
-    var f = e.target.files && e.target.files[0]; if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function (ev) {
-      var img = new Image();
-      img.onload = function () {
-        var MAX = 1920, w = img.width, h = img.height;
-        if (w > MAX || h > MAX) { var r = Math.min(MAX / w, MAX / h); w = Math.round(w * r); h = Math.round(h * r); }
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        var t = load();
-        try {
-          var s1 = document.createElement('canvas'); s1.width = 1; s1.height = 1;
-          var sx = s1.getContext('2d'); sx.drawImage(img, 0, 0, 1, 1);
-          var px = sx.getImageData(0, 0, 1, 1).data;
-          t._imgLum = (0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2]) / 255;
-        } catch (_) { t._imgLum = 0.5; }
-        t.imageDataUrl = c.toDataURL('image/jpeg', 0.82);
-        t.bgType = 'image';
-        save(t); apply(t); try { window.dispatchEvent(new StorageEvent('storage', { key: KEY })); } catch (_) {}
-        syncUI(t);
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(f);
-    e.target.value = '';
-  });
-
   // ---------- 把字体控件也注入「24h 记录」页右上角的「设置」面板外观区 ----------
   (function injectIntoSettings() {
-    var anchor = document.getElementById('secWall'); // dashboard 设置面板里「自定义壁纸」区
+    var anchor = document.getElementById('secBg') || document.getElementById('themeBox'); // 24h 设置面板的「背景与壁纸」整块之后
     if (!anchor || document.getElementById('setFontSec')) return;
     var box = document.createElement('div');
     box.id = 'setFontSec';
@@ -964,6 +823,7 @@
   window.addEventListener('storage', function (e) {
     if (e.key === KEY || (e.key == null)) { var t = load(); apply(t); syncUI(t); }
   });
+  window.addEventListener('fuyao-bg-change', function () { fixContrastByRealBg(); });
   apply(load());
   // 动态渲染的区块出现后自动套用已保存的缩放（榜单表格/查询结果等）
   try {

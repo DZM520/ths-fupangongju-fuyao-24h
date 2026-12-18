@@ -21,9 +21,8 @@
   var V2_DOWNLOAD = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
   var API_LATEST = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   var IS_FILE = location.protocol === 'file:';
-  var IN_TOOL = location.pathname.indexOf('/tool/') >= 0;
   var SEEN_KEY = 'fuyao_seen_version';
-  var SELF_URL = IS_FILE ? (IN_TOOL ? '../version.js' : 'version.js') : '/version.js';
+  var SELF_URL = IS_FILE ? 'version.js' : '/version.js';
 
   function pcBase() {
     try {

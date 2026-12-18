@@ -21,6 +21,28 @@ table, td, th { font-family: var(--fn-font) !important; font-size: var(--fn-fs-t
 h2 { font-family: var(--fn-font) !important; font-size: var(--fn-fs-h2) !important; }
 input, button, select, textarea { font-family: var(--fn-font) !important; }
 
+/* ---- 全站统一时间输入框（桌面端与历史热榜页 #dateInput 同款；日历弹窗由 shared-nav 统一提供） ---- */
+@media (min-width: 701px) {
+  html[data-fn-page] input[type="date"],
+  html[data-fn-page] input[type="datetime-local"] {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, .92);
+    color: var(--text);
+    border-color: var(--line);
+    color-scheme: light;
+  }
+  html[data-fn-page] input[type="date"]:focus,
+  html[data-fn-page] input[type="datetime-local"]:focus {
+    border-color: rgba(255, 122, 61, .45);
+    outline: none;
+  }
+}
+
 /* ---- 间距：单一源头 ---- */
 td, th { padding: var(--fn-td-pad) !important; }
 .panel, .card, .kcard { margin-bottom: var(--fn-gap) !important; }
@@ -91,8 +113,9 @@ html[data-fn-page="notes"] body{overflow:visible !important;}
 html[data-fn-page="notes"] body{margin:0 !important;}
 html[data-fn-page="notes"] .wrap{padding:6px 42px 0 !important;margin:0 !important;max-width:none !important;width:auto !important;}
 html[data-fn-page="notes"] .wrap > div{margin-left:0 !important;margin-right:0 !important;}
-/* ===== 背景与配色唯一控制源：全站 = 24h 浅色 ===== */
-body{background-color:#f7ded0 !important;background-image:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%) !important;}
+/* ===== 背景与配色：底色由各页主题脚本按用户选择（fuyao_dash_theme）控制，禁止在此写死 !important ===== */
+body.on-light .wall-area{border-color:rgba(0,0,0,.16);background:rgba(0,0,0,.02);}
+body.on-light .wall-area.has{background:rgba(255,154,94,.08);}
 html[data-fn-page="limit"], html[data-fn-page="notes"], html[data-fn-page="heat"], html[data-fn-page="ai"]{
   --bg1:#fdf2ec;--bg2:#fbe7dd;--bg3:#f9dfd3;--card:rgba(255,255,255,.78);--line:rgba(23,42,64,.09);
   --text:#22303f;--dim:#6d7c8c;--faint:#93a1b0;--accent:#ff7a3d;--up:#ff5252;--down:#00b36b;--warn:#c98600;

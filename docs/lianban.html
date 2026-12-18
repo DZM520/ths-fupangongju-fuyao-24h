@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN" data-fn-page="lianban">
-<head><script>window.__FUYAO_STATIC_HOST=true;</script><style id="fuyao-desktop-view">html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style><style id="pageBgBoot">html{background:#f7ded0;-webkit-tap-highlight-color:transparent}body,body *{text-shadow:none!important;-webkit-text-stroke:0!important}body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:8px auto 14px!important;border-radius:14px!important;border:1px solid rgba(128,128,128,.14)!important;box-shadow:0 4px 22px rgba(0,0,0,.10)!important;box-sizing:border-box!important}body{background-color:#f7ded0;background-image:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%)}</style><script id="themeBoot">(function(){try{var t=JSON.parse(localStorage.getItem("fuyao_dash_theme")||"null"),s="#f7ded0",dflt=!t||!t.bgType||t.bgType==="default";if(dflt)s="#f7ded0";else if(t.bgType==="pure"&&t.pureColor)s=t.pureColor;else if(t.bgType==="image")s="#16213e";else if(t.bgType==="gradient"){var m=/#(?:[0-9a-f]{3}|[0-9a-f]{6})/i.exec(t.gradient||"");if(m)s=m[0];}document.documentElement.style.backgroundColor=s;if(!dflt){var b=document.getElementById("bootBodyBg");if(!b){b=document.createElement("style");b.id="bootBodyBg";document.head.appendChild(b);}b.textContent="body{background-color:"+s+"!important;background-image:none!important}";}}catch(e){}})()</script>
+<html lang="zh-CN" data-fn-page="lianban" data-fg-light="1">
+<head><script>window.__FUYAO_STATIC_HOST=true;</script><style id="fuyao-desktop-view">html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}</style><script src="theme-bg.js"></script><style id="pageBgBoot">html{background:#f7ded0;-webkit-tap-highlight-color:transparent}body,body *{text-shadow:none!important;-webkit-text-stroke:0!important}body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:8px auto 14px!important;border-radius:14px!important;border:1px solid rgba(128,128,128,.14)!important;box-shadow:0 4px 22px rgba(0,0,0,.10)!important;box-sizing:border-box!important}</style>
 <meta charset="utf-8"><meta name="viewport" content="width=1280">
 
 <title>连板 · 涨停池与天梯 · 聚焦</title>
@@ -15,7 +15,11 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{font:13px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);
-    min-height:100vh;padding:8px}
+    background-color:var(--bg,#f7ded0);background-image:var(--bg-image,none);
+    background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat;
+    min-height:100vh;padding:8px;position:relative;z-index:0}
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--bg-overlay,transparent);pointer-events:none}
+  body.bg-default{background-color:#f7ded0;background-image:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%)}
   button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .shell{max-width:1460px;margin:0 auto}
   .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -109,6 +113,14 @@
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .kpi .v{font-size:18px}
     .card h2 small{display:none}
+    /* 卡片头可换行：视图切换 + 刷新一行，交易日/状态一行；按钮不再被右侧裁切 */
+    .card h2{flex-wrap:wrap;height:auto!important;align-items:center!important;row-gap:6px}
+    .card h2 .seg{flex:0 0 auto}
+    #viewSeg button{white-space:nowrap;padding:5px 9px;font-size:11.5px}
+    .card h2 .sp,.card h2 .grow{display:none}
+    #btnReload{margin-left:auto;flex:0 0 auto}
+    #cDate{order:5}
+    #cMode{order:6}
     .tw{max-height:none}
     table{font-size:11.5px;table-layout:fixed}
     thead th,tbody td{padding:6px 6px}
@@ -119,6 +131,8 @@
     thead th:nth-child(4),tbody td:nth-child(4){display:none}
     thead th:nth-child(5){width:56px}
     thead th:nth-child(6){width:auto}
+    /* 360 窄屏：涨停原因列只剩几十像素会把文字挤成竖排，隐藏后名称/连板/封单可读 */
+    thead th:nth-child(8),tbody td:nth-child(8){display:none}
     .rs{max-width:none;font-size:10.5px;white-space:normal;line-height:1.32;max-height:2.7em;overflow:hidden}
     .code{display:none}
     .idx{color:var(--faint);font-size:11px}
@@ -126,7 +140,7 @@
     .tabs a{padding:5px 8px;font-size:12px}
   }
 </style>
-<link id="fnUnifiedCss" rel="stylesheet" href="unified.css"><style>#fnNav button[data-page="/notes.html"]{display:none!important}</style></head>
+<link id="fnUnifiedCss" rel="stylesheet" href="unified.css"><style>#fnNav button[data-page="/notes.html"]{display:none!important}#fnNav button[data-page="/history.html"]{display:none!important}</style></head>
 <body class="on-light">
 <style id="fnShell">
 /* 首屏骨架样式（与 shared-nav.js 完全一致，先画出再增强，避免版面跳动） */
@@ -876,8 +890,8 @@ document.write('<script src="'+src+'"><\/script>');
 (function () {
   if (!window.__FUYAO_STATIC_HOST) return;
   var M = { '/': 'index.html', '/index.html': 'index.html', '/trend': 'trend.html',
-            '/limit': 'limit.html', '/freq': 'freq.html', '/heat': 'heat.html',
-            '/history': 'history.html', '/lianban': 'lianban.html', '/lianban.html': 'lianban.html' };
+            '/limit': 'limit.html', '/freq': 'freq.html',
+            '/lianban': 'lianban.html', '/lianban.html': 'lianban.html' };
   window.goPage = function (p) {
     if (!p) return;
     var k = M[p];
