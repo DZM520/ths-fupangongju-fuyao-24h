@@ -29,7 +29,7 @@
   var st = {
     opened: false, code: '', name: '', items: [], reqId: 0,
     view: { start: 0, len: 0 }, ma: MA_DEFAULT.slice(), vma: VMA_DEFAULT.slice(),
-    range: '3m', hover: -1,
+    range: '3m', hover: -1, pinned: -1, pinDate: '',
     mode: 'day', minDate: '', min: null, minReq: 0, minHover: -1,
     /* 名次切换：nav 是当前榜单 [{code,name}]，navIdx 是当前这只的序号(0 基) */
     nav: null, navIdx: -1,
@@ -2054,6 +2054,15 @@
       });
     }
 
+    /* 指定日期高亮：从历史某天点进来时，把定位到的那一根标出来；滚出视窗就不画 */
+    if (st.pinned >= start && st.pinned < start + len) {
+      var pinX = xAt(st.pinned - start);
+      s += '<rect x="' + (pinX - barW / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, barW).toFixed(1) +
+        '" height="' + (H - padT - padB) + '" fill="' + pal.accent + '" fill-opacity="0.10" pointer-events="none"/>';
+      s += '<line x1="' + pinX.toFixed(1) + '" x2="' + pinX.toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB) +
+        '" stroke="' + pal.accent + '" stroke-width="1" stroke-dasharray="3 3" opacity="0.78" pointer-events="none"/>';
+    }
+
     s += '</svg>';
 
     var emptyEl = dom.chart.querySelector('.fk-empty');
@@ -2076,9 +2085,12 @@
     }
     if (dom.legend) dom.legend.innerHTML = '';
 
-    renderMeta(st.hover >= start && st.hover < start + len ? st.hover : start + len - 1);
+    /* 没悬停时：有指定日期就看指定那一天（在视窗内才认），否则看视窗最后一根 */
+    var defIdx = (st.pinned >= start && st.pinned < start + len) ? st.pinned : start + len - 1;
+    var showIdx = (st.hover >= start && st.hover < start + len) ? st.hover : defIdx;
+    renderMeta(showIdx);
     /* 首屏就把均线读数填上（副图读数已在 SVG 里生成） */
-    updateHoverReadouts(st.hover >= start && st.hover < start + len ? st.hover : start + len - 1);
+    updateHoverReadouts(showIdx);
 
     /* 信息条/图例换行会把图表区压矮；尺寸变了就按新尺寸补画一次，免得 SVG 被裁 */
     var bb = chartBox();
@@ -2456,8 +2468,11 @@
     if (st.mode === 'min') { hideMinCursor(); return; }
     if (dom.cursor) dom.cursor.style.display = 'none';
     st.hover = -1;
-    renderMeta(st.items.length - 1);
-    updateHoverReadouts(st.items.length - 1);
+    /* 鼠标离开后回到指定日期（在视窗内的话），没有指定日期才回到最后一根 */
+    var end = st.view.start + st.view.len - 1;
+    var back = (st.pinned >= st.view.start && st.pinned <= end) ? st.pinned : st.items.length - 1;
+    renderMeta(back);
+    updateHoverReadouts(back);
   }
 
   /* ---------------- 缩放 / 平移 ---------------- */
@@ -2830,16 +2845,23 @@
       st.items = items;
       st.range = null;
       if (!applySavedRange()) { resetView(false); syncRangeBtns(); }
-      /* 指定日期：把那天滚到视窗右侧并让它成为信息条/状态行的当前根 */
+      /* 指定日期：把那天滚到视窗右侧并让它成为信息条/状态行的当前根。
+         指定日不是交易日（周末/节假日）或当天 K 线还没出时，落到之前最近的一根交易日 K，
+         同时把 pinDate 改成实际落到的交易日，分时/上一名下一名才不会去查一个没有数据的日子。 */
       var pinIdx = -1;
+      st.pinned = -1;
       if (pinKey) {
         for (var pi = items.length - 1; pi >= 0; pi--) { if (dayKeyOf(items[pi].t) === pinKey) { pinIdx = pi; break; } }
+        if (pinIdx < 0) {
+          for (var pj = items.length - 1; pj >= 0; pj--) { if (dayKeyOf(items[pj].t) < pinKey) { pinIdx = pj; break; } }
+        }
         if (pinIdx >= 0) {
           if (pinIdx < st.view.start || pinIdx > st.view.start + st.view.len - 1) {
             st.view.start = Math.max(0, Math.min(items.length - st.view.len, pinIdx - st.view.len + 4));
           }
           st.hover = pinIdx;
           st.pinned = pinIdx;
+          st.pinDate = dayKeyOf(items[pinIdx].t);
         }
       }
       if (st.mode === 'min') {
