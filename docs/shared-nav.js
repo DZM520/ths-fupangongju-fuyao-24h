@@ -957,6 +957,24 @@
     build(); cleanupLater();
   }
 
+  /* 时间段成对输入识别：xxxFrom / xxxTo（同类型 date 或 datetime-local） */
+  function rangePairOf(inp) {
+    if (!inp || inp.tagName !== 'INPUT' || !inp.id) return null;
+    var t = inp.type;
+    if (t !== 'date' && t !== 'datetime-local') return null;
+    var m = /^(.+)From$/.exec(inp.id), from = inp, to = null;
+    if (m) {
+      to = document.getElementById(m[1] + 'To');
+    } else {
+      m = /^(.+)To$/.exec(inp.id);
+      if (!m) return null;
+      to = inp;
+      from = document.getElementById(m[1] + 'From');
+    }
+    if (!from || !to || to === from || to.type !== t) return null;
+    return { from: from, to: to, kind: t === 'datetime-local' ? 'datetime' : 'date' };
+  }
+
   /* ============================================================
    * 全站统一日期 / 时间选择器（历史页同款日历弹窗）
    * 接管所有 input[type=date] 与 input[type=datetime-local]：
@@ -1204,6 +1222,8 @@
       // 点 input[type=date] / input[type=datetime-local]
       var inp = t && t.closest ? t.closest('input[type=date],input[type=datetime-local]') : null;
       if (inp) {
+        // 时间段成对输入交给 initRangePicker 的双月区间面板
+        if (rangePairOf(inp)) { close(); return; }
         if (!inp.classList.contains('dp-bound')) inp.classList.add('dp-bound');
         e.preventDefault();
         // 同一个输入框再次点击保持当前弹窗状态；切到另一个输入框时旧弹窗关闭并在新位置打开
@@ -1231,6 +1251,380 @@
     }, true);
     window.addEventListener('resize', function () {
       if (curInput && popup.style.display === 'block') place(curInput);
+    });
+  })();
+
+  /* ============================================================
+   * 全站统一「时间段」选择器（双月日历区间面板）
+   * 接管成对出现的 xxxFrom / xxxTo（#rangeFrom/#rangeTo、#statFrom/#statTo …）：
+   * - 点任一方弹出双月日历：先点开始日期，再点结束日期，第二下立即回填并生效
+   * - datetime-local 对附带起止时 / 分选择（默认 00:00 / 23:59），改时分即时生效
+   * - 先点结束日期再点更早的日期自动对调；同一天时保证结束时间晚于开始时间
+   * - 生效沿用各页原有链路：触发结束框 change + 点击同前缀的 xxxApply 按钮
+   * 单日期输入（history 等）仍走 initDatePicker，不受影响。
+   * ============================================================ */
+  (function initRangePicker() {
+    if (window.__FUYAO_RANGEPICKER__) return;
+    window.__FUYAO_RANGEPICKER__ = 1;
+    var CSS = [
+      '.fuyao-drp{position:fixed;z-index:100050;width:520px;max-width:calc(100vw - 16px);box-sizing:border-box;',
+      '  background:var(--dp-bg,#1b2433);border:1px solid rgba(255,154,94,.35);border-radius:12px;',
+      '  box-shadow:0 12px 40px rgba(0,0,0,.45);padding:10px 14px 12px;color:var(--dp-fg,#e6edf5);',
+      '  font-size:13px;user-select:none;display:none}',
+      'body.on-light .fuyao-drp{--dp-bg:#fff;--dp-fg:#1a2330}',
+      '.fuyao-drp.narrow{width:300px}',
+      '.fuyao-drp .drp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}',
+      '.fuyao-drp .drp-steps{display:flex;align-items:center;gap:6px;font-size:12px}',
+      '.fuyao-drp .drp-step{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:999px;',
+      '  border:1px solid rgba(255,154,94,.25);color:#8fa3bb}',
+      '.fuyao-drp .drp-step i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-flex;',
+      '  align-items:center;justify-content:center;font-size:11px;background:rgba(255,154,94,.16);color:#ff9a5e}',
+      '.fuyao-drp .drp-step.on{background:rgba(255,154,94,.16);border-color:rgba(255,154,94,.6);color:#ff9a5e;font-weight:600}',
+      '.fuyao-drp .drp-step.on i{background:#ff9a5e;color:#1a1206}',
+      '.fuyao-drp .drp-arrow{color:#5a6b80;font-size:11px}',
+      '.fuyao-drp .drp-close{background:transparent;border:0;color:#8fa3bb;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:6px}',
+      '.fuyao-drp .drp-close:hover{color:var(--dp-fg,#e6edf5);background:rgba(255,154,94,.14)}',
+      '.fuyao-drp .drp-head{display:flex;align-items:center;gap:6px;margin-bottom:2px}',
+      '.fuyao-drp .drp-head button{background:transparent;border:0;color:var(--dp-fg,#e6edf5);cursor:pointer;',
+      '  font-size:18px;width:28px;height:28px;border-radius:6px;line-height:1;flex:0 0 auto}',
+      '.fuyao-drp .drp-head button:hover{background:rgba(255,154,94,.18)}',
+      '.fuyao-drp .drp-titles{flex:1;display:flex;gap:14px;font-weight:600;font-size:14px;color:#ff9a5e}',
+      '.fuyao-drp .drp-titles span{flex:1;text-align:center}',
+      '.fuyao-drp .drp-grids{display:flex;gap:14px}',
+      '.fuyao-drp .drp-grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;min-width:0}',
+      '.fuyao-drp.narrow .drp-grid2,.fuyao-drp.narrow .drp-t2{display:none}',
+      '.fuyao-drp .drp-wd{text-align:center;font-size:11px;color:#8fa3bb;padding:4px 0}',
+      '.fuyao-drp .drp-day{text-align:center;padding:6px 0;border-radius:6px;cursor:pointer;line-height:1}',
+      '.fuyao-drp .drp-day:hover{background:rgba(255,154,94,.2)}',
+      '.fuyao-drp .drp-day.today{outline:1px solid #ff9a5e}',
+      '.fuyao-drp .drp-day.out{color:#5a6b80;cursor:default}',
+      '.fuyao-drp .drp-day.out:hover{background:transparent}',
+      '.fuyao-drp .drp-day.dis{color:#4a586b;cursor:not-allowed;opacity:.5}',
+      '.fuyao-drp .drp-day.dis:hover{background:transparent}',
+      '.fuyao-drp .drp-day.r-in{background:rgba(255,154,94,.16);border-radius:0}',
+      '.fuyao-drp .drp-day.r-start,.fuyao-drp .drp-day.r-end{background:#ff9a5e;color:#1a1206;font-weight:700}',
+      '.fuyao-drp .drp-day.r-start{border-radius:6px 0 0 6px}',
+      '.fuyao-drp .drp-day.r-end{border-radius:0 6px 6px 0}',
+      '.fuyao-drp .drp-day.r-start.r-end{border-radius:6px}',
+      '.fuyao-drp .drp-day.r-start:hover,.fuyao-drp .drp-day.r-end:hover{background:#ff9a5e}',
+      '.fuyao-drp .drp-time{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;',
+      '  border-top:1px dashed rgba(255,154,94,.25);font-size:12px}',
+      '.fuyao-drp .drp-time[hidden]{display:none}',
+      '.fuyao-drp .drp-time .drp-tl{font-size:12px;color:#8fa3bb}',
+      '.fuyao-drp .drp-time .drp-tgap{flex:1}',
+      '.fuyao-drp .drp-time select{background:rgba(255,154,94,.14);border:1px solid rgba(255,154,94,.35);',
+      '  color:var(--dp-fg,#e6edf5);border-radius:6px;padding:4px 6px;font-size:12px;outline:none;cursor:pointer;',
+      '  font-variant-numeric:tabular-nums}',
+      '.fuyao-drp .drp-time .drp-colon{opacity:.6}',
+      '.fuyao-drp .drp-foot{margin-top:8px;font-size:12px;color:#8fa3bb;font-variant-numeric:tabular-nums}',
+      'body.on-light .fuyao-drp .drp-titles{color:#c96a1f}',
+      'body.on-light .fuyao-drp .drp-wd,body.on-light .fuyao-drp .drp-cur,body.on-light .fuyao-drp .drp-tl,',
+      'body.on-light .fuyao-drp .drp-close{color:#5a708a}',
+      'body.on-light .fuyao-drp .drp-day.out{color:#9aa9ba}',
+      'body.on-light .fuyao-drp .drp-day.dis{color:#b3bfcc}',
+      'body.on-light .fuyao-drp .drp-day.r-in{color:#1a2330}',
+      'body.on-light .fuyao-drp .drp-time{border-top-color:rgba(0,0,0,.08)}',
+      'body.on-light .fuyao-drp .drp-time select{background:#fff;color:#1a2330;border-color:rgba(0,0,0,.18)}'
+    ].join('');
+    var style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var popup = document.createElement('div');
+    popup.className = 'fuyao-drp';
+    popup.innerHTML =
+      '<div class="drp-top"><div class="drp-steps">' +
+        '<span class="drp-step drp-s1"><i>1</i>开始</span><span class="drp-arrow">→</span>' +
+        '<span class="drp-step drp-s2"><i>2</i>结束</span></div>' +
+        '<button type="button" class="drp-close">关闭</button></div>' +
+      '<div class="drp-head"><button type="button" class="drp-prev" aria-label="上一月">‹</button>' +
+        '<div class="drp-titles"><span class="drp-t1"></span><span class="drp-t2"></span></div>' +
+        '<button type="button" class="drp-next" aria-label="下一月">›</button></div>' +
+      '<div class="drp-grids"><div class="drp-grid drp-grid1"></div><div class="drp-grid drp-grid2"></div></div>' +
+      '<div class="drp-time" hidden>' +
+        '<span class="drp-tl">开始</span>' +
+        '<select class="drp-h1" aria-label="开始小时"></select><span class="drp-colon">:</span>' +
+        '<select class="drp-mi1" aria-label="开始分钟"></select>' +
+        '<span class="drp-tgap"></span>' +
+        '<span class="drp-tl">结束</span>' +
+        '<select class="drp-h2" aria-label="结束小时"></select><span class="drp-colon">:</span>' +
+        '<select class="drp-mi2" aria-label="结束分钟"></select>' +
+      '</div>' +
+      '<div class="drp-foot"><span class="drp-cur"></span></div>';
+    document.body.appendChild(popup);
+
+    var grid1 = popup.querySelector('.drp-grid1');
+    var grid2 = popup.querySelector('.drp-grid2');
+    var title1 = popup.querySelector('.drp-t1');
+    var title2 = popup.querySelector('.drp-t2');
+    var timeRow = popup.querySelector('.drp-time');
+    var h1 = popup.querySelector('.drp-h1'), mi1 = popup.querySelector('.drp-mi1');
+    var h2 = popup.querySelector('.drp-h2'), mi2 = popup.querySelector('.drp-mi2');
+    var curEl = popup.querySelector('.drp-cur');
+    var step1 = popup.querySelector('.drp-s1'), step2 = popup.querySelector('.drp-s2');
+    var WD = ['日', '一', '二', '三', '四', '五', '六'];
+
+    var active = false, applying = false, anchor = null, pair = null, kind = 'date';
+    var pS = null, pE = null, step = 'start', hover = null;
+    var vY = 0, vM = 0;
+    var t1 = { hh: 0, mm: 0 }, t2 = { hh: 23, mm: 59 };
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function ymd(d) { return d.y + '-' + pad(d.m + 1) + '-' + pad(d.d); }
+    function parse(v) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(v || '');
+      if (!m) return null;
+      return { y: +m[1], m: +m[2] - 1, d: +m[3], hh: m[4] != null ? +m[4] : null, mm: m[5] != null ? +m[5] : null };
+    }
+    function now() { var n = new Date(); return { y: n.getFullYear(), m: n.getMonth(), d: n.getDate() }; }
+    function fillOpts(sel, n) {
+      for (var i = 0; i < n; i++) {
+        var o = document.createElement('option');
+        o.value = pad(i); o.textContent = pad(i);
+        sel.appendChild(o);
+      }
+    }
+    fillOpts(h1, 24); fillOpts(mi1, 60); fillOpts(h2, 24); fillOpts(mi2, 60);
+    function syncTimes() {
+      h1.value = pad(t1.hh); mi1.value = pad(t1.mm);
+      h2.value = pad(t2.hh); mi2.value = pad(t2.mm);
+    }
+    function bounds() {
+      var mn = '', mx = '';
+      var list = pair ? [pair.from, pair.to] : [];
+      for (var i = 0; i < list.length; i++) {
+        var a = parse(list[i].min), b = parse(list[i].max);
+        if (a) { var s = ymd(a); if (!mn || s > mn) mn = s; }
+        if (b) { var e = ymd(b); if (!mx || e < mx) mx = e; }
+      }
+      return { mn: mn, mx: mx };
+    }
+    function curText() {
+      if (!pS && !pE) return '未选择';
+      var s = pS ? ymd(pS) : '…';
+      if (!pE) return s + ' → …';
+      var e = ymd(pE);
+      if (e < s) { var tmp = s; s = e; e = tmp; }
+      if (kind === 'datetime') {
+        return s + ' ' + pad(t1.hh) + ':' + pad(t1.mm) + ' → ' + e + ' ' + pad(t2.hh) + ':' + pad(t2.mm);
+      }
+      return s + ' → ' + e;
+    }
+    function paint() {
+      var bd = bounds();
+      var ts = ymd(now());
+      var a = '', b = '';
+      if (pS && pE) {
+        a = ymd(pS); b = ymd(pE);
+        if (b < a) { var tmp = a; a = b; b = tmp; }
+      } else if (pS) {
+        a = ymd(pS); b = a;
+        if (step === 'end' && hover) {
+          if (hover < a) { b = a; a = hover; } else { b = hover; }
+        }
+      }
+      var cells = popup.querySelectorAll('.drp-day[data-v]');
+      for (var i = 0; i < cells.length; i++) {
+        var c = cells[i], v = c.getAttribute('data-v');
+        var cls = 'drp-day';
+        if (v === ts) cls += ' today';
+        if ((bd.mn && v < bd.mn) || (bd.mx && v > bd.mx)) cls += ' dis';
+        if (a && b && v >= a && v <= b) {
+          if (v === a) cls += ' r-start';
+          if (v === b) cls += ' r-end';
+          if (v !== a && v !== b) cls += ' r-in';
+        }
+        c.className = cls;
+      }
+      step1.classList.toggle('on', step === 'start');
+      step2.classList.toggle('on', step === 'end');
+      curEl.textContent = curText();
+    }
+    function buildGrid(el, y, m) {
+      var html = '';
+      for (var w = 0; w < 7; w++) html += '<div class="drp-wd">' + WD[w] + '</div>';
+      var first = new Date(y, m, 1).getDay();
+      var days = new Date(y, m + 1, 0).getDate();
+      var prevDays = new Date(y, m, 0).getDate();
+      for (var i = 0; i < first; i++) html += '<div class="drp-day out">' + (prevDays - first + 1 + i) + '</div>';
+      for (var d = 1; d <= days; d++) {
+        html += '<div class="drp-day" data-v="' + ymd({ y: y, m: m, d: d }) + '">' + d + '</div>';
+      }
+      var total = first + days, tail = (7 - total % 7) % 7;
+      for (var j = 1; j <= tail; j++) html += '<div class="drp-day out">' + j + '</div>';
+      el.innerHTML = html;
+    }
+    function render() {
+      popup.classList.toggle('narrow', window.innerWidth < 560);
+      var y2 = vY, m2 = vM + 1;
+      if (m2 > 11) { m2 = 0; y2++; }
+      title1.textContent = vY + ' 年 ' + (vM + 1) + ' 月';
+      title2.textContent = y2 + ' 年 ' + (m2 + 1) + ' 月';
+      buildGrid(grid1, vY, vM);
+      buildGrid(grid2, y2, m2);
+      paint();
+    }
+    function place(inp) {
+      if (!inp) return;
+      var r = inp.getBoundingClientRect();
+      popup.style.visibility = 'hidden';
+      popup.style.display = 'block';
+      var w = popup.offsetWidth || 520, h = popup.offsetHeight || 330;
+      var maxLeft = window.innerWidth - w - 8;
+      var left = Math.max(8, Math.min(r.left, maxLeft));
+      var top = r.bottom + 4;
+      if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+      top = Math.max(8, Math.min(top, window.innerHeight - h - 8));
+      popup.style.left = left + 'px';
+      popup.style.top = top + 'px';
+      popup.style.visibility = '';
+    }
+    function open(p, inp) {
+      pair = p; anchor = inp; active = true; kind = p.kind;
+      var a = parse(p.from.value), b = parse(p.to.value);
+      pS = a ? { y: a.y, m: a.m, d: a.d } : null;
+      pE = b ? { y: b.y, m: b.m, d: b.d } : null;
+      t1 = (kind === 'datetime' && a && a.hh != null) ? { hh: a.hh, mm: a.mm } : { hh: 0, mm: 0 };
+      t2 = (kind === 'datetime' && b && b.hh != null) ? { hh: b.hh, mm: b.mm } : { hh: 23, mm: 59 };
+      step = (pS && !pE) ? 'end' : 'start';
+      hover = null;
+      var base = pS || pE || now();
+      vY = base.y; vM = base.m;
+      timeRow.hidden = kind !== 'datetime';
+      syncTimes();
+      render();
+      place(inp);
+    }
+    function close() {
+      popup.style.display = 'none';
+      popup.style.visibility = '';
+      active = false; anchor = null; pair = null;
+      pS = null; pE = null; step = 'start'; hover = null;
+    }
+    function shiftMonth(delta) {
+      vM += delta;
+      if (vM < 0) { vM = 11; vY--; }
+      else if (vM > 11) { vM = 0; vY++; }
+      render();
+    }
+    function normalize() {
+      if (!pS || !pE) return;
+      if (ymd(pE) < ymd(pS)) { var tmp = pS; pS = pE; pE = tmp; }
+      if (kind === 'datetime' && ymd(pS) === ymd(pE)) {
+        var sm = t1.hh * 60 + t1.mm, em = t2.hh * 60 + t2.mm;
+        if (em <= sm) {
+          if (sm < 23 * 60 + 59) t2 = { hh: 23, mm: 59 };
+          else t1 = { hh: 0, mm: 0 };
+          syncTimes();
+        }
+      }
+    }
+    function fmtFull(d, t) {
+      var s = ymd(d);
+      return kind === 'datetime' ? s + 'T' + pad(t.hh) + ':' + pad(t.mm) : s;
+    }
+    function writeInputs() {
+      var fv = fmtFull(pS, t1), tv = fmtFull(pE, t2);
+      if (pair.from.value !== fv) pair.from.value = fv;
+      if (pair.to.value !== tv) pair.to.value = tv;
+    }
+    function applyPair() {
+      var from = pair.from, to = pair.to;
+      to.dispatchEvent(new Event('change', { bubbles: true }));
+      var m = /^(.+)From$/.exec(from.id);
+      if (m) {
+        var btn = document.getElementById(m[1] + 'Apply');
+        if (btn) {
+          /* 程序触发的 click 也会冒泡到下面的 document 处理器，不能被当成「点外面」关掉弹窗 */
+          applying = true;
+          try { btn.click(); } finally { applying = false; }
+        }
+      }
+    }
+    function commit() {
+      normalize();
+      writeInputs();
+      applyPair();
+      close();
+    }
+    function pick(v) {
+      if (!pair) return;
+      var bd = bounds();
+      if ((bd.mn && v < bd.mn) || (bd.mx && v > bd.mx)) return;
+      var d = parse(v);
+      if (!d) return;
+      if (step === 'start' || !pS) {
+        pS = { y: d.y, m: d.m, d: d.d };
+        pE = null; step = 'end'; hover = null;
+        paint();
+        return;
+      }
+      pE = { y: d.y, m: d.m, d: d.d };
+      commit();
+    }
+
+    document.addEventListener('click', function (e) {
+      if (applying) return;
+      var t = e.target;
+      if (t && t.nodeType !== 1) t = t.parentNode;
+      if (active && popup.contains(t)) {
+        if (t.closest('.drp-prev')) { shiftMonth(-1); return; }
+        if (t.closest('.drp-next')) { shiftMonth(1); return; }
+        if (t.closest('.drp-close')) { close(); return; }
+        var cell = t.closest('.drp-day[data-v]');
+        if (cell && !cell.classList.contains('dis')) pick(cell.getAttribute('data-v'));
+        return;
+      }
+      var inp = t && t.closest ? t.closest('input[type=date],input[type=datetime-local]') : null;
+      var p = inp ? rangePairOf(inp) : null;
+      if (p) {
+        e.preventDefault();
+        if (active && pair && (inp === pair.from || inp === pair.to)) { anchor = inp; place(inp); return; }
+        if (active) close();
+        open(p, inp);
+        return;
+      }
+      if (active) close();
+    }, true);
+
+    popup.addEventListener('mouseover', function (e) {
+      if (!active || step !== 'end' || !pS) return;
+      var t = e.target;
+      if (t && t.nodeType !== 1) t = t.parentNode;
+      var c = t && t.closest ? t.closest('.drp-day[data-v]') : null;
+      var v = (c && !c.classList.contains('dis')) ? c.getAttribute('data-v') : null;
+      if (v === hover) return;
+      hover = v;
+      paint();
+    });
+    popup.addEventListener('mouseleave', function () {
+      if (hover) { hover = null; paint(); }
+    });
+    popup.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || t.tagName !== 'SELECT') return;
+      if (t === h1) t1.hh = +t.value;
+      else if (t === mi1) t1.mm = +t.value;
+      else if (t === h2) t2.hh = +t.value;
+      else if (t === mi2) t2.mm = +t.value;
+      else return;
+      if (pS && pE) {
+        normalize();
+        writeInputs();
+        applyPair();
+      }
+      paint();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (active && e.key === 'Escape') close();
+    });
+    window.addEventListener('scroll', function () {
+      if (active && anchor) place(anchor);
+    }, true);
+    window.addEventListener('resize', function () {
+      if (!active || !anchor) return;
+      render();
+      place(anchor);
     });
   })();
 
