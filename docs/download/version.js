@@ -1,12 +1,12 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
-  version: '13.7.34',
+  version: '13.7.35',
   apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   date: '2026-12-19',
-  notes: '日 K 图层顺序优化：均线和日期定位竖线画在蜡烛下方，K 线影线不再被遮挡。',
+  notes: '日 K 影线不再被均线和定位线遮挡；排名走势、高频上榜、历史热榜、连板情绪等榜单的 K 线弹窗上一名/下一名按当前页榜单顺序切换。',
   apkSha: '',
-  exeSha: 'fb380e20b8bbbbbcdbc0549fcd56c8905233f6a0895840c1540cde25a253d29b',
+  exeSha: 'd4661749523bcfaa6bf1497bdf34e229fff44aef20c3716890fa04e120157010',
   apkSize: '1.1 MB',
   exeSize: '33.1 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
