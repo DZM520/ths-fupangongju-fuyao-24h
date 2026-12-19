@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.33';
+  var VERSION = '13.7.34';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -4877,7 +4877,45 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     s += '<text x="' + (axisX + 7) + '" y="' + (volTop + 8).toFixed(1) + '" fill="' + pal.dim +
       '" font-size="9" font-family="inherit">' + fmtVol(maxV) + '</text>';
 
-    /* 蜡烛 + 量 */
+    /* 指定日期高亮：垫在指标线和蜡烛下面，避免定位竖线/色带盖住当天 K 线的影线 */
+    if (st.pinned >= start && st.pinned < start + len) {
+      var pinX0 = xAt(st.pinned - start);
+      s += '<rect x="' + (pinX0 - barW / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, barW).toFixed(1) +
+        '" height="' + (H - padT - padB) + '" fill="' + pal.accent + '" fill-opacity="0.10" pointer-events="none"/>';
+      s += '<line x1="' + pinX0.toFixed(1) + '" x2="' + pinX0.toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB) +
+        '" stroke="' + pal.accent + '" stroke-width="1" stroke-dasharray="3 3" opacity="0.78" pointer-events="none"/>';
+    }
+
+    /* 均线（先画指标线，再画蜡烛，避免均线盖住 K 线影线） */
+    var pathOf = function (arr, yFn, color, width, dash) {
+      var d = '', pen = false;
+      for (var j = 0; j < arr.length; j++) {
+        var v = arr[j];
+        if (v == null) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + xAt(j).toFixed(1) + ' ' + yFn(v).toFixed(1) + ' ';
+        pen = true;
+      }
+      if (!d) return '';
+      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '"' +
+        (dash ? ' stroke-dasharray="3 2"' : '') + ' opacity=".9"/>';
+    };
+    maSeries.forEach(function (ms) { s += pathOf(ms.data, yP, ms.color, 1.15); });
+
+    /* BOLL 叠在主图：上下轨虚线 + 中轨实线，和 MA 一起看能分清趋势与波动带 */
+    var bollSeries = null;
+    if (st.ind.boll.on) {
+      var bb = calcBOLL(closesAll, st.ind.boll.p1, st.ind.boll.p2);
+      bollSeries = {
+        mid: bb.mid.slice(start, start + len),
+        upper: bb.upper.slice(start, start + len),
+        lower: bb.lower.slice(start, start + len)
+      };
+      s += pathOf(bollSeries.upper, yP, '#4db6ac', 1, true);
+      s += pathOf(bollSeries.lower, yP, '#4db6ac', 1, true);
+      s += pathOf(bollSeries.mid, yP, '#4db6ac', 1.1);
+    }
+
+    /* 蜡烛 + 量：画在均线/BOLL 之上，影线和实体保持清晰 */
     var bw = Math.max(1, Math.min(barW * 0.66, 13));
     for (var i = 0; i < len; i++) {
       var it = items[i];
@@ -4893,36 +4931,8 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + vy.toFixed(1) + '" width="' + bw.toFixed(1) +
         '" height="' + Math.max(0.8, (volTop + volH - vy)).toFixed(1) + '" fill="' + hexA(color, 0.55) + '"/>';
     }
-
-    /* 均线 */
-    var pathOf = function (arr, yFn, color, width, dash) {
-      var d = '', pen = false;
-      for (var j = 0; j < arr.length; j++) {
-        var v = arr[j];
-        if (v == null) { pen = false; continue; }
-        d += (pen ? 'L' : 'M') + xAt(j).toFixed(1) + ' ' + yFn(v).toFixed(1) + ' ';
-        pen = true;
-      }
-      if (!d) return '';
-      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '"' +
-        (dash ? ' stroke-dasharray="3 2"' : '') + ' opacity=".9"/>';
-    };
-    maSeries.forEach(function (ms) { s += pathOf(ms.data, yP, ms.color, 1.15); });
+    /* 量均线仍压在量柱上方 */
     vSeries.forEach(function (vs) { s += pathOf(vs.data, yV, vs.color, 1, true); });
-
-    /* BOLL 叠在主图：上下轨虚线 + 中轨实线，和 MA 一起看能分清趋势与波动带 */
-    var bollSeries = null;
-    if (st.ind.boll.on) {
-      var bb = calcBOLL(closesAll, st.ind.boll.p1, st.ind.boll.p2);
-      bollSeries = {
-        mid: bb.mid.slice(start, start + len),
-        upper: bb.upper.slice(start, start + len),
-        lower: bb.lower.slice(start, start + len)
-      };
-      s += pathOf(bollSeries.upper, yP, '#4db6ac', 1, true);
-      s += pathOf(bollSeries.lower, yP, '#4db6ac', 1, true);
-      s += pathOf(bollSeries.mid, yP, '#4db6ac', 1.1);
-    }
 
     /* 时间刻度：按像素间距取样，同一个月只标一次 */
     var innerW = W - padL - padR;
@@ -4961,15 +4971,6 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
         subTop += subH + gapY;
         s += drawIndPanel(k, { top: top, h: subH, len: len, start: start, barW: barW, padL: padL, axisX: axisX, W: W, pal: pal, strong: strong, grid: grid, items: items, closesAll: closesAll });
       });
-    }
-
-    /* 指定日期高亮：从历史某天点进来时，把定位到的那一根标出来；滚出视窗就不画 */
-    if (st.pinned >= start && st.pinned < start + len) {
-      var pinX = xAt(st.pinned - start);
-      s += '<rect x="' + (pinX - barW / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, barW).toFixed(1) +
-        '" height="' + (H - padT - padB) + '" fill="' + pal.accent + '" fill-opacity="0.10" pointer-events="none"/>';
-      s += '<line x1="' + pinX.toFixed(1) + '" x2="' + pinX.toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB) +
-        '" stroke="' + pal.accent + '" stroke-width="1" stroke-dasharray="3 3" opacity="0.78" pointer-events="none"/>';
     }
 
     s += '</svg>';
