@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.31';
+  var VERSION = '13.7.32';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -6558,6 +6558,15 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
           </div>
           <div class="msg" id="autoMsg"></div>
         </div>
+        <div class="set-sec" id="minuteImportBox" style="display:none">
+          <div class="set-sec-title">历史分时导入</div>
+          <div class="set-row"><label>通达信目录</label><input id="minPath" placeholder="D:\m\TDX\vipdoc" autocomplete="off"></div>
+          <div class="set-row" style="padding-top:2px;padding-bottom:2px">
+            <label style="display:flex;align-items:center;gap:6px;width:auto;flex:0 0 auto;font-size:12px;color:var(--dim);cursor:pointer"><input type="checkbox" id="minForce" style="flex:none;width:14px;height:14px;padding:0;margin:0">覆盖已有缓存</label>
+          </div>
+          <div class="set-actions" style="margin-top:8px"><button id="minImportBtn">开始导入</button></div>
+          <div class="msg" id="minMsg"></div>
+        </div>
         </div>
       </div>
     </div>
@@ -6780,7 +6789,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.31';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.32';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -7778,7 +7787,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.31';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.32';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     $('setModal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -7974,6 +7983,62 @@ if (!NATIVE) {
       $('setInfo').textContent = '本机现有 ' + (r.total || 0) + ' 条记录';
     }).catch(() => { $('setInfo').textContent = ''; });
   });
+
+  /* 历史分时导入：只在本机桌面服务里显示（手机 App 没有 vipdoc，Pages 静态站没有后端） */
+  (function initMinuteImport() {
+    const box = $('minuteImportBox');
+    if (!box || window.NATIVE) return;
+    try {
+      if (!/^https?:$/.test(location.protocol) || /\.github\.io$/i.test(location.hostname)) return;
+    } catch (e) { return; }
+    const inp = $('minPath'), btn = $('minImportBtn'), minMsgEl = $('minMsg'), forceEl = $('minForce');
+    let pollTimer = null;
+    const setM = (t, k) => { if (minMsgEl) { minMsgEl.textContent = t || ''; minMsgEl.className = 'msg' + (k ? ' ' + k : ''); } };
+    const fmtD = (d) => (d && d.length === 8) ? (d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)) : '';
+    const renderSt = (st) => {
+      if (!st || st.ok === false) return false;
+      box.style.display = 'block';
+      if (st.running) {
+        setM('导入中 ' + st.done + '/' + st.total + ' · 写入 ' + st.written + ' · 跳过 ' + st.skipped, '');
+        btn.disabled = true; btn.textContent = '导入中…';
+        return true;
+      }
+      btn.disabled = false; btn.textContent = '开始导入';
+      if (st.summary) {
+        const s = st.summary;
+        const range = s.firstDate ? ' · ' + fmtD(s.firstDate) + '～' + fmtD(s.lastDate) : '';
+        setM('完成：新增 ' + s.written + ' · 跳过 ' + s.skipped + (s.errors ? ' · 错误 ' + s.errors : '') + range, s.errors ? 'err' : '');
+      }
+      return false;
+    };
+    async function pollMin() {
+      pollTimer = null;
+      const st = await j('/api/minute/import/status');
+      if (!st || st.ok === false || typeof st.total !== 'number') { box.style.display = 'none'; return; }
+      if (renderSt(st)) pollTimer = setTimeout(pollMin, 800);
+    }
+    try { inp.value = localStorage.getItem('fuyao_min_path') || ''; } catch (e) {}
+    btn.addEventListener('click', async () => {
+      const p = (inp.value || '').trim();
+      if (!p) { setM('请填写通达信 vipdoc 目录', 'err'); inp.focus(); return; }
+      try { localStorage.setItem('fuyao_min_path', p); } catch (e) {}
+      btn.disabled = true; btn.textContent = '导入中…';
+      setM('准备中…', '');
+      const r = await j('/api/minute/import', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: p, force: !!(forceEl && forceEl.checked) }),
+      });
+      if (!r || !r.ok) {
+        btn.disabled = false; btn.textContent = '开始导入';
+        setM((r && r.error) || '启动导入失败', 'err');
+        return;
+      }
+      if (r.status) renderSt(r.status);
+      if (pollTimer) clearTimeout(pollTimer);
+      pollTimer = setTimeout(pollMin, 500);
+    });
+    pollMin();
+  })();
 
   /* USB 数据线：没有可用 Wi-Fi（校园网客户端隔离）时，让手机走数据线连电脑。
      两条路：① 手机开「USB 网络共享」，电脑多一个 192.168.42.x 网卡；
