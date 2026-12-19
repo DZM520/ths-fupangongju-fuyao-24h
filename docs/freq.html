@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.34';
+  var VERSION = '13.7.35';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -6316,6 +6316,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
   function renderFreqBoard(d, useEm) {
     var box = $('freqList');
     if (!box) return;
+    state.freqView = [];
     if (!d || !d.series || !d.series.length || !d.times || d.times.length < 2) {
       box.innerHTML = '<div class="empty">至少需要 2 档记录才能统计高频上榜</div>';
       return;
@@ -6366,6 +6367,8 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     });
     var total = list.length;
     list = list.slice(0, showN);
+    /* 当前显示的上榜排行顺序（含排序口径与「显示前 N 只」截断），K 线名次切换照此走 */
+    state.freqView = list.map(function (x) { return { ticker: x.ticker, name: x.name }; });
 
     var hintEl = $('freqSortHint');
     if (hintEl) hintEl.textContent = sortBy === 'enterN' ? ('按前' + fN + '名') : '按上榜';
@@ -6406,7 +6409,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
           e.stopPropagation();
           var code = nm.getAttribute('data-code') || '';
           var name = nm.textContent || code;
-          if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name);
+          if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name, state.freqView);
           return;
         }
         var row = e.target.closest('.freq-row');
@@ -6736,19 +6739,37 @@ var $ = document.getElementById.bind(document);
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function j(url){ return fetch(url,{cache:'no-store'}).then(function(r){return r.json().catch(function(){return {ok:false,error:'HTTP '+r.status,items:[]};});}).catch(function(){return {ok:false,error:'网络不可用',items:[]};}); }
 /* ---------------- K 线弹窗：交给全站统一实现 shared-kline.js ---------------- */
-function openKline(code, name) { if (window.FuyaoKline) FuyaoKline.open(code, name); }
+function fullCode(raw) {
+  var s = String(raw || '').trim().toUpperCase();
+  if (/^[0-9]{6}\.(SH|SZ|BJ)$/.test(s)) return s;
+  var c = s.split('.')[0].replace(/\D/g, '');
+  if (c.length !== 6) return '';
+  if (/^(92|8|4)/.test(c)) return c + '.BJ';
+  if (/^(6|9)/.test(c)) return c + '.SH';
+  return c + '.SZ';
+}
+function rankListOf(list) {
+  if (!list || !list.length) return null;
+  var out = [];
+  list.forEach(function (it) {
+    var c = fullCode(it && (it.code || it.ticker));
+    if (c) out.push({ code: c, name: (it && it.name) || c });
+  });
+  return out.length ? out : null;
+}
+function openKline(code, name, rankList) {
+  if (!window.FuyaoKline) return;
+  var opt = null;
+  var rl = rankListOf(rankList);
+  if (rl) opt = { rank: { list: rl } };
+  FuyaoKline.open(code, name, opt);
+}
 function closeKline() { if (window.FuyaoKline) FuyaoKline.close(); }
 
-// 供 trend.js 调用：点击股票名打开 K 线
-window.openKlineForTrend = function (code, name) {
-  var raw = String(code || '');
-  var c = raw.split('.')[0];
-  var full;
-  if (/^[0-9]{6}\.(SH|SZ|BJ)$/.test(raw)) full = raw;
-  else if (/^92/.test(c) || /^(8|4)/.test(c)) full = c + '.BJ';
-  else if (/^(6|9)/.test(c)) full = c + '.SH';
-  else full = c + '.SZ';
-  openKline(full, name);
+// 供 freq.js 调用：点击股票名打开 K 线；榜单按当前高频榜显示顺序切上一名/下一名
+window.openKlineForTrend = function (code, name, rankList) {
+  var full = fullCode(code) || String(code || '');
+  openKline(full, name, rankList);
 };
 })();
 </script>

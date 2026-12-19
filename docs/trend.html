@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.34';
+  var VERSION = '13.7.35';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -6311,6 +6311,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     var d = state.data;
     var wrap = $('chartWrap');
     var legend = $('trendLegend');
+    state.chartRank = [];
     /* 同文档换页后旧请求可能才回来，这时本页元素已经不在了，直接放弃这次渲染 */
     if (!wrap || !legend) return;
     var n = d.times.length;
@@ -6468,6 +6469,9 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       if (m < labels.length - 1 && labels[m + 1].y - labels[m].y < gap) labels[m].y = labels[m + 1].y - gap;
     }
 
+    /* 右侧当前名次标签从上到下就是本页正在看的榜单顺序，K 线里的上一名/下一名按它走 */
+    state.chartRank = labels.map(function (it) { return { ticker: it.s.ticker, name: it.s.name }; });
+
     labels.forEach(function (it) {
       var s = it.s, y = it.y, dropped = it.dropped;
       var anchorX = xAt(s.lastIdx);
@@ -6574,6 +6578,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
   function renderFreqBoard(d, useEm) {
     var box = $('freqList');
     if (!box) return;
+    state.freqView = [];
     if (!d || !d.series || !d.series.length || !d.times || d.times.length < 2) {
       box.innerHTML = '<div class="empty">至少需要 2 档记录才能统计高频上榜</div>';
       return;
@@ -6615,6 +6620,8 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     list.sort(function (a, b) { return b.cnt - a.cnt || a.best - b.best; });
     var total = list.length;
     list = list.slice(0, showN);
+    /* 当前显示的高频榜顺序（含排序口径与「显示前 N 只」截断），K 线名次切换照此走 */
+    state.freqView = list.map(function (x) { return { ticker: x.ticker, name: x.name }; });
 
     var desc = $('freqDesc');
     if (desc) desc.textContent = '共 ' + total + ' 只 · 上榜=进前' + stage + ' · 前' + fN + '名=进前' + fN + '的档数 · ' +
@@ -6645,7 +6652,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
           e.stopPropagation();
           var code = nm.getAttribute('data-code') || '';
           var name = nm.textContent || code;
-          if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name, pickDateKey());
+          if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name, pickDateKey(), state.freqView);
           return;
         }
         var row = e.target.closest('.freq-row');
@@ -6795,7 +6802,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
         for (var k = 0; k < arr.length; k++) { if (arr[k].ticker === t) { hit = arr[k]; break; } }
         var code = t;
         var name = hit && hit.name ? hit.name : t;
-        if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name, pickDateKey());
+        if (typeof window.openKlineForTrend === 'function') window.openKlineForTrend(code, name, pickDateKey(), state.chartRank);
       });
     });
   }
@@ -7104,19 +7111,38 @@ var $ = document.getElementById.bind(document);
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function j(url){ return fetch(url,{cache:'no-store'}).then(function(r){return r.json().catch(function(){return {ok:false,error:'HTTP '+r.status,items:[]};});}).catch(function(){return {ok:false,error:'网络不可用',items:[]};}); }
 /* ---------------- K 线弹窗：交给全站统一实现 shared-kline.js ---------------- */
-function openKline(code, name, date) { if (window.FuyaoKline) FuyaoKline.open(code, name, date ? { date: date } : null); }
+function fullCode(raw) {
+  var s = String(raw || '').trim().toUpperCase();
+  if (/^[0-9]{6}\.(SH|SZ|BJ)$/.test(s)) return s;
+  var c = s.split('.')[0].replace(/\D/g, '');
+  if (c.length !== 6) return '';
+  if (/^(92|8|4)/.test(c)) return c + '.BJ';
+  if (/^(6|9)/.test(c)) return c + '.SH';
+  return c + '.SZ';
+}
+function rankListOf(list) {
+  if (!list || !list.length) return null;
+  var out = [];
+  list.forEach(function (it) {
+    var c = fullCode(it && (it.code || it.ticker));
+    if (c) out.push({ code: c, name: (it && it.name) || c });
+  });
+  return out.length ? out : null;
+}
+function openKline(code, name, date, rankList) {
+  if (!window.FuyaoKline) return;
+  var opt = {};
+  if (date) opt.date = date;
+  var rl = rankListOf(rankList);
+  if (rl) opt.rank = { list: rl };
+  FuyaoKline.open(code, name, (opt.date || opt.rank) ? opt : null);
+}
 function closeKline() { if (window.FuyaoKline) FuyaoKline.close(); }
 
-// 供 trend.js 调用：点击股票名打开 K 线（选了某一档就定位到那一天）
-window.openKlineForTrend = function (code, name, date) {
-  var raw = String(code || '');
-  var c = raw.split('.')[0];
-  var full;
-  if (/^[0-9]{6}\.(SH|SZ|BJ)$/.test(raw)) full = raw;
-  else if (/^92/.test(c) || /^(8|4)/.test(c)) full = c + '.BJ';
-  else if (/^(6|9)/.test(c)) full = c + '.SH';
-  else full = c + '.SZ';
-  openKline(full, name, date);
+// 供 trend.js 调用：点击股票名打开 K 线（选了某一档就定位到那一天；榜单按当前页顺序切上一名/下一名）
+window.openKlineForTrend = function (code, name, date, rankList) {
+  var full = fullCode(code) || String(code || '');
+  openKline(full, name, date, rankList);
 };
 })();
 </script>
