@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.36';
+  var VERSION = '13.7.37';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -6320,9 +6320,10 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
       st.items = items;
       st.range = null;
       if (!applySavedRange()) { resetView(false); syncRangeBtns(); }
-      /* 指定日期：把那天滚到视窗右侧并让它成为信息条/状态行的当前根。
-         指定日不是交易日（周末/节假日）或当天 K 线还没出时，落到之前最近的一根交易日 K，
-         同时把 pinDate 改成实际落到的交易日，分时/上一名下一名才不会去查一个没有数据的日子。 */
+      /* 指定日期：把那天放到视窗最右端（右边不再露出之后的历史 K 线），
+         并让它成为信息条/状态行的当前根。指定日不是交易日（周末/节假日）或当天 K 线
+         还没出时，落到之前最近的一根交易日 K，同时把 pinDate 改成实际落到的交易日，
+         分时/上一名下一名才不会去查一个没有数据的日子。 */
       var pinIdx = -1;
       st.pinned = -1;
       if (pinKey) {
@@ -6331,9 +6332,10 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
           for (var pj = items.length - 1; pj >= 0; pj--) { if (dayKeyOf(items[pj].t) < pinKey) { pinIdx = pj; break; } }
         }
         if (pinIdx >= 0) {
-          if (pinIdx < st.view.start || pinIdx > st.view.start + st.view.len - 1) {
-            st.view.start = Math.max(0, Math.min(items.length - st.view.len, pinIdx - st.view.len + 4));
-          }
+          /* 视窗根数最多铺到目标日为止（新股/早期日期也保证目标日是最右端一根） */
+          var pinLen = Math.min(Math.max(1, st.view.len || 1), pinIdx + 1);
+          st.view = { start: pinIdx - pinLen + 1, len: pinLen };
+          syncRangeBtns();
           st.hover = pinIdx;
           st.pinned = pinIdx;
           st.pinDate = dayKeyOf(items[pinIdx].t);
@@ -6803,7 +6805,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.36';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.37';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -7801,7 +7803,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.36';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.37';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     $('setModal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
