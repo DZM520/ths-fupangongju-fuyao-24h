@@ -284,10 +284,12 @@
     if (document.getElementById('fkStyle')) return;
     var css = [
       '#fkModal{position:fixed;inset:0;z-index:100200;display:none;align-items:center;justify-content:center;',
-      '  padding:18px;background:rgba(6,10,16,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
+      '  padding:12px;background:rgba(6,10,16,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
       '#fkModal.fk-show{display:flex}',
       'body.fk-open{overflow:hidden}',
-      '#fkModal .fk-card{position:relative;width:min(1120px,100%);max-height:calc(100vh - 36px);display:flex;',
+      /* 弹窗打开时连导航条一起隐藏，全站任何入口看到的都是同一张全屏 K 线界面 */
+      'body.fk-open #fnBar{visibility:hidden!important;pointer-events:none!important}',
+      '#fkModal .fk-card{position:relative;width:min(1320px,100%);max-height:calc(100vh - 24px);display:flex;',
       '  flex-direction:column;border-radius:16px;background:var(--fk-panel);border:1px solid var(--fk-line);',
       '  box-shadow:0 28px 80px rgba(0,0,0,.55);color:var(--fk-text);overflow:hidden;',
       '  font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}',
@@ -361,7 +363,7 @@
       '#fkModal .fk-seg button:last-child{border-right:0}',
       '#fkModal .fk-seg button.on{background:var(--fk-accent);color:#2a1608;font-weight:600}',
       /* 图表 */
-      '#fkModal .fk-chart{position:relative;flex:1 1 auto;min-height:340px;height:clamp(340px,58vh,600px);',
+      '#fkModal .fk-chart{position:relative;flex:1 1 auto;min-height:340px;height:clamp(380px,62vh,640px);',
       '  touch-action:none;cursor:crosshair;overflow:hidden}',
       '#fkModal .fk-chart svg{display:block}',
       '#fkModal .fk-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;',
@@ -903,7 +905,7 @@
     if (!pk) return;
     var j = await fetchMinute(st.code, pk);
     if (st.minPrevKey !== dk) return;
-    st.minPrev = (j && j.ok) ? j : null;
+    st.minPrev = (j && j.ok) ? withOpenAnchor(j) : null;
     if (st.mode === 'min' && st.opened) drawMinute();
   }
 
@@ -1041,6 +1043,20 @@
     return fetchMinuteDirect(code, dateKey);
   }
 
+  /* 09:30 开盘锚点：通达信/新浪的 1、5 分钟线首根是 09:31/09:35 的收盘分钟，
+     缺 09:30 那一点。直接画会让价格线从第一分钟收盘价起跳，开盘瞬间看起来落在均价线下方。
+     首点带开盘价 o 且 m>0 时补一个 09:30 点：价格=开盘价、均价=开盘价（集合竞价成交价），
+     量额记 0（开盘量仍在首根分钟里，不重复统计）。 */
+  function withOpenAnchor(d) {
+    if (!d || !d.ok || !Array.isArray(d.points) || !d.points.length) return d;
+    var p0 = d.points[0];
+    if (!p0 || Number(p0.m) <= 0) return d;
+    var open = Number(p0.o);
+    if (!(open > 0)) return d;
+    d.points = [{ m: 0, p: open, o: open, h: open, l: open, v: 0, avg: open, amt: 0 }].concat(d.points);
+    return d;
+  }
+
   async function loadMinute(dateKey) {
     var dk = String(dateKey || '');
     /* 同一档已经拉过就直接画：点「分时」不再等一次往返 */
@@ -1064,7 +1080,7 @@
     dom.cursor.style.display = 'none';
     var j = await fetchMinute(st.code, st.minDate);
     if (my !== st.minReq || !st.opened) return;
-    st.min = j;
+    st.min = withOpenAnchor(j);
     drawMinute();
   }
 
@@ -2014,13 +2030,22 @@
     s += '<text x="' + (axisX + 7) + '" y="' + (volTop + 8).toFixed(1) + '" fill="' + pal.dim +
       '" font-size="9" font-family="inherit">' + fmtVol(maxV) + '</text>';
 
-    /* 指定日期高亮：垫在指标线和蜡烛下面，避免定位竖线/色带盖住当天 K 线的影线 */
+    /* 指定日期高亮：垫在指标线和蜡烛下面，避免定位竖线/色带盖住当天 K 线的影线。
+       定位虚线在目标 K 线最高~最低之间断开（只画在蜡烛上下两段），不再和影线叠在同一条线上；
+       目标 K 线本身再单独加粗影线，十字星/长影线都能一眼看清。 */
     if (st.pinned >= start && st.pinned < start + len) {
-      var pinX0 = xAt(st.pinned - start);
+      var pinI = st.pinned - start;
+      var pinX0 = xAt(pinI);
       s += '<rect x="' + (pinX0 - barW / 2).toFixed(1) + '" y="' + padT + '" width="' + Math.max(1, barW).toFixed(1) +
         '" height="' + (H - padT - padB) + '" fill="' + pal.accent + '" fill-opacity="0.10" pointer-events="none"/>';
-      s += '<line x1="' + pinX0.toFixed(1) + '" x2="' + pinX0.toFixed(1) + '" y1="' + padT + '" y2="' + (H - padB) +
-        '" stroke="' + pal.accent + '" stroke-width="1" stroke-dasharray="3 3" opacity="0.78" pointer-events="none"/>';
+      var pinTopY = yP(items[pinI].h), pinBotY = yP(items[pinI].l);
+      var pinLine = function (ya, yb) {
+        if (yb - ya < 2) return '';
+        return '<line x1="' + pinX0.toFixed(1) + '" x2="' + pinX0.toFixed(1) + '" y1="' + ya.toFixed(1) + '" y2="' + yb.toFixed(1) +
+          '" stroke="' + pal.accent + '" stroke-width="1" stroke-dasharray="3 3" opacity="0.78" pointer-events="none"/>';
+      };
+      s += pinLine(padT, pinTopY - 3);
+      s += pinLine(pinBotY + 3, H - padB);
     }
 
     /* 均线（先画指标线，再画蜡烛，避免均线盖住 K 线影线） */
@@ -2059,11 +2084,13 @@
       var lc = limitColor(items, i, st.code, st.name);
       var color = lc || (it.c >= it.o ? pal.up : pal.down);
       var cx = xAt(i);
+      var isPinCandle = (start + i) === st.pinned;
       s += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + yP(it.h).toFixed(1) +
-        '" y2="' + yP(it.l).toFixed(1) + '" stroke="' + color + '" stroke-width="1"/>';
+        '" y2="' + yP(it.l).toFixed(1) + '" stroke="' + color + '" stroke-width="' + (isPinCandle ? 2 : 1) + '"' +
+        (isPinCandle ? ' stroke-linecap="round"' : '') + '/>';
       var y1 = yP(Math.max(it.o, it.c)), y2 = yP(Math.min(it.o, it.c));
       s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) +
-        '" height="' + Math.max(1.6, y2 - y1).toFixed(1) + '" fill="' + color + '" rx="' + (bw > 4 ? 1 : 0) + '"/>';
+        '" height="' + Math.max(isPinCandle ? 2.2 : 1.6, y2 - y1).toFixed(1) + '" fill="' + color + '" rx="' + (bw > 4 ? 1 : 0) + '"/>';
       var vy = yV(it.v || 0);
       s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + vy.toFixed(1) + '" width="' + bw.toFixed(1) +
         '" height="' + Math.max(0.8, (volTop + volH - vy)).toFixed(1) + '" fill="' + hexA(color, 0.55) + '"/>';
@@ -2903,6 +2930,7 @@
     dom.cursor.style.display = 'none';
     dom.mask.classList.add('fk-show');
     document.body.classList.add('fk-open');
+    notifyHostNav(true);
 
     try {
       var items = await fetchCandles(code);
@@ -2943,7 +2971,7 @@
           fetchMinute(code, warmKey).then(function (j) {
             if (myReq !== st.reqId) return;
             if (st.min && st.min.ok) return;   /* 用户已经自己拉过了 */
-            st.min = j;
+            st.min = withOpenAnchor(j);
             st.minDate = warmKey;
           }).catch(function () {});
         })();
@@ -2964,10 +2992,19 @@
     }
   }
 
+  function notifyHostNav(open) {
+    try {
+      if (window.__fnEmbed && window.parent && window.parent !== window) {
+        window.parent.postMessage({ fnKlineOpen: !!open }, '*');
+      }
+    } catch (e) {}
+  }
+
   function close() {
     if (!dom.mask) return;
     dom.mask.classList.remove('fk-show');
     document.body.classList.remove('fk-open');
+    notifyHostNav(false);
     st.opened = false;
     st.reqId++;
   }
