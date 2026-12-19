@@ -6,7 +6,7 @@ window.FuyaoVersion = {
   date: '2026-12-19',
   notes: '日 K 图层顺序优化：均线和日期定位竖线画在蜡烛下方，K 线影线不再被遮挡。',
   apkSha: '',
-  exeSha: '798db229f7f53f1fd93f1d390934d25b1ae167c2d3045f88f0fe0e63be512ee5',
+  exeSha: 'fb380e20b8bbbbbcdbc0549fcd56c8905233f6a0895840c1540cde25a253d29b',
   apkSize: '1.1 MB',
   exeSize: '33.1 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
