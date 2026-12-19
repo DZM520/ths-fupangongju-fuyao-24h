@@ -287,8 +287,6 @@
       '  padding:12px;background:rgba(6,10,16,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
       '#fkModal.fk-show{display:flex}',
       'body.fk-open{overflow:hidden}',
-      /* 弹窗打开时连导航条一起隐藏，全站任何入口看到的都是同一张全屏 K 线界面 */
-      'body.fk-open #fnBar{visibility:hidden!important;pointer-events:none!important}',
       '#fkModal .fk-card{position:relative;width:min(1320px,100%);max-height:calc(100vh - 24px);display:flex;',
       '  flex-direction:column;border-radius:16px;background:var(--fk-panel);border:1px solid var(--fk-line);',
       '  box-shadow:0 28px 80px rgba(0,0,0,.55);color:var(--fk-text);overflow:hidden;',
@@ -2930,7 +2928,7 @@
     dom.cursor.style.display = 'none';
     dom.mask.classList.add('fk-show');
     document.body.classList.add('fk-open');
-    notifyHostNav(true);
+    setHostLayer(true);
 
     try {
       var items = await fetchCandles(code);
@@ -2992,10 +2990,16 @@
     }
   }
 
-  function notifyHostNav(open) {
+  var hostLayerOn = false;
+  /* iframe 页面的弹窗原本在父文档导航条(z-index:30)下面。这里只把当前 iframe 层级临时抬到导航条之上，
+     让弹窗自身遮罩盖住导航条；不改父文档 body 的类、不隐藏导航条、不触发它重排或重建毛玻璃层。 */
+  function setHostLayer(open) {
+    var want = !!open;
+    if (hostLayerOn === want) return;
+    hostLayerOn = want;
     try {
-      if (window.__fnEmbed && window.parent && window.parent !== window) {
-        window.parent.postMessage({ fnKlineOpen: !!open }, '*');
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ fnKlineLayer: want }, '*');
       }
     } catch (e) {}
   }
@@ -3004,7 +3008,7 @@
     if (!dom.mask) return;
     dom.mask.classList.remove('fk-show');
     document.body.classList.remove('fk-open');
-    notifyHostNav(false);
+    setHostLayer(false);
     st.opened = false;
     st.reqId++;
   }
