@@ -14,7 +14,7 @@
   var API_SNAP = '/api/a-share/prices/snapshot';
   var API_HIST = '/api/a-share/prices/historical';
   var HOT_HEADER = ['排名', '股票代码', '股票名称', '现价', '当时涨幅(%)', '热度', '交易所', '抓取时间'];
-  var VERSION = '13.7.32';
+  var VERSION = '13.7.33';
 
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
 
@@ -1319,6 +1319,14 @@
   body.on-light #autoRow .auto-lbl{color:#16202e}
   body.on-light #autoRow .sw input{background:rgba(0,0,0,.18)}
   body.on-light #autoRow .sw input:checked{background:var(--accent)}
+  #minAutoRow{margin:0;padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #minAutoRow .auto-lbl{width:auto;flex:1 1 auto;font-size:12.5px;color:var(--text);cursor:pointer}
+  #minAutoRow .sw{width:auto;flex:0 0 auto;gap:0}
+  #minAutoRow .sw input{flex:none;width:36px;height:20px;padding:0;border:none;border-radius:999px;background:rgba(255,255,255,.16);margin:0}
+  #minAutoRow .sw input:checked{background:var(--accent)}
+  body.on-light #minAutoRow .auto-lbl{color:#16202e}
+  body.on-light #minAutoRow .sw input{background:rgba(0,0,0,.18)}
+  body.on-light #minAutoRow .sw input:checked{background:var(--accent)}
   /* 抽屉相关元素：PC 隐藏，≤980px 才启用 */
   .drawer-mask,.drawer-handle,.drawer-close{display:none}
 
@@ -6561,6 +6569,11 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
         <div class="set-sec" id="minuteImportBox" style="display:none">
           <div class="set-sec-title">历史分时导入</div>
           <div class="set-row"><label>通达信目录</label><input id="minPath" placeholder="D:\m\TDX\vipdoc" autocomplete="off"></div>
+          <div class="set-row" id="minAutoRow">
+            <label for="minAutoToggle" class="auto-lbl">每日自动导入</label>
+            <label class="sw"><input type="checkbox" id="minAutoToggle"></label>
+          </div>
+          <div class="msg" id="minAutoMsg"></div>
           <div class="set-row" style="padding-top:2px;padding-bottom:2px">
             <label style="display:flex;align-items:center;gap:6px;width:auto;flex:0 0 auto;font-size:12px;color:var(--dim);cursor:pointer"><input type="checkbox" id="minForce" style="flex:none;width:14px;height:14px;padding:0;margin:0">覆盖已有缓存</label>
           </div>
@@ -6789,7 +6802,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.32';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.33';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -7787,7 +7800,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.32';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.7.33';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     $('setModal').style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -7992,9 +8005,23 @@ if (!NATIVE) {
       if (!/^https?:$/.test(location.protocol) || /\.github\.io$/i.test(location.hostname)) return;
     } catch (e) { return; }
     const inp = $('minPath'), btn = $('minImportBtn'), minMsgEl = $('minMsg'), forceEl = $('minForce');
-    let pollTimer = null;
+    const autoEl = $('minAutoToggle'), autoMsgEl = $('minAutoMsg');
+    let pollTimer = null, autoBusy = false;
     const setM = (t, k) => { if (minMsgEl) { minMsgEl.textContent = t || ''; minMsgEl.className = 'msg' + (k ? ' ' + k : ''); } };
+    const setA = (t, k) => { if (autoMsgEl) { autoMsgEl.textContent = t || ''; autoMsgEl.className = 'msg' + (k ? ' ' + k : ''); } };
     const fmtD = (d) => (d && d.length === 8) ? (d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8)) : '';
+    const renderAuto = (a) => {
+      if (!a || !autoEl) return;
+      autoEl.checked = !!a.enabled;
+      if (a.path && !inp.value) inp.value = a.path;
+      if (a.error) { setA('自动导入失败：' + a.error, 'err'); return; }
+      if (!a.enabled) { setA(''); return; }
+      if (a.lastAt && a.lastDate) {
+        setA('已开启 · 最新 ' + fmtD(a.lastDate) + (a.lastWritten ? ' · 上次新增 ' + a.lastWritten + ' 日' : ''), 'ok');
+      } else {
+        setA('已开启 · 等待检测', '');
+      }
+    };
     const renderSt = (st) => {
       if (!st || st.ok === false) return false;
       box.style.display = 'block';
@@ -8014,10 +8041,37 @@ if (!NATIVE) {
     async function pollMin() {
       pollTimer = null;
       const st = await j('/api/minute/import/status');
-      if (!st || st.ok === false || typeof st.total !== 'number') { box.style.display = 'none'; return; }
+      if (!st || !st.ok || typeof st.total !== 'number') { box.style.display = 'none'; return; }
+      if (st.auto) renderAuto(st.auto);
       if (renderSt(st)) pollTimer = setTimeout(pollMin, 800);
     }
     try { inp.value = localStorage.getItem('fuyao_min_path') || ''; } catch (e) {}
+    if (autoEl) autoEl.addEventListener('change', async () => {
+      if (autoBusy) return;
+      const want = autoEl.checked;
+      const p = (inp.value || '').trim();
+      autoBusy = true;
+      autoEl.disabled = true;
+      setA('');
+      if (want && p) { try { localStorage.setItem('fuyao_min_path', p); } catch (e) {} }
+      const r = await j('/api/minute/import/auto', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: want, path: p }),
+      });
+      autoBusy = false;
+      autoEl.disabled = false;
+      if (!r || !r.ok) {
+        autoEl.checked = !want;
+        setA((r && r.error) || '设置失败', 'err');
+        if (want && !p) inp.focus();
+        return;
+      }
+      if (r.auto) renderAuto(r.auto);
+      if (r.auto && r.auto.enabled) {
+        if (pollTimer) clearTimeout(pollTimer);
+        pollTimer = setTimeout(pollMin, 800);
+      }
+    });
     btn.addEventListener('click', async () => {
       const p = (inp.value || '').trim();
       if (!p) { setM('请填写通达信 vipdoc 目录', 'err'); inp.focus(); return; }
