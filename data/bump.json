@@ -1,9 +1,8 @@
 {
-  "updatedAt": "2026-12-22T13:00:43.329Z",
+  "updatedAt": "2026-12-22T14:00:40.418Z",
   "windowHours": 24,
   "topN": 30,
   "times": [
-    "2026-12-21 22:00",
     "2026-12-21 23:00",
     "2026-12-22 00:00",
     "2026-12-22 01:00",
@@ -26,7 +25,8 @@
     "2026-12-22 18:00",
     "2026-12-22 19:00",
     "2026-12-22 20:00",
-    "2026-12-22 21:00"
+    "2026-12-22 21:00",
+    "2026-12-22 22:00"
   ],
   "total": 51,
   "stocks": [
@@ -36,7 +36,6 @@
       "exchange": "深",
       "color": "#639922",
       "ranks": [
-        16,
         11,
         4,
         3,
@@ -58,6 +57,7 @@
         2,
         2,
         2,
+        1,
         1,
         1
       ],
@@ -72,7 +72,6 @@
       "color": "#d85a30",
       "ranks": [
         1,
-        1,
         2,
         2,
         2,
@@ -93,6 +92,7 @@
         1,
         1,
         1,
+        2,
         2,
         2
       ],
@@ -101,47 +101,11 @@
       "bestRank": 1
     },
     {
-      "ticker": "002086",
-      "name": "东方海洋",
-      "exchange": "深",
-      "color": "#ba7517",
-      "ranks": [
-        3,
-        3,
-        6,
-        10,
-        9,
-        8,
-        9,
-        10,
-        9,
-        10,
-        11,
-        12,
-        12,
-        3,
-        4,
-        2,
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3,
-        3
-      ],
-      "lastRank": 3,
-      "lastChangePct": 9.012132,
-      "bestRank": 2
-    },
-    {
       "ticker": "000158",
       "name": "常山北明",
       "exchange": "深",
       "color": "#1d9e75",
       "ranks": [
-        5,
         5,
         14,
         19,
@@ -164,11 +128,47 @@
         4,
         4,
         4,
+        4,
+        3
+      ],
+      "lastRank": 3,
+      "lastChangePct": 2.820649,
+      "bestRank": 3
+    },
+    {
+      "ticker": "002086",
+      "name": "东方海洋",
+      "exchange": "深",
+      "color": "#ba7517",
+      "ranks": [
+        3,
+        6,
+        10,
+        9,
+        8,
+        9,
+        10,
+        9,
+        10,
+        11,
+        12,
+        12,
+        3,
+        4,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
         4
       ],
       "lastRank": 4,
-      "lastChangePct": 2.820649,
-      "bestRank": 4
+      "lastChangePct": 9.012132,
+      "bestRank": 2
     },
     {
       "ticker": "002242",
@@ -176,7 +176,6 @@
       "exchange": "深",
       "color": "#b34a90",
       "ranks": [
-        6,
         6,
         7,
         9,
@@ -199,6 +198,7 @@
         5,
         5,
         5,
+        5,
         5
       ],
       "lastRank": 5,
@@ -211,7 +211,6 @@
       "exchange": "深",
       "color": "#3c3489",
       "ranks": [
-        9,
         9,
         12,
         15,
@@ -234,6 +233,7 @@
         7,
         6,
         6,
+        6,
         6
       ],
       "lastRank": 6,
@@ -246,7 +246,6 @@
       "exchange": "深",
       "color": "#b34a90",
       "ranks": [
-        7,
         8,
         13,
         16,
@@ -269,6 +268,7 @@
         12,
         8,
         8,
+        7,
         7
       ],
       "lastRank": 7,
@@ -281,7 +281,6 @@
       "exchange": "沪",
       "color": "#4a1b0c",
       "ranks": [
-        15,
         16,
         24,
         25,
@@ -304,6 +303,7 @@
         10,
         11,
         10,
+        8,
         8
       ],
       "lastRank": 8,
@@ -316,7 +316,6 @@
       "exchange": "深",
       "color": "#639922",
       "ranks": [
-        2,
         2,
         3,
         4,
@@ -339,6 +338,7 @@
         9,
         10,
         11,
+        9,
         9
       ],
       "lastRank": 9,
@@ -351,7 +351,6 @@
       "exchange": "深",
       "color": "#1d9e75",
       "ranks": [
-        21,
         20,
         17,
         14,
@@ -374,6 +373,7 @@
         6,
         7,
         7,
+        10,
         10
       ],
       "lastRank": 10,
@@ -386,7 +386,6 @@
       "exchange": "深",
       "color": "#993556",
       "ranks": [
-        30,
         29,
         null,
         null,
@@ -409,6 +408,7 @@
         11,
         12,
         9,
+        11,
         11
       ],
       "lastRank": 11,
@@ -421,7 +421,6 @@
       "exchange": "深",
       "color": "#d4537e",
       "ranks": [
-        8,
         7,
         15,
         17,
@@ -444,6 +443,7 @@
         13,
         13,
         13,
+        12,
         12
       ],
       "lastRank": 12,
@@ -456,7 +456,6 @@
       "exchange": "深",
       "color": "#d85a30",
       "ranks": [
-        null,
         26,
         11,
         11,
@@ -479,6 +478,7 @@
         8,
         9,
         12,
+        13,
         13
       ],
       "lastRank": 13,
@@ -491,7 +491,6 @@
       "exchange": "深",
       "color": "#e24b4a",
       "ranks": [
-        25,
         21,
         8,
         5,
@@ -514,11 +513,47 @@
         15,
         14,
         14,
+        14,
         14
       ],
       "lastRank": 14,
       "lastChangePct": 0,
       "bestRank": 2
+    },
+    {
+      "ticker": "601360",
+      "name": "三六零",
+      "exchange": "沪",
+      "color": "#ba7517",
+      "ranks": [
+        22,
+        9,
+        6,
+        6,
+        4,
+        5,
+        5,
+        4,
+        3,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        4,
+        5,
+        7,
+        10,
+        14,
+        15,
+        15,
+        16,
+        15
+      ],
+      "lastRank": 15,
+      "lastChangePct": 5.022831,
+      "bestRank": 3
     },
     {
       "ticker": "600171",
@@ -542,53 +577,18 @@
         null,
         null,
         null,
-        null,
         15,
         14,
         13,
         16,
         16,
         16,
-        15
-      ],
-      "lastRank": 15,
-      "lastChangePct": 1.125402,
-      "bestRank": 13
-    },
-    {
-      "ticker": "601360",
-      "name": "三六零",
-      "exchange": "沪",
-      "color": "#ba7517",
-      "ranks": [
-        23,
-        22,
-        9,
-        6,
-        6,
-        4,
-        5,
-        5,
-        4,
-        3,
-        3,
-        3,
-        4,
-        4,
-        3,
-        3,
-        4,
-        5,
-        7,
-        10,
-        14,
-        15,
         15,
         16
       ],
       "lastRank": 16,
-      "lastChangePct": 5.022831,
-      "bestRank": 3
+      "lastChangePct": 1.125402,
+      "bestRank": 13
     },
     {
       "ticker": "600797",
@@ -596,7 +596,6 @@
       "exchange": "沪",
       "color": "#f09595",
       "ranks": [
-        4,
         4,
         5,
         7,
@@ -619,6 +618,7 @@
         17,
         17,
         17,
+        17,
         17
       ],
       "lastRank": 17,
@@ -631,7 +631,6 @@
       "exchange": "深",
       "color": "#993556",
       "ranks": [
-        13,
         13,
         27,
         null,
@@ -654,6 +653,7 @@
         18,
         18,
         18,
+        18,
         18
       ],
       "lastRank": 18,
@@ -666,7 +666,6 @@
       "exchange": "沪",
       "color": "#0f6e56",
       "ranks": [
-        18,
         19,
         25,
         24,
@@ -684,6 +683,7 @@
         20,
         18,
         18,
+        19,
         19,
         19,
         19,
@@ -701,7 +701,6 @@
       "exchange": "深",
       "color": "#4a1b0c",
       "ranks": [
-        12,
         10,
         10,
         8,
@@ -724,6 +723,7 @@
         21,
         21,
         20,
+        20,
         20
       ],
       "lastRank": 20,
@@ -731,47 +731,11 @@
       "bestRank": 8
     },
     {
-      "ticker": "000555",
-      "name": "神州信息",
-      "exchange": "深",
-      "color": "#d4537e",
-      "ranks": [
-        14,
-        12,
-        19,
-        20,
-        20,
-        19,
-        22,
-        21,
-        20,
-        20,
-        19,
-        21,
-        21,
-        22,
-        23,
-        22,
-        20,
-        22,
-        20,
-        20,
-        20,
-        20,
-        21,
-        21
-      ],
-      "lastRank": 21,
-      "lastChangePct": -9.97249,
-      "bestRank": 12
-    },
-    {
       "ticker": "002432",
       "name": "九安医疗",
       "exchange": "深",
       "color": "#4a1b0c",
       "ranks": [
-        17,
         18,
         20,
         18,
@@ -794,11 +758,47 @@
         25,
         24,
         24,
+        22,
+        21
+      ],
+      "lastRank": 21,
+      "lastChangePct": -4.495347,
+      "bestRank": 16
+    },
+    {
+      "ticker": "000555",
+      "name": "神州信息",
+      "exchange": "深",
+      "color": "#d4537e",
+      "ranks": [
+        12,
+        19,
+        20,
+        20,
+        19,
+        22,
+        21,
+        20,
+        20,
+        19,
+        21,
+        21,
+        22,
+        23,
+        22,
+        20,
+        22,
+        20,
+        20,
+        20,
+        20,
+        21,
+        21,
         22
       ],
       "lastRank": 22,
-      "lastChangePct": -4.495347,
-      "bestRank": 16
+      "lastChangePct": -9.97249,
+      "bestRank": 12
     },
     {
       "ticker": "000573",
@@ -806,7 +806,6 @@
       "exchange": "深",
       "color": "#d4537e",
       "ranks": [
-        null,
         null,
         30,
         26,
@@ -822,6 +821,7 @@
         26,
         21,
         23,
+        null,
         null,
         null,
         null,
@@ -856,7 +856,6 @@
         null,
         null,
         null,
-        null,
         29,
         25,
         23,
@@ -864,6 +863,7 @@
         22,
         22,
         22,
+        23,
         23
       ],
       "lastRank": 23,
@@ -876,7 +876,6 @@
       "exchange": "深",
       "color": "#b34a90",
       "ranks": [
-        10,
         14,
         26,
         27,
@@ -899,11 +898,12 @@
         23,
         23,
         23,
+        24,
         24
       ],
       "lastRank": 24,
       "lastChangePct": -10.015649,
-      "bestRank": 10
+      "bestRank": 14
     },
     {
       "ticker": "600418",
@@ -911,8 +911,8 @@
       "exchange": "沪",
       "color": "#d85a30",
       "ranks": [
-        20,
         24,
+        null,
         null,
         null,
         null,
@@ -938,7 +938,7 @@
       ],
       "lastRank": 24,
       "lastChangePct": -0.723428,
-      "bestRank": 20
+      "bestRank": 24
     },
     {
       "ticker": "600839",
@@ -946,7 +946,6 @@
       "exchange": "沪",
       "color": "#ed93b1",
       "ranks": [
-        27,
         30,
         null,
         null,
@@ -969,6 +968,7 @@
         29,
         27,
         27,
+        25,
         25
       ],
       "lastRank": 25,
@@ -981,7 +981,6 @@
       "exchange": "深",
       "color": "#639922",
       "ranks": [
-        null,
         null,
         null,
         30,
@@ -1004,6 +1003,7 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 25,
@@ -1011,12 +1011,12 @@
       "bestRank": 23
     },
     {
-      "ticker": "600396",
-      "name": "华电辽能",
-      "exchange": "沪",
-      "color": "#3c3489",
+      "ticker": "002261",
+      "name": "拓维信息",
+      "exchange": "深",
+      "color": "#4a1b0c",
       "ranks": [
-        26,
+        27,
         null,
         null,
         null,
@@ -1038,11 +1038,11 @@
         null,
         null,
         null,
-        null,
-        null
+        29,
+        26
       ],
       "lastRank": 26,
-      "lastChangePct": 1.019368,
+      "lastChangePct": -5.696924,
       "bestRank": 26
     },
     {
@@ -1051,7 +1051,6 @@
       "exchange": "沪",
       "color": "#ba7517",
       "ranks": [
-        28,
         null,
         22,
         22,
@@ -1074,6 +1073,7 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 26,
@@ -1086,7 +1086,6 @@
       "exchange": "深",
       "color": "#1d9e75",
       "ranks": [
-        null,
         null,
         21,
         21,
@@ -1109,46 +1108,47 @@
         27,
         25,
         26,
-        26
+        26,
+        27
       ],
-      "lastRank": 26,
+      "lastRank": 27,
       "lastChangePct": 3.506548,
       "bestRank": 10
     },
     {
-      "ticker": "002077",
-      "name": "大港股份",
-      "exchange": "深",
-      "color": "#ba7517",
+      "ticker": "603360",
+      "name": "百傲化学",
+      "exchange": "沪",
+      "color": "#639922",
       "ranks": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        27,
+        17,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        10,
+        12,
+        17,
+        21,
         26,
-        24,
-        26,
-        25,
-        27
+        29,
+        28,
+        null,
+        null,
+        null,
+        null,
+        null
       ],
-      "lastRank": 27,
-      "lastChangePct": 2.029391,
-      "bestRank": 24
+      "lastRank": 28,
+      "lastChangePct": null,
+      "bestRank": 1
     },
     {
       "ticker": "002506",
@@ -1156,7 +1156,6 @@
       "exchange": "深",
       "color": "#378add",
       "ranks": [
-        22,
         23,
         29,
         28,
@@ -1179,11 +1178,12 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 28,
       "lastChangePct": 10.204082,
-      "bestRank": 22
+      "bestRank": 23
     },
     {
       "ticker": "002384",
@@ -1191,8 +1191,8 @@
       "exchange": "深",
       "color": "#7f77dd",
       "ranks": [
-        24,
         28,
+        null,
         null,
         null,
         null,
@@ -1218,42 +1218,7 @@
       ],
       "lastRank": 28,
       "lastChangePct": -0.267789,
-      "bestRank": 24
-    },
-    {
-      "ticker": "603360",
-      "name": "百傲化学",
-      "exchange": "沪",
-      "color": "#639922",
-      "ranks": [
-        null,
-        17,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2,
-        10,
-        12,
-        17,
-        21,
-        26,
-        29,
-        28,
-        null,
-        null,
-        null,
-        null
-      ],
-      "lastRank": 28,
-      "lastChangePct": null,
-      "bestRank": 1
+      "bestRank": 28
     },
     {
       "ticker": "000656",
@@ -1261,7 +1226,6 @@
       "exchange": "深",
       "color": "#7f77dd",
       "ranks": [
-        null,
         null,
         18,
         13,
@@ -1274,6 +1238,7 @@
         15,
         18,
         28,
+        null,
         null,
         null,
         null,
@@ -1303,7 +1268,6 @@
         null,
         null,
         null,
-        null,
         30,
         null,
         null,
@@ -1319,11 +1283,47 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 28,
       "lastChangePct": -2.870813,
       "bestRank": 28
+    },
+    {
+      "ticker": "002077",
+      "name": "大港股份",
+      "exchange": "深",
+      "color": "#ba7517",
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        27,
+        26,
+        24,
+        26,
+        25,
+        27,
+        28
+      ],
+      "lastRank": 28,
+      "lastChangePct": 2.029391,
+      "bestRank": 24
     },
     {
       "ticker": "002931",
@@ -1352,83 +1352,13 @@
         null,
         null,
         null,
-        null,
         28,
-        28
+        28,
+        null
       ],
       "lastRank": 28,
       "lastChangePct": 7.383966,
       "bestRank": 28
-    },
-    {
-      "ticker": "000530",
-      "name": "冰山冷热",
-      "exchange": "深",
-      "color": "#712b13",
-      "ranks": [
-        29,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "lastRank": 29,
-      "lastChangePct": 2.220077,
-      "bestRank": 29
-    },
-    {
-      "ticker": "002261",
-      "name": "拓维信息",
-      "exchange": "深",
-      "color": "#4a1b0c",
-      "ranks": [
-        null,
-        27,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        29
-      ],
-      "lastRank": 29,
-      "lastChangePct": -5.696924,
-      "bestRank": 27
     },
     {
       "ticker": "002131",
@@ -1436,7 +1366,6 @@
       "exchange": "深",
       "color": "#0c447c",
       "ranks": [
-        null,
         null,
         16,
         12,
@@ -1459,6 +1388,7 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 29,
@@ -1471,7 +1401,6 @@
       "exchange": "深",
       "color": "#0c447c",
       "ranks": [
-        null,
         null,
         23,
         23,
@@ -1486,6 +1415,7 @@
         23,
         25,
         29,
+        null,
         null,
         null,
         null,
@@ -1513,11 +1443,11 @@
         null,
         null,
         null,
-        null,
         28,
         25,
         26,
         29,
+        null,
         null,
         null,
         null,
@@ -1555,10 +1485,10 @@
         null,
         null,
         null,
-        null,
         26,
         27,
         29,
+        null,
         null,
         null,
         null,
@@ -1571,12 +1501,46 @@
       "bestRank": 26
     },
     {
+      "ticker": "605179",
+      "name": "一鸣食品",
+      "exchange": "沪",
+      "color": "#97c459",
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        29
+      ],
+      "lastRank": 29,
+      "lastChangePct": 9.979633,
+      "bestRank": 29
+    },
+    {
       "ticker": "002119",
       "name": "康强电子",
       "exchange": "深",
       "color": "#378add",
       "ranks": [
-        11,
         15,
         28,
         null,
@@ -1599,11 +1563,12 @@
         null,
         null,
         null,
+        null,
         null
       ],
       "lastRank": 30,
       "lastChangePct": -4.329004,
-      "bestRank": 11
+      "bestRank": 15
     },
     {
       "ticker": "600877",
@@ -1611,7 +1576,6 @@
       "exchange": "沪",
       "color": "#97c459",
       "ranks": [
-        19,
         25,
         null,
         null,
@@ -1634,11 +1598,12 @@
         28,
         29,
         29,
-        30
+        30,
+        null
       ],
       "lastRank": 30,
       "lastChangePct": -10.006901,
-      "bestRank": 19
+      "bestRank": 25
     },
     {
       "ticker": "000525",
@@ -1646,7 +1611,6 @@
       "exchange": "深",
       "color": "#e24b4a",
       "ranks": [
-        null,
         null,
         null,
         29,
@@ -1658,6 +1622,7 @@
         null,
         30,
         30,
+        null,
         null,
         null,
         null,
@@ -1685,8 +1650,8 @@
         null,
         null,
         null,
-        null,
         30,
+        null,
         null,
         null,
         null,
@@ -1727,7 +1692,6 @@
         null,
         null,
         null,
-        null,
         29,
         24,
         18,
@@ -1739,6 +1703,7 @@
         26,
         28,
         30,
+        null,
         null
       ],
       "lastRank": 30,
@@ -1764,10 +1729,10 @@
         null,
         null,
         null,
-        null,
         30,
         27,
         30,
+        null,
         null,
         null,
         null,
@@ -1803,16 +1768,51 @@
         null,
         null,
         null,
+        30,
+        30,
+        30,
+        30,
         null,
-        30,
-        30,
-        30,
-        30,
         null,
         null
       ],
       "lastRank": 30,
       "lastChangePct": 10.031847,
+      "bestRank": 30
+    },
+    {
+      "ticker": "000530",
+      "name": "冰山冷热",
+      "exchange": "深",
+      "color": "#712b13",
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        30
+      ],
+      "lastRank": 30,
+      "lastChangePct": -8.215297,
       "bestRank": 30
     }
   ]
