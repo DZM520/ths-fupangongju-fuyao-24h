@@ -1,8 +1,8 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
   version: '13.8.2',
-  apk: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
-  exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
+  apk: '',
+  exe: '',
   date: '2026-12-22',
   notes: '手机版设置面板适配：窄屏改为顶部横向分类导航 + 单列全宽内容，五类设置（连接与同步/外观/运行与导入/数据与备份/关于与更新）全部保留，不再左右挤压；输入框、卡片全宽可读，360/390 宽度无横向溢出；桌面端双栏布局不变。',
   apkSha: 'b1be5df93ccb2876a5a0a45dd7c492acf84d776d2885e3b9f987f318156ed87f',
