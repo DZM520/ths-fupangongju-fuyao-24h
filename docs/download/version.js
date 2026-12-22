@@ -5,8 +5,8 @@ window.FuyaoVersion = {
   exe: 'https://github.com/dzm520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   date: '2026-12-22',
   notes: '运营增强版：新增存储看板与历史分时按月归档（近 60 交易日保留 1 分钟明细，更早自动并月压缩、看分时自动回查）、备份一键恢复（预览→恢复前快照→合并覆盖）、数据体检缓存（8 秒降到毫秒级）与盘前 09:00 缺档口径、设置页健康/存储/备份/CSV 分时导入面板、每日收盘复盘长图一键出图；更换新应用图标。',
-  apkSha: '94a31201538d5791049f220128e82b8fcf4f44e042bca7fc89f1f49071106a07',
-  exeSha: 'dc4a59cf52c41f665abbf706c15df2bd5d1d8f8ef46ebe046ffacc2731ebf937',
+  apkSha: 'fc0222915bbabd0107c0aceeecc0817ba545d0d1d224bcde0fac02c373d48cbd',
+  exeSha: '97982ce931f0a4f6951a66c02e81c94223bddb9db7a1a7043f0faabdebd605c8',
   apkSize: '1.3 MB',
   exeSize: '33.2 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
