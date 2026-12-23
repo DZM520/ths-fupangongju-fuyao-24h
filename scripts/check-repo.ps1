@@ -410,15 +410,26 @@ if ($bad25.Count) { $bad25 | ForEach-Object { Fail $_ } } else {
 }
 
 Write-Output ""
-Section '26. 笔记页字号缩放不撑外框（12-23 错位修复起）'
+Section '26. 全站字号只缩文字不缩外框 + 区块拖拽可缩小/不跳变（12-23 修复起）'
 $notesChk = Get-Content -LiteralPath "$P\public\notes.html" -Raw
+$themeChk = Get-Content -LiteralPath "$P\public\shared-theme-ui.js" -Raw
+$bdChk = Get-Content -LiteralPath "$P\public\block-drag.js" -Raw
 $bad26 = @()
-if ($ucss -notmatch 'html\[data-fn-page="notes"\] body\{[^}]*zoom:1 !important') { $bad26 += 'unified.css 笔记页 body 未把字号缩放归零（body zoom 会撑大外框导致整页错位）' }
-if ($ucss -notmatch 'html\[data-fn-page="notes"\] \.list-panel > \*,\s*html\[data-fn-page="notes"\] \.doc-panel > \.content\{zoom:var\(--font-scale,1\);?\}') { $bad26 += 'unified.css 笔记页面板内容未单独跟随 --font-scale 缩放' }
+$zoomFiles = @("$P\public\shared-theme-ui.js", "$P\public\shared-settings.js") + @(Get-ChildItem -LiteralPath "$P\public" -Filter *.html | ForEach-Object { $_.FullName }) + @(Get-ChildItem -LiteralPath "$P\public\pages" -Filter *.js | ForEach-Object { $_.FullName })
+foreach ($zf in $zoomFiles) {
+    $rawZ = Get-Content -LiteralPath $zf -Raw
+    if ($rawZ -match 'style\.zoom\s*=\s*(String\(|fs\b|t\.fontSize)') { $bad26 += ((Split-Path $zf -Leaf) + ' 仍把字号写成 body.style.zoom（会撑大外框导致整页错位）') }
+}
+if ($themeChk -notmatch 'function applyFontScale\(fs\)' -or $themeChk -notmatch 'window\.FuyaoApplyFontScale\s*=\s*applyFontScale') { $bad26 += 'shared-theme-ui.js 缺少统一的 font-size 重写入口 applyFontScale' }
+if ($themeChk -notmatch 'html\.fn-font-scaling') { $bad26 += 'shared-theme-ui.js 切换字号未禁用过渡（导航条高度未到位时拖拽会锁错高度）' }
+if ($bdChk -notmatch 'MIN_ROW_PX\s*=\s*40') { $bad26 += 'block-drag.js 横向分割线最小行高不是 40px（操作区无法缩小）' }
+if ($bdChk -notmatch 'MIN_COL_PX\s*=\s*160') { $bad26 += 'block-drag.js 纵向分割线最小列宽不是 160px（侧栏无法缩小）' }
+if ($bdChk -notmatch 'data-fn-split-pane') { $bad26 += 'block-drag.js 缺少行 pane 标记，小比例存档重扫后会丢失分组' }
+if ($bdChk -notmatch 'lastFontSize' -or $bdChk -notmatch 'releaseRowLocks\(\)') { $bad26 += 'block-drag.js 字号变化时未释放行高度锁（保存比例 + 大字号会溢出外框）' }
 if ($notesChk -notmatch '\.panel-head\{[^}]*flex-wrap:wrap') { $bad26 += 'notes.html 列表头部未允许换行（本地/离线标签会压住新建按钮）' }
 if ($notesChk -notmatch '\.ph-actions\{[^}]*justify-content:flex-end') { $bad26 += 'notes.html 头部按钮区未右对齐，换行后会贴左' }
 if ($bad26.Count) { $bad26 | ForEach-Object { Fail $_ } } else {
-    Pass '笔记页字号缩放只作用于面板内部，外框/导航固定；头部标签与按钮自动换行不重叠'
+    Pass '全站字号走 font-size 重写（无 body zoom）+ 切换瞬间禁过渡；区块拖拽可缩小、存档比例在字号变化/重载后不溢出'
 }
 
 Write-Output ""

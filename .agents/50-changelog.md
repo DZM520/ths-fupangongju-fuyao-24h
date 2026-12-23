@@ -51,6 +51,36 @@
 
 ---
 
+## 2026-12-23 · 全站调字号错位 + 区块拖拽可缩小/不跳变修复（不改版本号）
+
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\shared-settings.js`
+- 改动：`public\unified.css`
+- 改动：`public\block-drag.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\trend.html`
+- 改动：`public\pages\*.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`docs\unified.css`
+- 改动：`docs\shared-theme-ui.js`
+- 改动：`docs\block-drag.js`
+- 改动：`docs\index.html`
+- 改动：`docs\freq.html`
+- 改动：`docs\limit.html`
+- 改动：`docs\trend.html`
+- 改动：`share-site\ios\index.html`
+- 改动：`share-site\ios\freq.html`
+- 改动：`share-site\ios\limit.html`
+- 改动：`share-site\ios\trend.html`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：7 页×0.88/1.12/1.25 doc 1440×900 无溢出；保存 6% 行比例+1.25 重载 main=shell=793.6875；实点 18px 150ms 对齐；行 -30→39.1/+60→122.2、列→160 分组保留；390×844 无横向溢出；docs 静态页 1.25 正常；check-all 退出 0（29/29、6/6）
+- 备注：全站删除 body/CSS zoom，改 applyFontScale 逐条 font-size × 倍率；切换瞬间禁过渡；block-drag 行下限 40、列下限 160、字号变化释放行锁、行高锁两位小数；未升版本未重打包。
+
+---
+
 ## 2026-12-23 · 笔记页字号缩放错位与本地标签重叠修复（不改版本号）
 
 - 改动：`public\unified.css`

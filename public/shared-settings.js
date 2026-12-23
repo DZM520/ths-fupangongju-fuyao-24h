@@ -366,7 +366,9 @@
         document.documentElement.style.setProperty('--font-family-override', th.fontFamily || '');
         if (th.fontFamily) document.body.classList.add('st-font-custom'); else document.body.classList.remove('st-font-custom');
         var fs = th.fontSize != null ? th.fontSize : 1;
-        document.body.style.zoom = fs === 1 ? '' : String(fs);
+        document.documentElement.style.setProperty('--font-scale', fs);
+        document.body.style.removeProperty('zoom');
+        if (window.FuyaoApplyFontScale) window.FuyaoApplyFontScale(fs);
         try { window.dispatchEvent(new StorageEvent('storage', { key: KEY, newValue: JSON.stringify(th) })); } catch (err) {}
         Array.prototype.forEach.call(box.querySelectorAll('[data-st-font]'), function (x) {
           x.classList.toggle('on', decodeURIComponent(x.getAttribute('data-st-font')) === (th.fontFamily || ''));

@@ -151,10 +151,7 @@ html[data-fn-page="notes"]{height:100%;overflow:hidden !important;}
 html[data-fn-page="notes"] body{
   height:100vh !important;min-height:0 !important;overflow:hidden !important;margin:0 !important;
   padding:8px 14px 14px !important;display:flex !important;flex-direction:column !important;
-  zoom:1 !important; /* 字号缩放只作用于面板内容；body zoom 会把 1320 网格和 100vh 一起放大，导致整页错位/超出视口 */
 }
-html[data-fn-page="notes"] .list-panel > *,
-html[data-fn-page="notes"] .doc-panel > .content{zoom:var(--font-scale,1);}
 html[data-fn-page="notes"] .wrap{
   width:min(1320px, 100%) !important;max-width:1320px !important;margin:0 auto !important;padding:6px 0 0 !important;
   flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;

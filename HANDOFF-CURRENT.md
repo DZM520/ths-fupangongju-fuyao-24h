@@ -2,21 +2,22 @@
 
 > 只写「现状 + 下一步」。历史全在 `.agents\50-changelog.md`。接手先读本页。
 
-## 现状（2026-12-23 · 笔记页调字号错位修复，不升版本）
+## 现状（2026-12-23 · 全站调字号错位 + 区块拖拽修复，不升版本）
 
 - **版本**：13.8.3 / versionCode 130803（`public\version.js` 唯一真源）；`public\sw.js` 缓存 `fuyao-hot-v13.8.3`；本轮**不改版本号、不重打 APK/EXE、不重传 Release**。
-- **本轮：笔记页字号缩放错位 + 本地标签压按钮**（根因见 `.agents\pitfalls.md` #122）。
-  - 根因①：全站字号缩放用 `document.body.style.zoom = fs`，笔记页的 `100vh`、`1320px` 网格、媒体查询随 body 一起放大/缩小；1440×900 在 16/18px 档 `.layout` 变成约 1396×956、文档高 1080，12px 档缩成 1188 居中。
-  - 根因②：本地/离线模式显示「本地」小标签时，`.panel-head` 不换行且 `.ph-title` 可压缩，标签溢出压住「＋ 新建」。
-  - 修法：只在笔记页生效，`public\unified.css` 对 `html[data-fn-page="notes"] body` 中和 `zoom:1 !important`；`--font-scale` 改驱动 `.list-panel > *` 与 `.doc-panel > .content` 单独缩放，外框/导航/网格不动。`public\notes.html` 的 `.panel-head` 加 `flex-wrap:wrap;row-gap:8px`、`.ph-title` 不压缩、`.ph-actions` 右对齐并整行换行。其他页原有 body zoom 行为不变。
-  - 验证（本机 8790 安装版 + 无头 Edge CDP）：
-    - 1440×900，伪造「本地」标签 + `fontSize` 0.88/1/1.12/1.25：`.layout` 始终 `x55.5 y90.3 w1320 h795.8 bottom886`，文档 1440×900，无横向溢出；标签与新建按钮重叠面积全部为 0；头部按字号 45.7→83.3→93.2→104.1 自动增高。
-    - 真实点击设置面板「18px」：`--font-scale=1.25`、`bodyComputedZoom=1`、`.layout` 保持 `[55.5,90.3,1320,795.8]`、文档高 900。
-    - 390×844 / 360×740 四档：无横向溢出，头部重叠面积 0；编辑态 1.25 下 `.editor` 在面板底内、无溢出。
-    - SPA 实测：`dashboard.html` 设 1.25 后点导航「笔记」，父页 `data-fn-page=notes`、body zoom 归 1，iframe 内缩放生效，布局对齐无裁切。
-  - 已同步：`public\pages\*.js` 由 `node _build-pages.js` 重生成；`docs\unified.css` 与 `public\unified.css` 同哈希；本机安装版 `E:\AppStoreDownload\聚焦\public` 已复制 `unified.css`、`notes.html`、`pages\*.js`。
-  - `scripts\check-repo.ps1` 新增第 26 节静态校验；`scripts\check-all.ps1` 通过（check-version 13.8.3/130803、check-repo 29/29、check-docs 6/6，退出 0）。
-
+- **本轮：全站字号缩放错位 + 区块拖拽只能放大/自己跑**（根因与细节见 `.agents\pitfalls.md` #122）。
+  - 字号根因：非笔记页仍用 `document.body.style.zoom=fs`，1440×900 在 1.25 档文档被撑成 1440×1125、bar/shell 宽 1394；笔记页虽只局部缩放但全站方案不统一。
+  - 字号修法：`shared-theme-ui.js` 新增 `applyFontScale(fs)`，按 CSSOM/inline `font-size` 基准重写（含 `var(--fn-fs*)`、动态样式监听、`window.FuyaoApplyFontScale`）；切换瞬间 `html.fn-font-scaling *{transition:none!important}` 防止导航字体过渡拖慢布局；`shared-settings.js` 与 4 个页面内联 `apply()` 不再写 zoom；`unified.css` 删除 notes 专属 zoom 中和/局部 zoom。
+  - 拖拽根因：`block-drag.js` 原行最小 90px 大于操作区自然 62px（向下拖大后再拖回被 clamp 弹大），列最小逻辑 ≥ 重扫阈值导致缩到 240 以下丢分组；字号变化后未释放行高度锁，保存极小比例后重载 `.main` 798 > `.shell` 793.7。
+  - 拖拽修法：行最小 40px、列最小 160px、`MIN_COL_PANE_W=100`、行 pane 加 `data-fn-split-pane` 豁免 58px 阈值、grid 列 `min-width:0!important`、按下配对最小尺寸防反向弹大；字号变化 `lastFontSize` 释放行锁，行高度锁保留两位小数；24h 侧栏窄宽度下日期/头部自动换行不裁切管理按钮。
+  - 验证（本机 8790 安装版 + 无头 Edge CDP，1440×900）：
+    - 7 页 × 字号 0.88/1.12/1.25：全部 `doc=1440×900`、bar/wrap `1320@x55.5`、无横向溢出、无 body zoom。
+    - 保存 6% 行比例 + 字号 1.25 重载：`.main=793.6875` 与 `.shell=793.6875` 完全一致、底 882；设置面板实点 18px 后 150ms `.main=793.6875`、handles=2、doc 1440×900。
+    - 拖拽：操作区 -30px 从 62→39.1（可缩小到最小 40），+60→122.2，浮签平滑 8%→6%→5%，doc 1440×900；侧栏 -120px 缩到 160px 后 cols 分组与 2 个 handle 仍保留；保存比例 `0.0517/0.9483` 正常写入。
+    - 手机 390×844：dashboard/notes 在 1 与 1.25 档 doc=390 无横向溢出。
+    - 静态页 `docs/index.html` 经本地静态服务 1.25 档：doc 1440×900、bar/shell 1320 居中、handles=2。
+  - 已同步：`public\pages\*.js` 由 `node _build-pages.js` 重生成；本机安装版 `public` 已复制更新文件；`docs\{unified.css,shared-theme-ui.js,block-drag.js}` 与 `share-site\ios\*.html`/`docs\*.html` 旧 zoom 行已改。
+  - `scripts\check-repo.ps1` 第 26 节已改写为全站 font-size 方案 + 拖拽下限/行锁释放断言；`scripts\check-all.ps1` 通过（check-version 13.8.3/130803、check-repo 29/29、check-docs 6/6，退出 0）。
 ## 上一轮：详细《使用说明》（v13.8.3，不升版本）
 
 - 单一内容源：`public\manual.html`（约 65 KB，自包含 CSS/JS），10 章：安装前准备 / Windows & 安卓安装 / 首次启动 / 页面地图 / PC 版与手机端区别 / K 线与复盘长图 / 设置面板 / 数据备份与同步 / 常见问题 / 速查与声明。

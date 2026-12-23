@@ -362,7 +362,7 @@ var t=JSON.parse(localStorage.getItem('fuyao_dash_theme')||'null');if(!t)return;
 var r=document.documentElement,b=document.body;if(!b)return;
 r.style.setProperty('--font-scale',t.fontSize!=null?t.fontSize:1);
 r.style.setProperty('--font-family-override',t.fontFamily||'');
-if(t.fontSize&&t.fontSize!==1){b.style.zoom=String(t.fontSize);}
+b.style.removeProperty('zoom');
 if(t.bold){b.classList.add('st-bold');}
 if(t.italic){b.classList.add('st-italic');}
 }catch(e){}})();</script>
