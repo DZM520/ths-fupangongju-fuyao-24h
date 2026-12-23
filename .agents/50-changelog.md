@@ -51,6 +51,1068 @@
 
 ---
 
+## 2026-12-23 · v13.8.3 · 详细使用说明（单源三入口）与笔记页说明校正
+
+- 改动：`public\manual.html`
+- 改动：`public\download.html`
+- 改动：`public\dashboard.html`
+- 改动：`public\shared-settings.js`
+- 改动：`public\pages\*.js`
+- 改动：`server.js`
+- 改动：`README.md`
+- 改动：`scripts\build-pages.py`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`dist-exe\install.cmd`
+- 验证：手动+CDP 实测：桌面 1440×900 / 手机 390×844、360×740 无横向溢出；9 章节、清单 localStorage、搜索过滤、打印展开、移动目录点击收起通过；下载页 / README / 设置 / 安装器入口齐全；APK 1,904,576 B / EXE 35,295,232 B 重打并发布 Release v13.8.3，Pages 下载页与 /manual/ 更新；check-all 28+6 退出 0
+- 备注：设计：一份内容源 public\manual.html，按「安装前 / 安装中 / 安装后」三阶段组织；下载页（装前）、安装器控制台地址（装中）、应用内设置与离线副本（装后）。纠正笔记页描述：全新安装默认本地模式 0 条、无图片上传；更新 README 同处。
+
+---
+
+## 2026-12-23 · v13.8.2 · Windows 安装包确认弹窗中文乱码修复
+
+- 改动：`dist-exe\setup.sed`
+- 改动：`dist-exe\build-setup.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`public\version.js`
+- 改动：`docs\download\version.js`
+- 验证：重打 EXE（35,274,752 B / sha256 4c1ccc8f…e1cf）并替换 Release v13.8.2 同名资产，API digest 与本地一致；EXE 内 GBK 文案“即将安装「聚焦」到本机，是否继续？”/“聚焦”可检出，无“锟斤拷”；线上/本机 version.js 同步；check-all 通过
+- 备注：根因：dist-exe\setup.sed 被存成 UTF-8 替换字符(EF BF BD)，build-setup.ps1 按 GBK 读取后 IExpress InstallPrompt/FriendlyName 变成“锟斤拷”；同时 setup.sed 的 SourceFiles0 还指向旧路径 E:\AI\DeepSeek。修法：从 git 恢复 GBK 文案、补齐 SourceFiles0，并在 build-setup.ps1 加编码/乱码校验、动态写 SourceFiles0，check-repo 新增第 24 节钉死 setup.sed/install.cmd/install.ps1 编码。
+
+---
+
+## 2026-12-23 · v13.8.2 · 修复桌面浅色渐变右侧黑线 + 恢复 GitHub Release 云端下载/下载页/README
+
+- 改动：`public\unified.css`
+- 改动：`public\theme-bg.js`
+- 改动：`public\download.html`
+- 改动：`public\version.js`
+- 改动：`docs\download\index.html`
+- 改动：`docs\download\version.js`
+- 改动：`docs\download\preview.jpg`
+- 改动：`README.md`
+- 改动：`scripts\publish.ps1`
+- 改动：`scripts\upload-apk.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`scripts\make-release.ps1`
+- 改动：`AGENTS.md`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：1706×1066/1440×900 七页多主题右缘像素差≤2 无 #0b1220、导航对齐/滚动锁正常；390×844/360×740 无横向溢出；GitHub Release v13.8.2 两资产 size/digest 与本地一致；Pages 线上下载页与 version.js 实测新版直链；check-all 通过 26+6 项退出 0
+- 备注：同版本 13.8.2 重新打包：APK 1,884,028B ede13c5f…39b5a；EXE 35,278,848B 96796ad2…ddb54；README/仓库简介已更新并推送 main
+
+---
+
+## 2026-12-23 · 复盘长图字体与清晰度精修
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 验证：dpr2 浅色1440：预览画布1572x1154、弹窗820x711、保存下载PNG 1920x1410/2,524,234B；深色1440同尺寸；浅色390预览622x457、弹窗345x364；refreshOk=true
+- 备注：未发版，安装版 public 已同步；FONT 改为 Segoe UI+雅黑同栈，预览按 clientWidth*DPR 原生绘制，导出离屏1.5x；连板/变化强制每行2只对齐成列
+
+---
+
+## 2026-12-23 · 复盘长图文字排版精修
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 验证：浅色 1440 弹窗 820x711、canvas 786x577、card 818/818、PNG 2,543,135B；浅色 390 弹窗 345x364、canvas 311x228、card 343/343；深色 1440 同尺寸；refreshOk=true
+- 备注：未发版，安装版 public 已同步；字号整体放大一档（标题36/区块25/正文20/名称25/情绪值32），修正下划线与数字单位空格，保持约4:3横向版式不超长
+
+---
+
+## 2026-12-23 · 复盘长图改横向紧凑版 + 浅色弹窗去黑框
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 验证：浅色 1440 弹窗 820x643、canvas 786x510、card 818/818、cardBg #fff8f1；深色 1440 同尺寸 cardBg #141d2f；浅色 390 弹窗 345x337、canvas 311x202、card 343/343；导出 1920x1245 PNG 2,309,861B；refreshOk=true
+- 备注：未发版，安装版 public 已同步；改为 1280 逻辑宽横向 3:2 布局（6 情绪卡一行+左连板/右 Top10+底部变化/题材并排），导出 1.5x；浅色弹窗卡片/遮罩/关闭按钮随主题
+
+---
+
+## 2026-12-23 · 复盘长图尺寸收回 + 配色跟随主题
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 验证：浅色 1440 弹窗 860x864、canvas 817x1753、card 849/849；深色 1440 无溢出；浅色 390 弹窗 345x803、canvas 311x667、card 343/343；1920x4120 PNG 约 1.9MB；refreshOk=true
+- 备注：未发版，安装版 public 已同步；reviewPalette() 按 body.on-light 取浅/深色，字号收回中档并保留 token 换行/表头分列
+
+---
+
+## 2026-12-23 · v13.8.2 · 复盘长图可读性优化：2x高清导出、放大字号、防拆股名
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：无头 Edge 实测：导出 1920×4608 / 2,277,591 B；1440 弹窗 960×864、canvas 917×2201、card scrollW/clientW 949/949；390 弹窗 345×808、canvas 302×725、card 334/334；重新生成 refreshOk=true；安装版 dashboard.html 与仓库 SHA256 一致；check-all.ps1 退出 0
+- 备注：未发版；仅改复盘长图画布与弹窗宽度，其他页面不动
+
+---
+
+## 2026-12-22 · v13.8.2 · 收尾清理临时文件与构建中间产物
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`已删除 dist-exe\payload.zip`
+- 改动：`dist-exe\setup-build.sed`
+- 改动：`fuyao-build\app\out 中间产物`
+- 改动：`data\.tmp`
+- 改动：`data\_src-diff.json`
+- 改动：`data 旧日志`
+- 改动：`%TEMP%\apk_{patch`
+- 改动：`ren`
+- 改动：`up}.json`
+- 验证：释放 39.69 MB；APK SHA256=b1be5df93ccb2876a5a0a45dd7c492acf84d776d2885e3b9f987f318156ed87f、EXE SHA256=25a99d02107e6c7250d8ccdb0c00efee86be08fef5063de9b272b9e9296fd6a3，均与 public\version.js 一致；/api/status=13.8.2；check-all 通过 26+6 项退出 0
+- 备注：仅保留最终 APK/EXE、构建暂存与备份；中间文件可由 build-local.ps1 / build-setup.ps1 自动再生
+
+---
+
+## 2026-12-22 · v13.8.2 · 纠正云端留包：清空 Release 安装包，改为本地出包+网盘分发
+
+- 改动：`AGENTS.md`
+- 改动：`README.md`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`scripts\publish.ps1`
+- 改动：`scripts\upload-apk.ps1`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`public\version.js`
+- 改动：`public\download.html`
+- 改动：`public\update-check.js`
+- 改动：`docs\download\version.js`
+- 改动：`docs\download\index.html`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：GitHub API 查 6 个 Release 的 assets 均为 0；本地 APK/EXE SHA 与 public\version.js 一致；线上 raw main 与本机 8790 的 version.js 返回 13.8.2 且 apk/exe 为空；下载页不含 releases/latest/download 且显示网盘分发；check-all 通过 26+6 项退出 0
+- 备注：云端 GitHub Release 不再保留 APK/EXE；本地两个 13.8.2 包保留供用户上传网盘；publish.ps1/upload-apk.ps1 已去上传并加 check-repo 第23节拦截
+
+---
+
+## 2026-12-22 · v13.8.2 · 手机版设置面板适配 + 13.8.2 发版
+
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\shared-settings.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\notes.html`
+- 改动：`public\trend.html`
+- 改动：`public\pages\*.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`docs\download\version.js`
+- 改动：`docs\download\index.html`
+- 改动：`scripts\publish.ps1`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\upload-apk.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：390×844/360×740 设置浮窗全宽无横向溢出（docScrollW=390/360），1440×900 桌面双栏 1040×720 不变；APK 内含新 CSS；Release v13.8.2 双资产 sha 校验一致；线上/本机 /api/status 均 13.8.2；check-version 通过
+- 备注：窄屏改为顶部横向分类导航 + 全宽单列内容，取消左右挤压；EXE 上传增加重试
+
+---
+
+## 2026-12-22 · v13.8.1 · 修复桌面 FuyaoHot 快捷方式仍显示旧白猫图标（清 Explorer 图标缓存）
+
+- 改动：`桌面 D:\m\OneDrive\Desktop\FuyaoHot.lnk`
+- 改动：`%LOCALAPPDATA%\Microsoft\Windows\Explorer\iconcache_*.db`
+- 验证：快捷方式 target=E:\AppStoreDownload\聚焦\FuyaoHot.exe（311296 B，内嵌新图标）；删除 16 个旧 iconcache 文件并重启 explorer 后，SHGetFileInfo 读取快捷方式图标=红龙新图标（与 exe 图标一致）；explorer 运行正常（2 进程），图标缓存已重建 15 个文件
+- 备注：根因：桌面快捷方式其实已指向新 exe，但 OneDrive 桌面（D:\m\OneDrive\Desktop）不在之前检查范围，且 Windows Explorer 图标缓存仍是旧白猫图；清缓存后系统实际取到新图标。
+
+---
+
+## 2026-12-22 · v13.8.1 · 修复下载页图标仍为旧版（补传图标资源 + 版本戳防缓存）
+
+- 改动：`scripts/publish.ps1`
+- 改动：`docs/download/index.html`
+- 改动：`docs/download/favicon.ico`
+- 改动：`docs/download/icon-192.png`
+- 改动：`docs/download/icon-512.png`
+- 改动：`docs/favicon.ico`
+- 改动：`docs/icon-192.png`
+- 改动：`docs/icon-512.png`
+- 改动：`docs/apple-touch-icon.png`
+- 改动：`public/dashboard.html`
+- 改动：`public/freq.html`
+- 改动：`public/limit.html`
+- 改动：`public/trend.html`
+- 改动：`public/notes.html`
+- 改动：`public/download.html`
+- 改动：`public/pages/*`
+- 验证：raw main/docs 与 GitHub Pages 的 docs/download favicon.ico(8a433ed0…)/icon-192.png(dedb5c50…)/icon-512.png(3b72e1a9…) 与本地逐字节一致；下载页 headless Edge 截图已显示红龙新图标；download/index.html 的 icon link 带 ?v=13.8.1；本机安装版 HTML 已同步；check-all 通过退出 0
+- 备注：根因：publish.ps1 只更新 version.js/index.html，从未上传图标资产，线上 docs/download 仍是旧头像图标；另把 6 个页面 favicon 查询串从 ?v=2 升到 ?v=13.8.1，Start Menu 快捷方式图标改为指向 FuyaoHot.exe 内嵌图标并刷新图标缓存。
+
+---
+
+## 2026-12-22 · v13.8.1 · 体验重构：设置双栏浮窗/全站大区块拖拽/自定义保留天数/笔记整页重写/历史当时信息/新图标
+
+- 改动：`public/shared-settings.js`
+- 改动：`public/shared-theme-ui.js`
+- 改动：`public/shared-nav.js`
+- 改动：`public/shared-sync.js`
+- 改动：`public/block-drag.js`
+- 改动：`public/notes.html`
+- 改动：`public/history.html`
+- 改动：`public/trend.html`
+- 改动：`public/freq.html`
+- 改动：`public/limit.html`
+- 改动：`public/lianban.html`
+- 改动：`public/dashboard.html`
+- 改动：`public/version.js`
+- 改动：`public/sw.js`
+- 改动：`server.js`
+- 改动：`scripts/sync-app.ps1`
+- 改动：`scripts/publish.ps1`
+- 验证：headless Edge 1440x900 七页实测：每页均可拖拽大区块（/ shell+main、trend 3行、freq 2行、limit shell 7行+cols、lianban 3行+图卡、notes 列表↔正文、history 两列），无可见分割线/阴影；设置入口五分类齐全（notes/trend/data 面板截图与 /api/storage、/api/retention 实测 500/60 天）；check-all 通过（version 13.8.1/versionCode 130801）；APK 1,629,107 B sha256 3b9446b8…；EXE 35,274,752 B sha256 cdd3a20e…；Release v13.8.1 两资产 digest 与线上 version.js 一致
+- 备注：设计调整：区块拖拽只对大区块生效（列2~4且每列宽≥240/高≥180；行2~8且每行高≥58），去掉卡片网格/列表行等小区块；handle 全透明无分割线无阴影；设置面板逻辑收口到 shared-settings.js（与 24h #setModal 同款）；sync-app -Restart 现在会先停旧 node 服务，避免 /api/status 版本停在旧值。
+
+---
+
+## 2026-12-22 · v13.8.0 · 运营增强版：存储看板/分时归档/一键恢复/体检缓存/每日巡检/CSV导入/复盘长图/新图标/发版
+
+- 改动：`server.js`
+- 改动：`lib/minute-archive.js`
+- 改动：`lib/minute-import.js`
+- 改动：`public/dashboard.html`
+- 改动：`public/version.js`
+- 改动：`public/sw.js`
+- 改动：`scripts/make-icons.ps1`
+- 改动：`scripts/ico-extract.js`
+- 改动：`scripts/check-version.ps1`
+- 改动：`scripts/make-release.ps1`
+- 改动：`scripts/upload-apk.ps1`
+- 改动：`scripts/publish.ps1`
+- 改动：`scripts/daily-check.ps1`
+- 改动：`scripts/install-daily-check.ps1`
+- 改动：`scripts/test-minute-tools.js`
+- 改动：`scripts/test-ops-api.js`
+- 改动：`dist-exe/build-setup.ps1`
+- 改动：`.github/workflows/check.yml`
+- 验证：check-all.ps1 EXIT 0；daily-check.ps1 OK；test-minute-tools/test-ops-api 全过；生产自动归档 5563/5563 组 38881 文件 0 错；data-health 冷 796ms/缓存 0ms；release v13.8.0 两资产 sha 与本地一致；无头 Edge PC/手机实测设置面板与复盘长图
+
+---
+
+## 2026-12-22 · 修复云端同步提示误报（按去重后小时点判全覆盖并显示同小时跳过）
+
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：POST /api/cloud/sync 实测 1318→1259 小时点（1251 同条+8 同小时已覆盖）、时点连板 106=101+5；无头 Edge runCloudSync() 新文案无错；check-all.ps1 退出 0
+- 备注：仅提示文案/判据修复，同步数据本身零缺失；安装版 public 已同步，桌面旧 iframe 重开/切页生效
+
+---
+
+## 2026-12-20 · 清理 FuyaoCloudEmSync 计划任务（复查确认已不存在）
+
+- 验证：schtasks /Query /TN FuyaoCloudEmSync 返回系统找不到文件（exit 1）；Get-ScheduledTask 全量 Actions 无 fuyao/FuyaoHot 引用；check-all.ps1 退出 0
+- 备注：执行 Unregister-ScheduledTask 时任务已不在列表中，未再需要提权；HANDOFF 已按实际状态修正
+
+---
+
+## 2026-12-20 · 整体迁移到 E:\AI\FuyaoHot（路径更新 + data 联接修复）
+
+- 改动：`fuyao247（37 个脚本/文档路径）、fuyao-build（build-local.sh/build.sh/t.js）、fuyao-actions（配置说明）、E:\AppStoreDownload\聚焦\data（Junction）`
+- 验证：迁移前后文件数与字节一致（fuyao247 371009 / 7733250064B；fuyao-build 11854 / 711253343B；fuyao-actions 20 / 316521B）；旧路径活动引用 0；check-all.ps1 退出 0（repo 24 项+docs 6 项）；git HEAD 59043c1 可读；JDK 17.0.2 / aapt2 2.19 / android.jar 新路径可用；服务重启后 /api/status ok 13.7.39 recordCount=1250、dashboard.html 200、/api/records 首条 2026-12-20_12-00
+- 备注：安装版 data Junction 已改指 E:\AI\FuyaoHot\fuyao247\data，server.js 已同步并重启；系统计划任务 FuyaoCloudEmSync 因非管理员拒绝访问未改动（其指向的 sync-cloud-em.cmd 迁移前已不存在）；未发版
+
+---
+
+## 2026-12-20 · 收尾清理临时探针与无头 Edge 缓存
+
+- 验证：清理 Temp 下 229 个无头 Edge 临时配置目录与 127 个探针脚本/截图/日志，释放约 6.3GB；临时目录无本项目脚本残留；check-all.ps1 退出 0
+- 备注：只清理本轮及此前会话生成的临时测试产物，未改动仓库源码、data、_tools、runtime 与安装目录；安装版 13.7.39 未发版状态不变
+
+---
+
+## 2026-12-20 · v13.7.39（未发版） · K 线侧栏收起/展开重画 + 左右拖动推倒重做 GPU 平移
+
+- 改动：`public\shared-kline.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：kline_drag_v2_probe FAILED=0（拖动中零重建/跨重排日期误差0.06px/均绘制1.6~2.0ms/边界/指标/双击）；触摸横滑与双击捏合探针 FAILED=0；side_toggle_probe FAILED=0；kline_entries_verify 四入口 PASS；check-all.ps1 退出 0（repo 24 项、docs 6 项）
+- 备注：侧栏切换后按新宽重画（relayoutChart+ResizeObserver）；旧 drag/pan/touch*/drawIndPanel 删除，改固定底层+可平移层 translate3d、PAN_BUF=40、PAN_YLOOK=12、clip 横向整条 panW、刻度全局对齐；触摸统一 Pointer Events；未发版
+
+---
+
+## 2026-12-20 · 高频/排名页加载优化（死抓取删除+区间单请求+预览缓存）
+
+- 改动：`server.js`
+- 改动：`public\freq.js`
+- 改动：`public\trend.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：freq 24h ready 915→234ms / 5天 1107→251ms / 全部 4740→573ms；trend 449→322ms 且冷预览不阻塞首图；parity 24h/120h/all PASS；freq_hscroll/touch/drag_jank、kline_entries 四入口 PASS；check-all 退出 0；正式服务已重启并同步安装目录
+- 备注：未发版 13.7.39；桌面壳 renderer 重载后生效；Android 旧桥走 buildLocalLegacy 回退
+
+---
+
+## 2026-12-19 · 13.7.39 横向滑动轮·推倒重做 GPU transform
+
+- 改动：`public\freq-seq.js`
+- 改动：`public\freq.js`
+- 改动：`public\trend.js`
+- 改动：`public\freq.html`
+- 改动：`public\trend.html`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`scripts\build-pages.py`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：freq_hscroll_probe freq/trend 1707/1440 全PASS; freq_touch_probe 390/360 全PASS; freq_drag_jank sc=0 seqSc=0 spreadMax=0 backSteps=0 sl0=350 LayoutCount=0 ScriptDuration 0.086/0.088s; check-all 退出0
+- 备注：用户反馈仍旧一卡一卡并要求推倒重来、删除旧逻辑规则：删除 freq.js/trend.js 旧 _seqX/scroll 同步/拖动代码与旧 check-repo 断言；新增共享 freq-seq.js（裁剪窗 + .freq-seq-in translate3d GPU 平移、单偏移、不写 scrollLeft、Pointer Events 鼠标/触摸统一、rAF 每帧一轮 transform）；pages 已重建、安装目录已同步、旧规则 pitfalls #106 与 HANDOFF 已改写
+
+---
+
+## 2026-12-19 · 13.7.39 横向滑动轮·拖动平滑化
+
+- 改动：`public\freq.js`
+- 改动：`public\trend.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：freq_drag_jank: sc 3500→1568, 可视行 visSpreadMax=0, backSteps=0, 松手50行同步350; freq_hscroll_probe freq/trend 全PASS; check-all 退出0
+- 备注：用户反馈「拖动一卡一卡的」：pointermove 只记坐标、rAF 每帧最多一次 applySeqX、_seqX 唯一真源忽略 scroll 回声、拖动中只刷可视行、松手全量补齐；第18节钉死并禁回直写；安装目录已同步，待重载桌面壳 renderer
+
+---
+
+## 2026-12-19 · 名次序列鼠标拖动横向滑动
+
+- 改动：`public\freq.js`
+- 改动：`public\trend.js`
+- 改动：`public\freq.html`
+- 改动：`public\trend.html`
+- 改动：`scripts\check-repo.ps1`
+- 验证：freq_hscroll_probe.mjs freq/trend 全 PASS（拖 140px、全行同步、不误触发聚焦、竖轮 200、Shift 80、触控板横滑 120、点击开 K 线）；check-all.ps1 退出 0（repo 21、docs 6）
+- 备注：pages 快照已重建并同步安装目录；pitfalls #106；版本保持 13.7.39 未发版
+
+---
+
+## 2026-12-19 · K 线侧栏热度破折号与打开卡顿修复
+
+- 改动：`public\shared-kline.js`
+- 改动：`scripts\check-repo.ps1`
+- 验证：kline_fix_verify.mjs 17 项全 PASS（无破折号/无周末空分时/请求 13 条共 92~324ms/历史日 24.33万/弹窗 1440×777）；trend/limit/dashboard/history 四入口回归通过；check-all.ps1 退出 0（repo 20、docs 6）
+- 备注：写入 pitfalls #105 与 HANDOFF；shared-kline.js 已同步 E:\AppStoreDownload\聚焦，SHA256 一致；未发版，版本保持 13.7.39
+
+---
+
+## 2026-12-19 · K 线展开弹窗留边浮动不占满屏 + 常驻父页版本戳重载
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\spa-nav.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：1707×996 卡片 1440×777 边距 129/138/110/110（改前 1674×860 仅 12/21 边距）；1440×900 1238×702；1920×1080 1440×800；800×900 688×804；390×844 保持全屏；版本戳变化切回常驻页整页重载 marker 丢失
+- 备注：桌面端 width:min(1440px,86vw)、height:min(800px,78vh)、max-height:calc(100vh - 96px)；手机全屏不变；未 bump 版本
+
+---
+
+## 2026-12-19 · 高频页滑动不了根因修复：SPA 常驻 iframe 按静态资源版本戳自动重载
+
+- 改动：`server.js`
+- 改动：`public\spa-nav.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：1707×996 与 1350×1030 新建 SPA iframe 30 行滚轮 0→240；改 mtime 后 trace 出现 stamp 变化、当前页不打断，切 trend→freq 触发 reload#freq 且 src 带 fnv、重载后滚轮 0→240；桌面壳 WebView2 自动 Reload 新 renderer 21:09:20 启动
+- 备注：根因：桌面壳 17:54 启动的常驻 iframe 停留在 19:24 前的旧 unified.css；非列表样式本身问题。未 bump 版本
+
+---
+
+## 2026-12-19 · 补齐 2026-11-24 15:05 连板快照缺失的天安新材并重算派生字段
+
+- 改动：`data\limit\2026-11-24_15-05.json`
+- 改动：`data\backups\manual-2026-11-24_15-05.before-603725.json`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：原 54 行派生复算与快照逐字段一致；补 603725 后 /api/limit/day?id=2026-11-24_15-05 count 54→55 含 603725，/api/limit?date=2026-11-24 series limitUp55/brokenRate55.6/score55；dashboard previewRecord 2026-11-24_15-00 limitStreak[603725] 1天1板/09:33/炸板1；audit-limit-day --since=2026-11-13 退出0
+
+---
+
+## 2026-12-19 · pstack 全量复查 13.7.39：修复排名页无日期 K 线侧栏热度全为—与连板审计脚本两处假阳性
+
+- 改动：`public\shared-kline.js`
+- 改动：`scripts\audit-limit-day.mjs`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：trend.html 1600×960 首三行热度 11.75万/8.25万/8.16万；audit-limit-day 11-13 起 897 档与全量 1244 档均退出 0 且 missing/notLimitMapped/countMismatch/apiErrors=0；7 页 console/net error=0；全量 1244 档真实涨停价扫描 MISSING=0；check-all 退出 0（repo 18 项、docs 6 项）
+
+---
+
+## 2026-12-19 · 修复高频滚动、K线左栏与搜索配色、缺失交易日连板回补
+
+- 改动：`server.js`
+- 改动：`lib\limit-pool.js`
+- 改动：`public\unified.css`
+- 改动：`public\freq.js`
+- 改动：`public\freq.html`
+- 改动：`public\trend.html`
+- 改动：`public\dashboard.html`
+- 改动：`public\stock-search.js`
+- 改动：`public\shared-kline.js`
+- 改动：`public\pages\*`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：1920×1200 高频30行内部滚动 maxScroll=120 且 bottom=1156≤1200；普通滚轮 defaultPrevented=false；浅色K线弹窗 1576×860/侧栏352/13SVG/选中橙柔光/价格 #c62828；浅色搜索下拉 fs-pop on 白底 rgba(20,44,74,.055) 输入框；11-23 21:00 好当家 streak=2/8天5板/首封14:34、盛剑科技5、真视通5；11-24 回补算法与本地快照 54/54 一致；check-all 退出 0（17 repo + 6 docs）
+
+---
+
+## 2026-12-19 · K线弹窗新增左侧分时预览列表并修复高频历史区间定位
+
+- 改动：`public/shared-kline.js`
+- 改动：`public/freq.js`
+- 改动：`public/freq.html`
+- 改动：`public/dashboard.html`
+- 改动：`public/limit.html`
+- 改动：`public/pages/*`
+- 改动：`scripts/check-repo.ps1`
+- 改动：`.agents/pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：node --check；1440/1600/800/390/360 无头实测；高频11-17~11-19点九阳股份定位11-19并保持侧栏切换；SPA trend iframe 卡片1416×860/侧栏331/13SVG；check-all 退出0
+
+---
+
+## 2026-12-19 · v13.7.39 · 打开 K 线卡顿修复：撤销隐藏父导航/改父 body 类，改 iframe 层级覆盖
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\spa-nav.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`.agents\frontend.md`
+- 验证：13.7.39：常驻页与 trend iframe 打开弹窗父导航 visibility 保持 visible、父 body class 无变化、iframe 加 fn-kline-top 且 z-index=100001、关闭回 5；卡片 1320×761、SVG 1318×558；APK 130739/EXE sha ccc4ca62…/Pages bdd525f/Release 488965962；check-all 待本轮复跑
+
+---
+
+## 2026-12-19 · v13.7.38 · 目标日影线清晰化、分时 09:30 开盘锚点与 K 线弹窗全站统一放大
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\spa-nav.js`
+- 改动：`scripts\import-minute.py`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\frontend.md`
+- 改动：`public\pages\*.js`
+- 改动：`docs\*`
+- 改动：`share-site\ios\*`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：CDP 无头 1440/390/360：002119、600410 2026-11-18 目标日定位虚线分 2 段且与目标影线间隔 3px、目标影线 2px 圆头；002343 2026-10-16 分时价格线与均价线首点重合 x=47,y=30.8，光标 09:30=9.65/均价9.65、09:31=9.43/均价9.72；dashboard 常驻页与 trend iframe 打开 K 线父导航 visibility:hidden、卡片 1320×761、SVG 1318×558，关闭恢复、1440×900 截图一致；APK aapt 130738/13.7.38、27 个 assets/www 无被裁页；EXE payload 含三项修复代码；线上 Pages version.js/download/version.js=13.7.38 且 shared-kline 含 withOpenAnchor/fnKlineOpen/pinLine/1320px；Release v13.7.38（id 488951586）APK 905299283 / EXE 905300080 size/digest 一致；本机 8790 /api/status=13.7.38 recordCount=1236 backup.keep=500；check-all 退出 0
+- 备注：旧 Release 保留最近三版 38/37/36；APK/EXE 内的 version.js 自身哈希为打包前快照属正常，线上 Pages 与 8790 文本为准
+
+---
+
+## 2026-12-19 · v13.7.37 · 历史日期日 K 定位到最右端
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`public\pages\*.js`
+- 改动：`docs\*`
+- 改动：`share-site\ios\*`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：CDP 无头 1440×900/390×844/360×740 三档 history.html?date=2026-11-18 目标日定位带中心与最右根中心误差 ≤0.2px；下一名保持 2026-11-18 贴右；无日期入口仍显示最新 2026-12-18 且无 pin 带；已安装 8790 复测通过；check-all 退出 0；Release v13.7.37（APK 905217624 / EXE 905218518）size/digest 与线上 version.js 一致；8790 /api/status=13.7.37
+- 备注：只改初始化视窗对齐与视窗根数上限，指标/缩放/拖动交互未动；旧 Release 清到最近三版（37/36/35）
+
+---
+
+## 2026-12-19 · v13.7.36 · 历史热榜名次连续编号
+
+- 改动：`server.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`public\pages\*.js`
+- 改动：`docs\*`
+- 改动：`share-site\ios\*`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：源码临时服务与已安装 8790 的 /api/hot-history?date=2026-02-04 均返回 30 条连续 rank 1..30；CDP 1440×900 验证 history.html DOM 编号 1..30，K 线 10/30→11/30 且定位带保留；check-all 退出 0；Release v13.7.36（APK 904852238 / EXE 904853078）size/digest 与线上 version.js 一致；8790 /api/status=13.7.36
+- 备注：仅服务端重排展示序号，不改数据来源；旧 Release 清到最近三版（36/35/34）
+
+---
+
+## 2026-12-19 · v13.7.35 · 排名页 K 线名次切换同步 + 日 K 影线修复
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\trend.js`
+- 改动：`public\trend.html`
+- 改动：`public\freq.js`
+- 改动：`public\freq.html`
+- 改动：`public\history.html`
+- 改动：`public\limit.html`
+- 改动：`ios\build-ios.py`
+- 改动：`scripts\build-pages.py`
+- 改动：`scripts\clean-old-releases.ps1`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`.agents\release.md`
+- 验证：20 项 CDP 名单切换回归 + history 定位 + SPA iframe + docs 静态站 limit 1/37→2/37 全 PASS；check-version/check-all 退出 0；Release v13.7.35（APK 904799816 / EXE 904800657）size/digest 与线上 version.js 一致；本机 8790 /api/status=13.7.35
+- 备注：13.7.34 补传 EXE 资产（id 904761537）；Pages commit d68aa815；保留最近 3 个 Release（35/34/33）
+
+---
+
+## 2026-12-19 · v13.7.33 · 13.7.33 历史分时导入新增每日自动导入
+
+- 改动：`lib/minute-import.js`
+- 改动：`server.js`
+- 改动：`public/dashboard.html`
+- 验证：Node 增量实测：首次 66 日、已覆盖 upToDate=1、删一日只补 1 日；服务自动调度真实 vipdoc 5590 只 upToDate、隔离 vipdoc 自动写入 66 日；CDP 1440 开关 off/on、390 无溢出；check-all 退出 0
+
+---
+
+## 2026-12-19 · v13.7.32 · 13.7.32 应用内历史分时导入
+
+- 改动：`lib/minute-import.js`
+- 改动：`server.js`
+- 改动：`public/dashboard.html`
+- 验证：Node 导入接口实测：无效路径 400；600410.SH force 66 日 1.4s；601091.SH 61 日 preNoLimit；CDP 无头设置抽屉点击开始导入完成；check-all 退出 0
+
+---
+
+## 2026-12-19 · 补充导入通达信 10/20–12/18 历史分时（全量范围 66 个交易日，新增 44 日）
+
+- 改动：`data\minute\**（不入库）`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：增量导入 written=245,598 skipped=122,282 errors=[]，另强制覆盖旧东财/新浪缓存 292 个（111 只，校验 0 残留）；总缓存 367,880 文件 / 6.66 GB，覆盖 2026-09-10~2026-12-18 共 66 日；/api/minute 实测 600410.SH 20261218 src=tdx gran=1 pre=21.23 n=240、000001.SH 20261218、300750.SZ 20261103、920992.BJ 20261218 均正常
+- 备注：通达信新下载 minline/fzline 各 9544 文件覆盖 66 日；默认只导 1 分钟，5 分钟同日期完全重叠且会覆盖同路径未导；新发现除权 603596.SH 20261110、688809.SH 20261023 标 preEst；check-all 退出 0
+
+---
+
+## 2026-12-19 · v13.7.31 · 历史分时导入（通达信 lc1/lc5 + CSV）与昨收校验兼容
+
+- 改动：`scripts\import-minute.py`
+- 改动：`server.js`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 验证：全量导入 5576 只/121,990 文件 2.22GB；/api/minute 601091.SH 20260918 pre=20.8 preNoLimit 240点、001225.SZ 20260923 preEst、600410.SH 20260910 pre=14.22 均 ok；CSV 单测通过；Release v13.7.31 id=488250859 两资产 digest 与本地一致；Pages commit 0f5fa9e；本机 /api/status=13.7.31；check-all 退出 0
+- 备注：通达信 vipdoc 只覆盖 2026-09-10~2026-10-19 共 22 日、无 .lc5；默认导 A 股+7 指数，--all 可含 ETF/债券/板块；除权 10 天 preEst，次新前 5 日 4 天 preNoLimit 保留真实 pre；server preLooksBad 信任 src=tdx/csv。APK 1,129,113B sha dee7deee...；EXE 34,684,928B sha ff67bd0a...
+
+---
+
+## 2026-12-19 · v13.7.30 · 日K加载修复+防误触分时
+
+- 改动：`public/shared-kline.js`
+- 改动：`server.js`
+- 改动：`version 五处`
+- 改动：`docs`
+- 改动：`HANDOFF`
+- 改动：`.agents`
+- 验证：CDP加载态/超时重试/单击双击/移动端双击; /api/kline 冷2.0s缓存0.15s; check-all 0; Pages/Release 校验
+- 备注：K线弹窗加载中不再空白与残留均线；12s超时+重试；单击不再误进分时改为双击；/api/kline 60s缓存+东财/新浪兜底
+
+---
+
+## 2026-12-19 · v13.7.29 · 历史档点股票日K自动定位当天并高亮
+
+- 改动：`public\shared-kline.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\trend.html`
+- 改动：`public\trend.js`
+- 改动：`public\limit.html`
+- 改动：`public\pages\*`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\download.html`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\make-release.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：CDP 实测（1440×900/390×844/360×740）：24h ?rec=2026-11-20_15-00 点九阳股份 meta=11-20、橙带+虚线高亮；默认最新档无高亮不变；周末档 11-21 回退到 11-20；真实点击路径 10-28 档点襄阳轴承定位 10-28；趋势页选列后点 kl-name 定位 12-02；history 11-20/11-21（回退周五）正常；limit 历史快照 2026-12-11 点银宝山新由停在最新修复为 12-11 且显示炸板；check-all 通过；Release v13.7.29 两资产 digest 一致；Pages b50ec7d 线上 shared-kline 含 pinDate、download/version.js=13.7.29+两 sha；本机 8790 /api/status version=13.7.29、安装目录已同步并重启壳
+- 备注：EXE 34,684,928 B sha d6657931… / APK 1,367,789 B sha b6730907…；Release id 488163803；修 limit.html 读 state.data.tradeDate 不存在导致 pin 静默失效（记坑 #84）
+
+---
+
+## 2026-12-18 · v13.7.28 · 时间段双月区间选择器（先开始后结束立即生效）+ 备份保留 500 天
+
+- 改动：`public\shared-nav.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\download.html`
+- 改动：`public\pages\*`
+- 改动：`server.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：CDP 实测 freq/trend/limit 双月区间：先点开始再点结束立即回填+URL 更新、重开回显、反序自动对调、同日 00:00~23:59、改时分即时生效、点外部关闭；history 单日期弹窗不受影响；SPA iframe 内正常；1440×900 / 390×844 / 360×740 无溢出；明暗主题正常。备份：510 假备份+真备份重打 511→500 裁剪并记日志，API backup.keep=500。check-all 12+6 通过；Release v13.7.28 两资产 digest 一致；Pages 1e6fdb1 线上校验含 __FUYAO_RANGEPICKER__ 与 13.7.28 sha
+- 备注：EXE 34,680,832 B sha c04d08c8… / APK 1,367,789 B sha 0903f3b3…；删旧 v13727 安装包与 payload.zip.bak；服务 13.7.28 在线，安装目录已同步并重启壳
+
+---
+
+## 2026-12-18 · v13.7.27 · 收尾清理：删旧自启入口/死页残留/一次性备份/Pages 构建残留
+
+- 改动：`scripts/dev.ps1`
+- 改动：`start.ps1`
+- 改动：`start.cmd`
+- 改动：`supervisor.ps1`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：check-all 12+6 通过；dev.ps1 全绿（版本13.7.27/自启 run/8790 监听）；整仓 451.2→430.3 MB
+- 备注：删除清单：enable-24h/install-autostart/uninstall-autostart/start-supervisor.vbs/start-hidden.vbs/一键开启cmd/restart-elevated/ios-limit-web/_bak_data_merge/_archive/docs-records/docs-times.json；保留 start 与 restart-fuyao
+
+---
+
+## 2026-12-18 · v13.7.27 · 13.7.27 全部优化：每日备份/下载 SHA 校验/连板快照重试/状态提速/清死数据/自启误报
+
+- 改动：`server.js`
+- 改动：`public/download.html`
+- 改动：`public/version.js`
+- 改动：`public/sw.js`
+- 改动：`public/dashboard.html`
+- 改动：`android/AndroidManifest.xml`
+- 改动：`scripts/build-pages.py`
+- 改动：`scripts/publish-pages-mobile-desktop.ps1`
+- 改动：`scripts/remove-legacy-autostart.ps1`
+- 改动：`.agents/pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：status 中位 6ms（原139ms）；POST /api/backup 生成 3.3MB/1709 条目并解包校验 config.json；APK/EXE 实算 SHA 与 version.js 一致、篡改样本不等；COM 枚举无 Fuyao 计划任务且 /api/autostart tasks=[]；check-all 12+6 通过；线上 /download/ 已 13.7.27 含校验按钮
+- 备注：minute 目录被 K 线使用不删；records.bak/lhb 删前归档 _archive/dead-data-20261218.zip；taskExists 不再把拒绝访问当存在
+
+---
+
+## 2026-12-18 · v13.7.26 · 自启开关彻底堵住旧版 SYSTEM 计划任务 + 重打包
+
+- 改动：`supervisor.ps1`
+- 改动：`server.js`
+- 改动：`dist-exe\build-setup.ps1`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\dashboard.html`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`docs\*`
+- 验证：实测 OFF：Run 删除、autostart.off.flag 写入；旧任务入口 supervisor.ps1 1181ms 退出(exit 0)、旧 FuyaoHot.exe --min 461ms 退出(exit 0)，均不再拉起服务/抓到数据；实测 ON：Run 恢复为 "E:\AppStoreDownload\聚焦\FuyaoHot.exe" --min、flag 清除、enabled=true。taskExists 修复 GBK 解码后 /api/autostart 如实列出 FuyaoHotDesktop、Fuyao247Server（bootLevel=true）。check-all 12+6 项全过；docs 五页重建并发布 commit a3662f5（删除文件 0）；APK 1,359,597B SHA d6474db4…6631，EXE 34,672,640B SHA 309d6468…6b4c；解包核验 payload 含 supervisor.ps1 且与源码一致
+- 备注：发现 v13.7.25 的声称有漏洞：旧版 SYSTEM 计划任务 Fuyao247Server 会运行 supervisor.ps1，原仅桌面壳 --min 读 flag，不能阻止该任务在关闭后继续拉起服务；本轮在 supervisor.ps1 首行读取 autostart.off.flag 直接退出，并把 supervisor.ps1 纳入 EXE payload；旧 v13.7.25 EXE 与 payload/中间产物已清理
+
+---
+
+## 2026-12-18 · v13.7.25 · 设置页恢复 + 自选安装目录 + 应用内自启 + 静态站迁移 + 重打包
+
+- 改动：`server.js`
+- 改动：`public\dashboard.html`
+- 改动：`desktop\FuyaoHotDesktop.cs`
+- 改动：`dist-exe\install.ps1`
+- 改动：`dist-exe\build-setup.ps1`
+- 改动：`scripts\build-pages.py`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`public\version.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`public\sw.js`
+- 改动：`ios\build-ios.py`
+- 改动：`ios\limit-web.js`
+- 验证：设置页恢复原区块顺序并精简说明（1440 实测 scrollWidth=1440）；自启 API/开关/注册表/flag 实测通过；安装器 -InstallDir 中文路径实测：保留 config、版本 13.7.25、data Junction 与 1216 条记录完好、不改 Run、目标 runtime\node.exe 非 Low IL、flag+--min 6 秒内退出；docs 五页本地无 404 且已发布 GitHub Pages（commit 3a90b7d，线上 has_bg=true）；最终 APK 1,359,597B SHA b87d4684…7b82，EXE 34,668,544B SHA e0e6ab2e…15ea；check-all 退出 0（12+6 项全过）
+- 备注：旧 v13.7.24 EXE 与 payload/payload.zip(.bak)/setup-build.sed/安卓 out 中间产物已清理；安装器交互式文件夹选择窗口保留，默认目录策略为旧安装路径 → 最大剩余空间非系统盘 → LOCALAPPDATA
+
+---
+
+## 2026-12-18 · v13.7.24 · 数据统一 + 数据体检 + 窄屏溢出修复（使用者向优化）
+
+- 改动：`server.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\limit.html`
+- 改动：`public\shared-nav.js`
+- 改动：`public\lianban.html`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\pages\*`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`dist-exe\install.ps1`
+- 改动：`scripts\merge-legacy-data.py`
+- 验证：数据合并 apply：json_merged=1960/json_changed=13/fields_added=2740/errors=[]；/api/data-health 实测 ok（1215 条、18 快照、17/17、160/160、bad=0）；浏览器 1440/360 设置体检显示正常且 scrollWidth=360；limit/trend/freq/lianban 360 无横向溢出并截图；APK SHA256 54c99981…4caa（1,125,087B），EXE SHA256 eaa36797…7d4d（34,668,544B）解包核验通过；check-all.ps1 退出 0
+- 备注：数据目录统一：旧安装 data 合并入源码 data 并建 Junction；删除 HKCU Run 重复自启，仅留计划任务。清理旧 v13.7.23 EXE、安卓 out 中间产物、payload.zip(.bak)、setup-build.sed 与临时探针目录；旧安装目录同步 43 个 public 文件。静态 docs/GitHub Pages 未重建。
+
+---
+
+## 2026-12-18 · 收尾清理旧安装包与测试临时文件
+
+- 改动：`dist-exe\FuyaoHotSetup-v13715-shell.exe`
+- 改动：`dist-exe\FuyaoHotSetup-v13722-shell.exe`
+- 改动：`dist-exe\payload.zip`
+- 改动：`dist-exe\payload.zip.bak`
+- 改动：`dist-exe\setup-build.sed`
+- 改动：`_bak_cleanup_20261217`
+- 改动：`docs\records.zip`
+- 改动：`backtest`
+- 改动：`desktop\build`
+- 改动：`E:\AI\fuyao-build\app\out`
+- 改动：`%TEMP%\edge-cdp-*`
+- 改动：`%TEMP%\fuyao-*`
+- 验证：删除 375 项约 6.7 GB，0 失败；仅保留 v13.7.23 APK（1,125,087B SHA f700c173…744f）与 EXE（34,664,448B SHA 5ca4ce21…1dde），两者 SHA256 与 public\version.js 一致；check-all 退出 0
+- 备注：保留构建必需的 dist-exe\payload\、desktop\build 5 个壳文件、_tools 与 tools 工具目录；未改代码与版本。
+
+---
+
+## 2026-12-18 · v13.7.23 · 外观背景与壁纸按 pstack 推倒重做（theme-bg.js 单源引擎）
+
+- 改动：`public\theme-bg.js`
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\spa-nav.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\trend.html`
+- 改动：`public\notes.html`
+- 改动：`public\history.html`
+- 改动：`public\lianban.html`
+- 改动：`public\pages\*.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：CDP 回归：7 页默认/纯色/渐变/壁纸、遮罩浓度、上传/移除/刷新持久化、跨 iframe 实时同步、SPA 切页与设置面板、1440/390 均通过（v2~v8 截图）；node --check 三个 JS；node _build-pages.js；check-all 退出 0；服务重启后 /api/status=13.7.23；APK v13.7.23/130723 1,125,087B SHA f700c173…744f（28 文件含 theme-bg.js，无多余页面/pages）；EXE v13.7.23 34,664,448B SHA 5ca4ce21…1dde（CAB 解包 payload.zip 哈希一致且含 public\theme-bg.js）
+- 备注：用户明确否决旧版补丁：不要照以前的版本，按土豆姐流程重做。旧 themeBoot/bootBodyBg/DASH_THEME_KEY 全部移除并加入 check-repo 程序检查；浅色卡片页 data-fg-light=1；iframe 设置抽屉下移 82px。docs/share-site iOS 静态站暂未迁移（已记入 HANDOFF 遗留）。
+
+---
+
+## 2026-12-17 · v13.7.22 · 修复外观背景切换失效、纯色/渐变自定义串显与壁纸入口；出 13.7.22 APK/EXE
+
+- 改动：`public\unified.css`
+- 改动：`public\dashboard.html`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`docs\unified.css`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：1440/390/360 CDP：四背景切换 computed background 变化、pureRow/gradRow 单显、壁纸框可见无溢出；APK badging 130722/13.7.22 且包内含 dashPureRow、无硬编码背景；EXE payload 同步、SHA 回写；check-all 退出 0
+- 备注：安装包仅本地生成供上传网盘，未发布 GitHub Release/Pages；APK SHA 1e3ce664…a555，EXE SHA 09bce2b7…40ce
+
+---
+
+## 2026-12-17 · 云端同口径记录回看数据（每小时时点连板快照 + 收盘快照回填 + 本地云端同步）
+
+- 改动：`scripts\capture-limit.mjs`
+- 改动：`scripts\lib\limit-pool.cjs`
+- 改动：`.github\workflows\capture.yml`
+- 改动：`server.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 改动：`.agents\arch.md`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：GitHub Actions #3946 success：data/limit-hourly/2026-12-17_23-00.json.gz 9727B（48涨停/27炸板/8跌停/最高4板/情绪55/晋级率25%/溢价2.7%/题材8/行业12）+ limit-hourly-index.json total=1；回填 data/limit 23→149 份、limit-index total=149；本地删 23-00 gz 后 POST /api/cloud/limit-sync 返回 hourlyAdded=1 并恢复 exact=true/count=48；POST /api/cloud/sync 返回 limit.hourlyCloudTotal=1/hourlyAlreadyHave=1；沙盒脚本实测时点、幂等、15:10 收盘窗口三路通过；check-all 退出 0
+- 备注：线上提交：b5da16cc→e1ac1de2（脚本与 workflow 修复）、d7a3ace1（云端首次落盘时点快照）、1acbb63b（回填126份收盘快照+索引149）
+
+---
+
+## 2026-12-17 · 连板数据改为每小时时点快照落盘 + 全量审计
+
+- 改动：`server.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\pages\dashboard.js`
+- 改动：`scripts\audit-limit-day.mjs`
+- 改动：`.agents\arch.md`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：手动抓取 2026-12-17_22-43 生成 data\limit-hourly\2026-12-17_22-43.json.gz（9.7KB，48 只涨停/27 炸板/8 跌停/情绪55），/api/limit/day?id= 返回 exact=true count=48；旧档 12-11 05:00 仍回落 fallback 59 只；audit-limit-day.mjs 全量 852 档（>=11-13）missing=0、notLimitMapped=0、countMismatch=0、apiErrors=0；1440 探针无报错无溢出；check-all 退出 0
+- 备注：每次 captureOnce（整点/重试/补抓/手动）写完记录后同刻抓完整连板快照 gzip 存 data\limit-hourly\<记录id>.json.gz，保留 400 天；旧记录回退收盘池过滤/推断。buildLimitDayForRecord 行校验合并 rec.rows + rec.emExtra，堵住东财独有涨停票漏标；/api/status 增加 hourlyLimitCount/hourlyLimitLatest。
+
+---
+
+## 2026-12-17 · 修复 24h 历史档连板数按记录时点取涨停池
+
+- 改动：`server.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\native.js`
+- 改动：`public\pages\*.js`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：API 12-11 05:00 preopen 取 12-10 收盘池 59 只，41 只涨停行 missing=0（华东重机/荣联科技首板、会稽山 4板、二六三 3板、西安饮食 4板）；12-10 15:00 柯力传感推断首板、慧博云通不误标；12-11 10:00 华东重机 2板推断/荣联科技未涨停—；1440/390/360 cdp 探针通过，无溢出无报错；node _build-pages.js 最新；check-all 退出 0
+- 备注：根因：前端把记录 id 截日期，服务端返回当天收盘池；盘前/盘中档因此错用未来数据。新增 /api/limit/day?id= 时点口径，旧 ?date= 兼容保留；native.js 仅当天盘中/收盘返回池子，其余 mode=unavailable。
+
+---
+
+## 2026-12-17 · 修正拖拽宽高被页面级 !important 覆盖（高频页可拖宽高）
+
+- 改动：`public\block-drag.js`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：freq 1320×868 → 1100×748，清 inline 后按本地存储 reapply 仍 1100×748，单块复位回 1320×868.25 且 inline/boxes 清空；重跑 1440 各页拖拽与复位、390/980/981 边界探针全部通过；check-all 退出 0
+- 备注：统一 CSS 存在 html[data-fn-page=freq] .panel{width:auto!important} 等页面级 !important，拖拽宽高改用 inline !important 写入、复位 removeProperty
+
+---
+
+## 2026-12-17 · 全站区块改为鼠标拖拽改尺寸（取代百分比滑块）
+
+- 改动：`public\block-drag.js`
+- 改动：`public\shared-nav.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\trend.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\pages\*.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`scripts\publish-pages-mobile-desktop.ps1`
+- 改动：`scripts\build-pages.py`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：1440×900 探针全通过：24h 侧栏250→325/榜单高716→536；情绪双列523/523→583/463、高392；连板行 751/325→831/477→791/517；历史 1320×56→1160×146；排名 1320→1100；持久化 iframe 重载、单个/整页复位、SPA iframe 换页正常；390/980 无手柄无内联尺寸、981 有手柄；node _build-pages.js 自检通过；check-all 退出 0
+- 备注：旧 blockSizes/zoom 仅兼容清理不再应用；手柄层 z-index 26/27/28 低于 sticky 导航 30；无区块设置宿主页面（笔记页）惰性不挂手柄
+
+---
+
+## 2026-12-17 · 24h 记录列表纳入区块大小（60%–160%）并可持久化
+
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`public\dashboard.html`
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\pages\dashboard.js`
+- 验证：1440/981：记录列表滑块 60%/130%/160% 侧栏 150/325/400px、主区无重叠、无横向滚动；刷新/新文档从 localStorage 读回 130% 并应用；重置回 100%；390 手机抽屉 zoom=1 宽度 330 不变；dashboard 手风琴、SPA、lianban/history/trend/freq/limit 回归通过；_build-pages.js 与 check-all 退出 0
+- 备注：sidebar 单独 zoom 不改网格列宽会溢出/裁切，改由 --bk-side-w 同步 .shell 左列宽；手机抽屉固定不缩放（pitfalls #72）
+
+---
+
+## 2026-12-17 · 统一全站时间选择器（历史页同款日历弹窗）+ 记录列表单开手风琴
+
+- 改动：`public\shared-nav.js`
+- 改动：`public\unified.css`
+- 改动：`public\dashboard.html`
+- 改动：`public\limit.html`
+- 改动：`public\pages\dashboard.js`
+- 改动：`public\pages\limit.js`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：1440×900 / 390×844 / 360×740 cdp 探针：history/limit/trend/freq 共用 .fuyao-dp（datetime 带时分+确定，值格式 YYYY-MM-DDTHH:mm，单弹窗互斥）；长页滚动后弹窗 inView；dashboard #recList 与 limit #treeDays 单开手风琴；node _build-pages.js、check-all 退出 0
+- 备注：修复 .fuyao-dp position:fixed 叠加 window.scrollY 导致情绪页区间统计弹窗出屏（pitfalls #71）；桌面端时间输入统一为历史页 #dateInput 样式
+
+---
+
+## 2026-12-17 · 清理隐藏页并重做历史热榜
+
+- 改动：`server.js`
+- 改动：`public\history.html`
+- 改动：`public\shared-nav.js`
+- 改动：`public\spa-nav.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\trend.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\freq.js`
+- 改动：`public\trend.js`
+- 改动：`public\update-check.js`
+- 改动：`public\pages\`
+- 改动：`public\shared-sync.js`
+- 改动：`_build-pages.js`
+- 改动：`scripts\build-pages.py`
+- 改动：`scripts\dev.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`ios\build-ios.py`
+- 改动：`docs\shared-nav.js`
+- 改动：`README.md`
+- 改动：`.agents\`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`enable-24h.ps1`
+- 改动：`install-autostart.ps1`
+- 验证：API 2026-12-17/2025-12-17 各 30 条；2025-12-16 返回「只能查看近 1 年」；cdp-eval 1440/1024/390 无横向溢出；七页 1440 均 7 个导航项且高亮正确；SPA 切到历史 30 行、点行 K 线定位到当日；check-all 退出 0（check-repo 11/11、check-docs 6/6）；服务重启后 /api/status 200
+- 备注：备份 _bak_cleanup_20261217\；已删 heat / ai / tool / vendor / bridge / limit-web / docs-pages / 30 个一次性脚本；shared-sync 统一外链单源；版本未动 13.7.21
+
+---
+
+## 2026-12-17 · 只读审计：隐藏页与冗余代码清点（未改代码）
+
+- 验证：10 条路由 HTTP 200 实测；script src 全量扫描；6 页内联同步脚本与 shared-sync.js 比对到偏移 8037
+- 备注：待拍板清理清单：public\shared-sync.js（未被加载的更新副本）、public\limit-web.js（仅 iOS 构建引用）、docs-pages\、scripts\ 27 个一次性脚本；隐藏页 heat/ai/tool/download
+
+---
+
+## 2026-12-17 · 文档体系 v3 · 按土豆姐 pstack 模式推倒重写 + 自动检查
+
+- 改动：`AGENTS.md`
+- 改动：`.agents\principles.md`
+- 改动：`.agents\arch.md`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`HANDOFF.md`
+- 改动：`README.md`
+- 改动：`scripts\check-all.ps1`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`scripts\check-docs.ps1`
+- 验证：check-all.ps1 退出 0（version 13.7.21 一致 / repo 7 项 PASS / docs 6 项 PASS）；负面用例：public 混入 .md → check-repo exit=1，未登记分册 → check-docs exit=1，均已还原
+- 备注：删除旧文档 PROMPT-全面优化.md、.agents\00-rules/10-arch/20-release/30-pitfalls/40-frontend/90-context、55-round-*、archive\；分册行数 principles=78/arch=111/frontend=94/release=111/pitfalls=86；未 git commit（工作区有别的会话未提交改动）
+
+---
+
+## 2026-12-16 · GitHub 仓库对外文案精简
+
+- 改动：`仓库 About 描述/主页链接`
+- 改动：`Release v13.7.21 正文`
+- 改动：`docs\download\index.html（线上）`
+- 验证：GitHub 仓库页 About 显示“杂项归档”且无主页链接；线上 /download/ 已更新（200、title=下载、不再含产品名）；/download/version.js 返回 200
+- 备注：About: 原长描述+下载页链接 → “杂项归档”、homepage 清空；Release 正文清空；下载页去掉了产品名/快速上手/API Key/安装说明卡片，仅留两个下载按钮+版本/SHA。未动 Releases 资产、version.js 与 update-check 依赖的 URL
+
+---
+
+## 2026-12-16 · v删报告 · 2026-12-16 热榜首板回调策略回测
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`backtest\2026-12-16_热榜首板回调策略`
+- 验证：回测目录 0 个文件；在线报告 release 7719887134999825710 仍可访问
+- 备注：按用户要求连本地报告 HTML 一并删除；本地已无任何回测产物
+
+---
+
+## 2026-12-16 · v清空脚本 · 2026-12-16 热榜首板回调策略回测
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`backtest\2026-12-16_热榜首板回调策略`
+- 验证：目录剩 1 个文件 179 KB（仅报告 HTML）；在线报告 release 7719887134999825710 不受影响
+- 备注：按用户要求删掉 19 个 .mjs 与 report_template.html；回测已不可复跑，结论存于报告与 .agents 文档
+
+---
+
+## 2026-12-16 · v删回测记录 · 2026-12-16 热榜首板回调策略回测
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：目录 41 个/19.4 MB → 20 个/340 KB，仅留报告与脚本；报告未改动
+- 备注：按用户要求删掉全部 21 个 JSON（行情缓存+中间结果）；结论数字只留在报告与 .agents 文档里
+
+---
+
+## 2026-12-16 · v收尾清理 · 2026-12-16 热榜首板回调策略回测
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\55-round-2026-12-16-backtest.md`
+- 改动：`backtest\2026-12-16_热榜首板回调策略`
+- 验证：目录只剩脚本/数据/结果/报告，报告自检通过，release 7719887134999825710 finished
+- 备注：删 5 个运行日志；HANDOFF 升到第 13 轮；数据与结果 JSON 全保留
+
+---
+
+## 2026-12-16 · v涨停持有 · 2026-12-16 热榜首板回调策略回测
+
+- 改动：`.agents\55-round-2026-12-16-backtest.md`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step4_backtest.mjs`
+- 改动：`step15_limitup2.mjs`
+- 改动：`report_template.html`
+- 改动：`build_report.mjs`
+- 改动：`check_report_runtime.mjs`
+- 验证：check_report_runtime.mjs 通过，涨停四口径 8848.53/9235.33/8783.55/9038.42，release 7719887134999825710 finished
+- 备注：涨停当天不卖 +386.80 元最优；连板跟到底反而更差；报告新增两表一节
+
+---
+
+## 2026-12-16 · 样本扩张到36个交易日复核推荐方案
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step4_backtest.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step12_expand.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step13_validate.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\days2.json`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\kline_cache2.json`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\result_expand.json`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\build_report.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\report_template.html`
+- 验证：缺08:00的8天用当日09:00盘前快照补齐，区间10-28~12-16共36日、62信号；原规则5012.75(-33.16%) vs 推荐8848.53(+17.98%)，止盈6%仍是敏感性表峰值；前后两段与8周中7周均优于原规则；自检通过，覆盖发布 release 7719885403871857939 finished
+- 备注：step4 支持 DAYS_JSON / KLINE_CACHE 环境变量注入以便换样本重跑；已写明09:00与08:00不等价、前段仍-4.94%的阶段依赖风险
+
+---
+
+## 2026-12-16 · 参数搜索找最优方案：取消买回+止盈6%
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step4_backtest.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step8_search.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step9_fine.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step10_edge.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step11_plan.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\build_report.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\report_template.html`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\result_best.json`
+- 验证：扫 261 组参数（120 结构 + 141 叠加 + 区间），推荐：不买回+止盈6%+线-1% → 9194.35 / +22.59% / 回撤 9.59% / 胜率 62.9%；自检通过（候选6行、热力10行、稳健7行、成交36行），覆盖发布 release 7719882887210110159 finished
+- 备注：引擎新增 linePct/takeProfitPct/hardStopPct/maxHoldDays；止盈6%是热力表内部峰，不是边界值；已写入过拟合与滑点提示
+
+---
+
+## 2026-12-16 · 新增「先新信号后买回」口径与超声电子个案区块
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step4_backtest.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step5_variants.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step7_priority.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\result_priority.json`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\build_report.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\report_template.html`
+- 验证：对照新增一行（6 组变 15 行）：先处理新信号再买回 5488.79 / -26.82%，首次 35 买回 38，费 787.21；超声电子该口径下两笔 +58.98、+24.01；自检通过，覆盖发布 release 7719881691245923585 finished
+- 备注：引擎新增 priority 选项（buyback/signal），日内容器改为相位循环；报告新增超声电子个案区块，讲清 11-23 现金 1784.27 差 119.73 元买不进 1 手 1899 元
+
+---
+
+## 2026-12-16 · 回测归因修正：超声电子未买入原因
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略\step4_backtest.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\build_report.mjs`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\report_template.html`
+- 改动：`backtest\2026-12-16_热榜首板回调策略\热榜首板回调策略回测报告.html`
+- 验证：重跑 step4 统计不变（5491.10 / -26.79%），check_report_runtime 通过，42 信号表与漏斗文案按新归因渲染，覆盖发布 release 7719880450580008188 finished
+- 备注：原先把'当日现金被买回花光'误标为'每份2500元买不起一手（股价过高）'；超声电子 11-23 一手 1899 元，2500 额度本够，实际是买回后只剩 1784.27 元
+
+---
+
+## 2026-12-16 · 热榜首板回调策略回测（本金 7500）
+
+- 改动：`backtest\2026-12-16_热榜首板回调策略\*`
+- 改动：`.agents\55-round-2026-12-16-backtest.md`
+- 验证：主口径期末 5491.10 元/-26.79%，不买回 7649.13 元/+1.99%；报告 DOM 桩自检通过（69 笔交易/42 信号/33 日权益）；报告已发布 app_17m3bsuz2hf status=finished；本地 SHA256 B81826FF…3921E7
+- 备注：只做回测与文档，不改应用代码、不升版本号；git 工作区脏，未 commit
+
+---
+
 ## 2026-12-15 · v13.7.21 发版（高频页口径 + 行内显示排序依据）
 
 - 版本：13.7.20 → **13.7.21**（versionCode 130721）。`scripts\bump-13.7.21.ps1` 改 6 个 html 兜底串 + `sw.js` CACHE=`fuyao-hot-v13.7.21` + `AndroidManifest.xml`；`public\version.js` 换 notes / apkSha / apkSize
@@ -829,3 +1891,15 @@
 - 项目目录 727 MB → 467 MB；清理后自检：8790 `/api/status` running=true、recordCount=1149、`/freq.html /freq.js /version.js` 全 200
 - 注意：8790 进程是 13.7.20 时期启动的，`/api/status` 的 version 缓存在内存里，重启才显示 13.7.21；静态 `version.js` 已是 13.7.21
 - 遗留：`git fetch origin` 失败（bundled git 无凭据），本地源码改动（public/freq.js 等）尚未进仓库，只发了 APK/Pages
+
+## 2026-12-15 · 仓库 About 挂上下载入口
+
+- PATCH repo：`homepage` = `https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/`，`description` = 「同花顺热榜 24h 无人值守记录 · 高频上榜/连板情绪复盘。下载桌面版与安卓版：<同链接>」（101 字，未超 350 上限）
+- 之前两项都是空的；GitHub 描述不渲染超链接，真正可点的是 About 里的 Website 链接
+
+## 2026-12-16 · 应用各界面截图归档（10 张）
+
+- 工具：`desktop\build\shots\capture-app-screens.mjs`（Edge headless 1440×900、DPR 2、整页截图）
+- 输出：`D:\m\CG\巨人\鹤老大\聚焦-01-24h记录.png` … `聚焦-10-设置面板.png`（2880 宽，10 张共约 9 MB）
+- 覆盖：24h记录 / 排名走势 / 高频上榜 / 连板 / 情绪 / 涨停情绪气泡图 / 复盘笔记 / AI投研 / 下载页 / 设置面板
+- 截图时服务 8790 已是 13.7.21；AI 页等 `#ovStamp` 不再显示「更新中」再截

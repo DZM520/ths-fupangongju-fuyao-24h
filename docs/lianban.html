@@ -670,7 +670,7 @@ document.write('<script src="'+src+'"><\/script>');
 })();
 </script>
 <script>/* 全站统一外观设置 */
-(function(){var p=location.pathname;var local=location.protocol==="file:"||(/\/ios\//.test(p)||window.__FUYAO_STATIC_HOST);var up=(/\/$/.test(p)&&p!=="/")||/\/tool\/[^/]*$/.test(p);document.write('<script src="'+(local?((up?"../":"")+"shared-theme-ui.js"):("/shared-theme-ui.js"))+'"><\/script>');})();</script>
+(function(){var p=location.pathname;var local=location.protocol==="file:"||(/\/ios\//.test(p)||window.__FUYAO_STATIC_HOST);var up=(/\/$/.test(p)&&p!=="/")||/\/tool\/[^/]*$/.test(p);document.write('<script src="'+(local?((up?"../":"")+"shared-settings.js"):("/shared-settings.js"))+'"><\/script>');document.write('<script src="'+(local?((up?"../":"")+"shared-theme-ui.js"):("/shared-theme-ui.js"))+'"><\/script>');})();</script>
 <script>
 /* 连板页静态版数据适配：把桌面服务端的 /api/a-share/special-data/limit-up-pool
  * 与 /api/a-share/special-data/limit-up-ladder 换成东财公开涨停池实时聚合。

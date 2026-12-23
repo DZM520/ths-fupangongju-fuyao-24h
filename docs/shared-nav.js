@@ -198,19 +198,6 @@
     '.sk-chart{height:100%;min-height:220px;border-radius:12px;background:rgba(128,128,128,.10);position:relative;overflow:hidden}',
     '.sk-chart:before{content:"";position:absolute;left:8%;right:8%;top:38%;height:1px;background:rgba(128,128,128,.18)}',
     '.sk-chart:after{content:"";position:absolute;left:8%;right:8%;top:62%;height:1px;background:rgba(128,128,128,.18)}',
-    '#stPanel{animation:none!important;width:min(94vw,420px)!important;max-width:none!important;background:#eef3f9!important;color:#16202e!important;border-radius:20px 0 0 20px!important;padding:0 12px 22px!important;box-shadow:-8px 0 40px rgba(0,0,0,.18)!important}',
-    '@media(max-width:760px){#stPanel{width:100vw!important;max-width:100vw!important;border-radius:0!important}}',
-    '#stPanel h3{position:sticky!important;top:0!important;z-index:2!important;margin:0 -12px 14px!important;padding:14px 16px!important;background:#eef3f9!important;color:#16202e!important;border-bottom:1px solid rgba(0,0,0,.06)!important;font-size:15px!important;font-weight:700!important;display:flex!important;justify-content:space-between!important;align-items:center!important}',
-    '#stPanel .st-close{background:#fff!important;border:1px solid rgba(0,0,0,.12)!important;color:#16202e!important;font-size:12px!important;padding:6px 13px!important;border-radius:999px!important}',
-    '#stPanel .st-tree>.st-node{background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:14px!important;margin-bottom:8px!important;overflow:hidden!important}',
-    '#stPanel .st-tree>.st-node>summary{padding:12px 14px!important;font-size:13px!important;font-weight:600!important;display:flex!important;align-items:center!important}',
-    '#stPanel .st-node>summary::before{display:none!important}',
-    '#stPanel .st-node>summary::after{content:"›"!important;margin-left:auto!important;font-size:15px!important;line-height:1!important;opacity:.45!important;display:inline-block!important;transition:transform .18s!important}',
-    '#stPanel .st-node[open]>summary::after{transform:rotate(90deg)!important}',
-    '#stPanel .st-tree>.st-node>.st-body{padding:0 14px 12px!important}',
-    '#stPanel .st-flat{background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:14px!important;margin-bottom:8px!important;overflow:hidden!important}',
-    '#stPanel .st-flat-title{padding:12px 14px!important;font-size:13px!important;font-weight:600!important}',
-    '#stPanel .st-flat .st-body{padding:0 14px 12px!important}',
     'body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:8px auto 14px!important;border-radius:14px!important;border:1px solid rgba(128,128,128,.14)!important;box-shadow:0 4px 22px rgba(0,0,0,.10)!important;box-sizing:border-box!important}',
     'body.on-light #fnBar{border-color:rgba(0,0,0,.07)!important;box-shadow:0 4px 18px rgba(0,0,0,.05)!important}',
     '#fnBar{position:sticky;top:0;z-index:30;display:flex;align-items:center;flex-wrap:wrap;',
@@ -787,7 +774,11 @@
     /* 8790：齿轮直接弹出页面自带「设置」面板(#setModal)，复用其填地址/记录逻辑 */
     var _sb = document.getElementById('setBtn');
     if (_sb && document.getElementById('setModal')) { _sb.click(); return; }
-    /* 其它页：统一设置面板（原外观面板，已与全站样式统一）。
+    /* 其它页：统一走全站五分类设置面板（shared-settings.js，与 24h 页同款） */
+    if (window.FuyaoOpenSettings) {
+      try { window.FuyaoOpenSettings('conn'); return; } catch (_) {}
+    }
+    /* 其它页：统一设置面板（shared-settings.js 注入）。
        字体列表改为打开时才懒加载，避免首屏检测几百个字体造成卡顿。 */
     var p = document.getElementById('stPanel');
     if (p) {
@@ -814,7 +805,7 @@
     var s = document.createElement('script');
     s.src = (function () {
       var local = isLocal();
-      return local ? 'shared-theme-ui.js' : '/shared-theme-ui.js';
+      return local ? 'shared-settings.js' : '/shared-settings.js';
     })();
     s.onload = function () { setTimeout(openSettings, 60); };
     s.onerror = function () {

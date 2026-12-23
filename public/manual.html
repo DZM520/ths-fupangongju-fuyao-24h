@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聚焦 · 使用说明</title>
+<meta name="description" content="聚焦（A 股短线复盘工作台）完整使用说明：安装前准备、Windows / 安卓安装、首次配置、页面功能、K 线、数据备份同步与常见问题。">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+:root{
+  --ink:#1f2937;--muted:#5f6b7a;--faint:#8b96a6;
+  --paper:#f4f0e8;--card:#fffdf9;--line:#e7e0d3;--line2:#efe9de;
+  --navy:#0f172a;--navy2:#182338;--navy3:#243249;
+  --red:#e8384f;--red2:#ff6b78;--orange:#e99043;--orange-bg:#fff4e8;
+  --blue:#2563eb;--blue-bg:#eef4ff;--green:#0f8a5f;--green-bg:#ecf8f2;
+  --amber:#a85c09;--amber-bg:#fff6e5;
+  --r:16px;--shadow:0 10px 34px rgba(24,35,56,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#0d1526 0%,#152036 58%,#1c2a42 100%);color:#fff;box-shadow:0 8px 26px rgba(10,18,32,.22)}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 22px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px;letter-spacing:.3px;white-space:nowrap;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px;display:block}
+.brand .sep{color:#5f708c;font-weight:400}
+.brand .doc{color:#c8d3e5;font-weight:500}
+.ver{font-size:11px;font-weight:600;color:#ffd9a8;background:rgba(233,144,67,.16);border:1px solid rgba(233,144,67,.38);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.top-links{display:flex;align-items:center;gap:4px;margin-left:18px}
+.top-links a{color:#b9c6db;font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.top-links a:hover{color:#fff;background:rgba(255,255,255,.08);text-decoration:none}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#e8eef8;border-radius:9px;padding:6px 11px;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.4}
+.tb-btn:hover{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.tb-btn.primary{background:linear-gradient(135deg,var(--red2),var(--red));border-color:transparent}
+.tb-btn svg{width:14px;height:14px;flex:none}
+.page{max-width:1180px;margin:0 auto;padding:0 22px 64px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.88fr);gap:24px;align-items:start;padding:34px 0 24px}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.8px;color:#a85c09;background:#fff3e2;border:1px solid #f3ddbe;border-radius:999px;padding:3px 11px;margin-bottom:13px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--red);display:block}
+.hero h1{font-size:clamp(26px,3.4vw,38px);line-height:1.24;letter-spacing:-.4px;margin:0 0 12px;color:#152033}
+.lead{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stage{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 15px 14px;color:var(--ink);box-shadow:0 4px 18px rgba(24,35,56,.04);text-decoration:none}
+.stage:hover{border-color:#e2b385;box-shadow:0 8px 22px rgba(24,35,56,.08);text-decoration:none}
+.stage .st-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#17243a;margin-bottom:6px}
+.stage .num{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--red2),var(--red));flex:none}
+.stage:nth-child(2) .num{background:linear-gradient(135deg,#f2ae65,#e99043)}
+.stage:nth-child(3) .num{background:linear-gradient(135deg,#36a87c,#0f8a5f)}
+.stage p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.stage .go{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--red)}
+.check-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 18px 14px}
+.check-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.check-title{font-size:14px;font-weight:700;color:#17243a;margin:0}
+.check-sub{margin:2px 0 0;font-size:12px;color:var(--faint)}
+.check-count{font-size:12px;font-weight:700;color:#a85c09;white-space:nowrap;padding-top:2px}
+.bar{height:7px;border-radius:99px;background:#efe8dc;overflow:hidden;margin:4px 0 13px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--red));border-radius:99px}
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.checklist li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.55;color:#334155}
+.checklist input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--red);flex:none;cursor:pointer}
+.checklist label{cursor:pointer}
+.check-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--faint)}
+.link-btn{border:0;background:none;color:var(--faint);padding:0;font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.link-btn:hover{color:var(--red)}
+.layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 12px 12px;max-height:calc(100vh - 96px);overflow:auto;box-shadow:0 4px 18px rgba(24,35,56,.04)}
+.toc-search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#faf7f1;border-radius:9px;padding:0 9px;margin-bottom:10px}
+.toc-search svg{width:14px;height:14px;color:var(--faint);flex:none}
+.toc-search input{width:100%;border:0;outline:0;background:transparent;padding:7px 0;font-size:12.5px;color:var(--ink)}
+.toc-title{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--faint);margin:10px 7px 4px}
+.toc a{display:block;padding:5px 8px;border-radius:8px;color:#3b4a5e;font-size:12.5px;line-height:1.45;text-decoration:none}
+.toc a:hover{background:#f7f1e7;color:#17243a;text-decoration:none}
+.toc a.sub{padding-left:18px;color:var(--muted);font-size:12px}
+.toc a.active{background:#fff0ec;color:#b32638;font-weight:600}
+.toc a.hide{display:none}
+.toc-empty{display:none;font-size:12px;color:var(--faint);padding:8px 7px}
+.mobile-toc{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;padding:0 14px}
+.mobile-toc summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:#17243a;padding:11px 0;display:flex;align-items:center;justify-content:space-between}
+.mobile-toc summary::-webkit-details-marker{display:none}
+.mobile-toc summary::after{content:"展开";font-size:11.5px;font-weight:500;color:var(--faint)}
+.mobile-toc[open] summary::after{content:"收起"}
+.mobile-links{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:2px 0 10px;border-top:1px dashed var(--line)}
+.mobile-links a{display:block;font-size:12.5px;color:#3b4a5e;padding:6px 2px;text-decoration:none}
+.content{min-width:0}
+.doc-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:25px 28px 24px;margin-bottom:18px;box-shadow:0 4px 20px rgba(24,35,56,.04);scroll-margin-top:78px}
+.doc-section.hidden,.doc-section.is-hidden{display:none}
+.sec-kicker{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.9px;color:#a85c09;text-transform:uppercase;margin-bottom:4px}
+.sec-kicker span{width:16px;height:1px;background:#d6a36f;display:inline-block}
+.doc-section h2{font-size:22px;line-height:1.35;margin:0 0 6px;letter-spacing:-.2px;color:#152033}
+.sec-lead{margin:0 0 17px;color:var(--muted);font-size:13.5px}
+.doc-section h3{font-size:16px;line-height:1.4;margin:22px 0 8px;color:#1a2a42;scroll-margin-top:78px}
+.doc-section h3:first-of-type{margin-top:8px}
+.doc-section h4{font-size:14px;margin:14px 0 5px;color:#26364f}
+.doc-section p{margin:7px 0}
+.doc-section ul,.doc-section ol{margin:7px 0;padding-left:21px}
+.doc-section li{margin:4px 0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.nowrap{white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.9em;background:#f2ede3;color:#3b3a36;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere;word-break:break-word}
+pre{background:#111a2b;color:#e5edf9;border-radius:11px;padding:12px 14px;font-size:12.5px;line-height:1.65;overflow:auto;margin:10px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.cal{display:flex;gap:10px;align-items:flex-start;border-radius:11px;padding:11px 13px;font-size:12.8px;line-height:1.68;margin:12px 0}
+.cal b{font-weight:700}
+.cal .ci{flex:none;width:19px;height:19px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:2px}
+.cal.tip{background:var(--blue-bg);border:1px solid #d9e6ff;color:#274472}
+.cal.tip .ci{background:#cfe0ff;color:#1d4cb5}
+.cal.ok{background:var(--green-bg);border:1px solid #ccebdd;color:#245343}
+.cal.ok .ci{background:#cdeee0;color:#0c7550}
+.cal.warn{background:var(--amber-bg);border:1px solid #f4debb;color:#66430c}
+.cal.warn .ci{background:#f8dfb4;color:#9a5600}
+.steps{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.step{display:flex;gap:12px;background:#fbf8f2;border:1px solid var(--line2);border-radius:12px;padding:12px 13px}
+.step:nth-child(1) .sn{background:#e8384f}
+.step:nth-child(2) .sn{background:#df7a3f}
+.step:nth-child(3) .sn{background:#d29236}
+.step:nth-child(4) .sn{background:#2f8c6b}
+.step:nth-child(5) .sn{background:#3f78c9}
+.step:nth-child(6) .sn{background:#6d5bc4}
+.sn{flex:none;width:25px;height:25px;border-radius:8px;background:#d97706;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.step-main{min-width:0}
+.step-t{font-size:13.5px;font-weight:700;color:#182840;line-height:1.5}
+.step-d{font-size:12.5px;color:var(--muted);line-height:1.68;margin-top:2px}
+.table-wrap{overflow-x:auto;margin:9px 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line2)}
+th{background:#faf5eb;color:#3d4b60;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:#1e2d44;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mini{background:#fbf8f2;border:1px solid var(--line2);border-radius:12px;padding:13px 14px}
+.mini h4{margin:0 0 4px;font-size:13.5px;color:#182840}
+.mini p,.mini ul{font-size:12.5px;color:var(--muted);margin:3px 0}
+.mini ul{padding-left:18px}
+.faq{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.faq details{background:#fbf8f2;border:1px solid var(--line2);border-radius:11px;padding:0 13px}
+.faq summary{cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;color:#1d2d45;padding:11px 22px 11px 0;position:relative;line-height:1.55}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:8px;font-size:18px;font-weight:400;color:#b07a46}
+.faq details[open] summary::after{content:"−"}
+.faq details p,.faq details ul{font-size:12.8px;color:var(--muted);margin:0 0 11px;padding-top:0}
+.faq details p:first-of-type{margin-top:-2px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;background:#f3ece0;color:#77552f;margin:0 3px 3px 0;white-space:nowrap}
+.pill.red{background:#ffecee;color:#b32638}
+.pill.green{background:#e7f6ef;color:#0d7752}
+.pill.blue{background:#ebf2ff;color:#2555b5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.back-top{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--faint);margin-top:4px}
+.back-top:hover{color:var(--red)}
+.foot-note{max-width:1180px;margin:0 auto;padding:8px 22px 0;color:var(--faint);font-size:12px;text-align:center;line-height:1.8}
+.foot-note a{color:var(--faint)}
+.nosearch{display:none;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.print-only{display:none}
+@media(max-width:1040px){
+  .top-links{display:none}
+  .layout{grid-template-columns:1fr}
+  .toc{display:none}
+  .mobile-toc{display:block}
+  .hero{grid-template-columns:1fr;gap:18px;padding-top:24px}
+  .check-card{max-width:none}
+}
+@media(max-width:760px){
+  .page{padding:0 14px 44px}
+  .topbar-in{padding:8px 13px;gap:8px}
+  .brand .sep,.brand .doc{display:none}
+  .top-actions{gap:6px}
+  .tb-btn{padding:6px 9px;font-size:12px}
+  .hero{padding:20px 0 16px}
+  .stage-grid{grid-template-columns:1fr;gap:9px}
+  .stage{padding:12px 13px}
+  .doc-section{padding:19px 16px 18px;border-radius:15px;scroll-margin-top:68px}
+  .doc-section h2{font-size:19px}
+  .doc-section h3{font-size:15px}
+  .grid2,.two-col{grid-template-columns:1fr}
+  .step{padding:11px 11px}
+  .mobile-links{grid-template-columns:1fr}
+  .foot-note{padding:4px 14px 0}
+}
+@media(max-width:390px){
+  .brand{font-size:14px;gap:7px}
+  .brand img{width:26px;height:26px}
+  .ver{font-size:10px;padding:1px 6px}
+  .tb-btn{padding:5px 8px}
+  .tb-btn .txt{display:none}
+  .doc-section{padding:17px 13px 16px}
+  .hero h1{font-size:25px}
+}
+@media print{
+  @page{margin:14mm 12mm}
+  body{background:#fff;color:#111;font-size:10.5pt;line-height:1.6}
+  .topbar,.hero .check-card,.toc,.mobile-toc,.back-top,.foot-note,.tb-btn,.link-btn{display:none!important}
+  .page{max-width:none;padding:0}
+  .hero{display:block;padding:0 0 10px}
+  .hero h1{font-size:24pt}
+  .stage-grid{display:none}
+  .layout{display:block}
+  .doc-section{border:0;box-shadow:none;padding:0;margin:0 0 14pt;break-inside:auto}
+  .doc-section h2{font-size:16pt;border-bottom:1px solid #ddd;padding-bottom:4pt}
+  .doc-section h3{font-size:12pt}
+  .doc-section h2,.doc-section h3{break-after:avoid}
+  .step,.mini,.faq details,.cal,.table-wrap{break-inside:avoid}
+  .faq details{border:0;padding:0}
+  .faq details p{display:block!important}
+  a{color:#111;text-decoration:none}
+  pre{white-space:pre-wrap;word-break:break-word;border:1px solid #ddd;background:#f7f7f7;color:#111}
+  code{background:#f2f2f2;color:#111}
+  .print-only{display:block}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../" id="brandHome">
+      <img src="icon-512.png" width="30" height="30" alt="聚焦">
+      <span>聚焦</span><span class="sep">/</span><span class="doc">使用说明</span>
+      <span class="ver" id="manualVer">v13.8.3</span>
+    </a>
+    <nav class="top-links" aria-label="页面导航">
+      <a href="#before">安装前</a>
+      <a href="#install">安装</a>
+      <a href="#first-run">首次启动</a>
+      <a href="#pages">页面功能</a>
+      <a href="#data">数据与同步</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="tb-btn" id="printBtn" title="打印或另存为 PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        <span class="txt">打印 / PDF</span>
+      </button>
+      <a class="tb-btn primary" href="../" id="backHome">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span class="txt">返回看板</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <section class="hero" aria-label="使用说明导读">
+    <div class="hero-copy">
+      <div class="kicker"><i></i>聚焦 · A 股短线复盘工作台</div>
+      <h1>从安装到复盘，一页看懂</h1>
+      <p class="lead">这份说明按真实使用顺序编写：安装前准备 → Windows / 安卓安装 → 首次启动配置 → 七个页面与 K 线 → 数据备份与同步 → 常见问题。不用一次读完，按当前阶段跳转即可。</p>
+      <div class="stage-grid">
+        <a class="stage" href="#before">
+          <div class="st-h"><span class="num">1</span>安装前</div>
+          <p>确认设备、准备免费 API Key、核对安装包 SHA-256 与 SmartScreen 提示。</p>
+          <span class="go">先看准备清单 →</span>
+        </a>
+        <a class="stage" href="#install">
+          <div class="st-h"><span class="num">2</span>安装中</div>
+          <p>Windows 安装向导逐屏说明、目录选择、安卓未知来源安装、更新与卸载。</p>
+          <span class="go">跟着步骤装 →</span>
+        </a>
+        <a class="stage" href="#first-run">
+          <div class="st-h"><span class="num">3</span>安装后</div>
+          <p>填 Key、立即抓取一次、开启自动记录与补抓、手机后台放行、页面导览。</p>
+          <span class="go">5 分钟跑通 →</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="check-card" aria-label="新手进度清单">
+      <div class="check-head">
+        <div>
+          <p class="check-title">新手进度清单</p>
+          <p class="check-sub">勾选状态只保存在当前浏览器本地</p>
+        </div>
+        <span class="check-count" id="checkCount">0 / 6</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="checkBar"></i></div>
+      <ul class="checklist" id="checklist">
+        <li><input type="checkbox" id="ck1" data-ck="1"><label for="ck1">已确认系统符合要求（Windows 10/11 64 位或 Android 6.0+）</label></li>
+        <li><input type="checkbox" id="ck2" data-ck="2"><label for="ck2">已准备好扶摇 API Key（<code>sk-fuyao-…</code>）</label></li>
+        <li><input type="checkbox" id="ck3" data-ck="3"><label for="ck3">已下载安装包并在下载页核对 SHA-256</label></li>
+        <li><input type="checkbox" id="ck4" data-ck="4"><label for="ck4">已安装并打开「聚焦」首页</label></li>
+        <li><input type="checkbox" id="ck5" data-ck="5"><label for="ck5">API Key 已点「保存并校验」通过</label></li>
+        <li><input type="checkbox" id="ck6" data-ck="6"><label for="ck6">已点「立即抓取一次」并看到榜单记录</label></li>
+      </ul>
+      <div class="check-foot">
+        <span>装完回来继续勾</span>
+        <button type="button" class="link-btn" id="resetChecks">清空勾选</button>
+      </div>
+    </aside>
+  </section>
+
+  <details class="mobile-toc" id="mobileToc">
+    <summary>目录 · 快速跳转</summary>
+    <nav class="mobile-links" aria-label="目录">
+      <a href="#before">一、安装前准备</a>
+      <a href="#install">二、安装步骤</a>
+      <a href="#first-run">三、首次启动</a>
+      <a href="#pages">四、页面地图</a>
+      <a href="#kline">五、K 线与复盘长图</a>
+      <a href="#settings">六、设置面板</a>
+      <a href="#data">七、数据与同步</a>
+      <a href="#faq">八、常见问题</a>
+      <a href="#appendix">九、速查与声明</a>
+    </nav>
+  </details>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <div class="toc-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="tocSearch" type="search" placeholder="搜索说明内容…" autocomplete="off" aria-label="搜索说明内容">
+      </div>
+      <div class="toc-title">开始</div>
+      <a href="#before">安装前准备</a>
+      <a href="#install">安装步骤</a>
+      <a href="#first-run">首次启动</a>
+      <div class="toc-title">使用</div>
+      <a href="#pages">页面地图</a>
+      <a href="#kline">K 线与复盘长图</a>
+      <a href="#settings">设置面板</a>
+      <a href="#data">数据、备份与同步</a>
+      <div class="toc-title">排查</div>
+      <a href="#faq">常见问题</a>
+      <a href="#appendix">速查表与声明</a>
+      <div class="toc-empty" id="tocEmpty">没有匹配的章节，换个关键词试试。</div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="nosearch" id="noSearch">没有找到包含该关键词的章节，请换一个词，或清空搜索框查看全部。</div>
+
+      <section class="doc-section" id="before" data-title="安装前准备">
+        <div class="sec-kicker"><span></span>01 / 安装前</div>
+        <h2>安装前准备：三件事就够</h2>
+        <p class="sec-lead">「聚焦」是装在自己设备上的本地复盘工具，不需要 Node、Python 或数据库。安装前先确认下面三件事，后面会顺很多。</p>
+
+        <h3>1. 确认设备和网络</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>端</th><th>系统要求</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>Windows</td><td>Windows 10 / 11 64 位</td><td>一键安装，自带运行环境和 Node 服务；首次启动会打开本机 <code>127.0.0.1:8790</code>。</td></tr>
+              <tr><td>安卓</td><td>Android 6.0 及以上</td><td>本地独立版，自己抓取、自己保存；安装包内只保留 24h 一页。</td></tr>
+              <tr><td>手机浏览器 / 静态站</td><td>现代浏览器</td><td>访问电脑端服务时需要在「设置 → 连接与同步」填写电脑地址。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>安装包大小约 <b>33.5 MB（Windows）</b> / <b>1.8 MB（安卓）</b>，具体以<a href="https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/" target="_blank" rel="noreferrer">下载页</a>为准。</li>
+          <li>长期运行会持续积累每小时榜单、连板快照和历史分时；Windows 建议装到剩余空间充足的非系统盘（安装程序默认优先选择空间最大的非系统盘）。</li>
+          <li>抓取热榜、连板、指数与 K 线需要访问扶摇 API，请保证设备可以正常联网。</li>
+        </ul>
+
+        <h3>2. 准备扶摇 API Key（免费）</h3>
+        <ol>
+          <li>打开 <a href="https://fuyao.aicubes.cn/" target="_blank" rel="noreferrer">fuyao.aicubes.cn</a>，注册并登录。</li>
+          <li>进入控制台，复制你的 Key（通常以 <code>sk-fuyao-</code> 开头）。</li>
+          <li>安装完成后，把 Key 粘贴到 App 首页的「扶摇 API Key」卡片，或「设置 → 连接与同步 → API Key」，点<b>保存并校验</b>。</li>
+        </ol>
+        <div class="cal tip"><span class="ci">i</span><span><b>Key 只保存在本机</b>：Windows 写入安装目录的 <code>data\config.json</code>，安卓保存在 App 私有目录；页面只显示掩码，不会上传到本说明站点。不要把 <code>config.json</code> 发给别人。</span></div>
+
+        <h3>3. 下载并校验安装包</h3>
+        <ul>
+          <li>只从<a href="https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/" target="_blank" rel="noreferrer">下载页</a>或 <a href="https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases" target="_blank" rel="noreferrer">GitHub Releases</a> 下载，不要用来源不明的转存包。</li>
+          <li>下载页会显示当前版本、文件大小与完整 SHA-256，页面上可以直接选本地文件做<b>浏览器内校验</b>；也可以在 PowerShell 里核对：</li>
+        </ul>
+        <pre><code>Get-FileHash .\FuyaoHotSetupCN.exe -Algorithm SHA256
+Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
+        <div class="cal warn"><span class="ci">!</span><span><b>安装包未做商业代码签名。</b>Windows 可能弹出「已保护你的电脑 / Windows 已保护你的电脑」；点<b>更多信息</b> → <b>仍要运行</b>。只要下载来源和 SHA-256 都对得上，这属于未签名程序的正常提示。安卓首次安装需要允许来自浏览器或文件管理器的「未知来源应用」。</span></div>
+        <p class="small muted">包内是纯净副本：不含 API Key，也不含任何历史记录；安装包内所有数据文件都从空开始。</p>
+      </section>
+
+      <section class="doc-section" id="install" data-title="安装步骤">
+        <div class="sec-kicker"><span></span>02 / 安装中</div>
+        <h2>安装步骤：按屏幕提示走</h2>
+        <p class="sec-lead">安装过程中不用改系统设置。Windows 建议按下面的顺序操作；如果是在另一台设备上边装边看，直接留在本页即可。</p>
+
+        <h3 id="install-win">Windows 安装（exe）</h3>
+        <div class="steps">
+          <div class="step"><span class="sn">1</span><div class="step-main"><div class="step-t">双击安装包，处理系统提示</div><div class="step-d">双击 <code>FuyaoHotSetupCN.exe</code>。若出现「Windows 已保护你的电脑」，点「更多信息」→「仍要运行」；若弹出「用户账户控制」，选「是」。</div></div></div>
+          <div class="step"><span class="sn">2</span><div class="step-main"><div class="step-t">确认安装提示</div><div class="step-d">中文确认框会显示「即将安装「聚焦」到本机，是否继续？」，点「是」。如果看到的不是这段正常中文，说明安装包旧了或损坏了，请回下载页重新下载并核对 SHA-256。</div></div></div>
+          <div class="step"><span class="sn">3</span><div class="step-main"><div class="step-t">选择安装目录</div><div class="step-d">安装程序会弹出目录选择框：默认优先选剩余空间最大的非系统盘（例如 <code>D:\聚焦</code>），也可以自己新建或选择文件夹。不能直接选磁盘根目录。程序和数据都放在这里，<b>升级时请选原来的安装目录</b>。</div></div></div>
+          <div class="step"><span class="sn">4</span><div class="step-main"><div class="step-t">等待自动解压与写入</div><div class="step-d">黑色安装窗口会显示解压、写入注册表和创建快捷方式进度，通常几十秒。期间不要关闭窗口；安装不需要管理员权限，只写当前用户目录和 <code>HKCU</code> 注册表。</div></div></div>
+          <div class="step"><span class="sn">5</span><div class="step-main"><div class="step-t">自动启动「聚焦」</div><div class="step-d">安装完成后会自动打开桌面窗口并拉起本机服务，地址是 <code>http://127.0.0.1:8790/</code>；桌面和开始菜单会出现「聚焦」快捷方式。安装日志在 <code>%LOCALAPPDATA%\FuyaoHot\install.log</code>。</div></div></div>
+          <div class="step"><span class="sn">6</span><div class="step-main"><div class="step-t">认识托盘与关闭行为</div><div class="step-d">点窗口右上角「×」默认收进系统托盘，后台服务继续整点抓取；要彻底退出，右键托盘图标选择退出。开机自启由应用内「设置 → 运行与导入 → 开机自启」控制，安装器不会强制写入。</div></div></div>
+        </div>
+        <div class="cal ok"><span class="ci">✓</span><span><b>安装时就能看：</b>安装窗口会提示本说明的在线地址，并提示安装完成后在应用内「设置 → 关于与更新 → 使用说明」查看完整离线说明。</span></div>
+
+        <h3 id="install-apk">安卓安装（APK）</h3>
+        <ol>
+          <li>在手机浏览器打开下载页，点「下载安卓版 APK」；下载完成后点开文件。</li>
+          <li>系统提示「未知来源」时，允许当前浏览器或文件管理器安装未知应用。</li>
+          <li>点「安装」，等待完成后打开「聚焦」。首次打开允许通知（用于后台抓取提醒）即可。</li>
+          <li>安卓版是本地独立版，只保留 <b>24h 一页</b>；完整七页、历史热榜和复盘长图等请在 Windows / 电脑网页端使用。</li>
+        </ol>
+        <div class="cal tip"><span class="ci">i</span><span>安卓后台抓取受系统省电策略影响。打开 App 右下角「⋯」→「设置 → 连接与同步 → 后台运行自检」，先点<b>一键放行后台限制</b>，再点<b>立即测试一次</b>确认能跑通。</span></div>
+
+        <h3 id="update-uninstall">更新、重装与卸载</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>操作</th><th>Windows</th><th>安卓</th></tr></thead>
+            <tbody>
+              <tr><td>更新</td><td>下载新版 exe 直接运行，目录选择<b>原安装目录</b>；会保留已有 <code>data\config.json</code> 与历史记录（安装包本身不带 data）。</td><td>下载新版 APK 覆盖安装；不要先卸载，否则 App 私有数据会被清掉。</td></tr>
+              <tr><td>卸载</td><td>系统「设置 → 应用」或开始菜单卸载「聚焦」。卸载脚本会询问是否删除 <code>data\</code>：<b>直接回车默认保留数据</b>，输入 <code>YES</code> 才会删除。</td><td>长按图标或在系统设置里卸载；会同时清除 App 私有目录中的数据，重要记录请先导出或同步。</td></tr>
+              <tr><td>迁移</td><td>把整个安装目录（或只把 <code>data\</code>）复制到新位置，再运行安装包选新目录后把 <code>data\</code> 放回去即可。</td><td>用电脑端连接手机同步，或先在 App 内做云端同步。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="first-run" data-title="首次启动">
+        <div class="sec-kicker"><span></span>03 / 安装后</div>
+        <h2>首次启动：5 分钟跑通</h2>
+        <p class="sec-lead">第一次打开只需要做完这 5 步，之后它会按整点自动工作。</p>
+        <div class="steps">
+          <div class="step"><span class="sn">1</span><div class="step-main"><div class="step-t">打开首页</div><div class="step-d">Windows 安装完会自动打开；以后双击桌面「聚焦」。也可以手动在浏览器访问 <code>http://127.0.0.1:8790/</code>。安卓直接点 App 图标。</div></div></div>
+          <div class="step"><span class="sn">2</span><div class="step-main"><div class="step-t">填写并校验 API Key</div><div class="step-d">在首页「扶摇 API Key」卡片粘贴 <code>sk-fuyao-…</code>，点「保存并校验」。提示通过后，卡片会收起或显示已设置；如果没看到卡片，进入「设置 → 连接与同步 → API Key」。</div></div></div>
+          <div class="step"><span class="sn">3</span><div class="step-main"><div class="step-t">立即抓取一次</div><div class="step-d">点「立即抓取一次」，几秒后左侧记录列表和右侧「榜单明细」会出现一条当前时刻的记录，说明数据链路通了。</div></div></div>
+          <div class="step"><span class="sn">4</span><div class="step-main"><div class="step-t">确认自动记录与自动补抓</div><div class="step-d">首页操作栏的「自动记录」「自动补抓」保持开启。之后每个整点自动抓取；错过整点后，启动或恢复网络时会补抓当前可补的档位。</div></div></div>
+          <div class="step"><span class="sn">5</span><div class="step-main"><div class="step-t">安卓额外放行后台</div><div class="step-d">安卓端打开「⋯ → 设置 → 连接与同步 → 后台运行自检」：点「一键放行后台限制」，再点「立即测试一次」；Windows 端如需开机自动记录，到「设置 → 运行与导入」打开「开机自启」。</div></div></div>
+        </div>
+        <div class="cal warn"><span class="ci">!</span><span><b>刚打开没有历史记录是正常的。</b>应用只从当前整点开始抓实时榜单，关机 / 断网期间的空档无法凭空补回；可以在设置里使用「云端数据同步」补齐云端已有的历史整点快照。</span></div>
+      </section>
+
+      <section class="doc-section" id="pages" data-title="页面地图">
+        <div class="sec-kicker"><span></span>04 / 页面</div>
+        <h2>页面地图：七个页面各看什么</h2>
+        <p class="sec-lead">电脑端 / 网页端有七个页面；安卓安装包只保留 24h 一页。所有榜单行都能点开个股 K 线。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>页面</th><th>入口</th><th>能看什么 / 常用操作</th></tr></thead>
+            <tbody>
+              <tr><td>24h 记录</td><td>首页 / <code>/</code></td><td>左侧全部整点记录、筛选与管理；顶部抓取、Excel 导出、复盘长图、自动记录与补抓开关；右侧榜单明细与搜索；点击任意行看 K 线。</td></tr>
+              <tr><td>排名走势</td><td><code>/trend</code></td><td>看个股名次随时间的变化，支持前 20 / 前 30、不同档数区间；点列或点时间点回看当时榜单。</td></tr>
+              <tr><td>高频</td><td><code>/freq</code></td><td>统计一段时间内上榜次数最多的股票，单屏表格，适合快速找持续活跃的票。</td></tr>
+              <tr><td>连板</td><td><code>/lianban.html</code></td><td>连板梯队、封单金额（统一亿元）、板型、晋级率与炸板率，按交易日查看。</td></tr>
+              <tr><td>情绪</td><td><code>/limit</code></td><td>情绪温度、周期位置、炸板 / 跌停情况、题材主线；左侧历史回看按日期单列纵向排列。</td></tr>
+              <tr><td>笔记</td><td><code>/notes.html</code></td><td>本机本地笔记：新建、编辑、查看、复制全文、删除；默认「本地」模式，保存在本机，不上传。安卓 APK 不含此页入口。</td></tr>
+              <tr><td>历史热榜</td><td><code>/history.html</code></td><td>电脑端 / 网页端专属：近 1 年每日热榜 TOP30，点某一行可打开当日 K 线并定位到那一天。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>24h 首页细说</h3>
+        <ul>
+          <li><b>记录列表（左栏）：</b>顶部搜索框可按日期或时刻筛选（如 <code>11-08</code>、<code>14:00</code>）；点「管理」进入多选删除；「下次 / 已覆盖整点 / 缺档」显示运行情况，点缺档卡可看近 7 天缺口。</li>
+          <li><b>操作栏：</b>「立即抓取一次」手动抓当前时刻；「下载全部 Excel（多工作表）」导出全部记录；右侧「最近 N 天」+「导出」按天数导出；「复盘长图」生成当日收盘复盘图；「自动记录 / 自动补抓」控制无人值守。</li>
+          <li><b>榜单明细（右栏）：</b>按当前选中记录展示榜单；右上搜索框支持代码、名称、首字母；点击任意一行打开 K 线弹窗。</li>
+          <li><b>封面读数：</b>顶部「覆盖」是近 7 天整点覆盖率，缺档会体现出来；点开「设置 → 数据与备份 → 数据健康」可重新体检。</li>
+        </ul>
+
+        <h3>其他页面速览</h3>
+        <div class="grid2">
+          <div class="mini"><h4>排名走势</h4><p>观察一只票是持续走高还是偶尔冲榜。切换「前 20 / 前 30」和档数范围，点某个时间点可以回看当时的榜单，适合复盘晋级或掉队过程。</p></div>
+          <div class="mini"><h4>高频上榜</h4><p>把一段时间反复上榜的票排在一起。行高统一、单屏显示，先看频率再点开 K 线确认位置，比逐条翻记录快。</p></div>
+          <div class="mini"><h4>连板</h4><p>看连板梯队、封单金额（亿元）、板型与晋级率；同一交易日的梯队按高度排列，点击股票同样打开 K 线。</p></div>
+          <div class="mini"><h4>情绪</h4><p>把涨停、炸板、跌停、昨日表现与题材主线放在一屏，判断当天情绪温度；左侧按日期纵向回看历史档。</p></div>
+          <div class="mini"><h4>笔记</h4><p>全新安装后默认是「本地」模式：列表 0 条，点「新建」填写标题和正文（纯文本或 HTML），保存后写入本机 <code>data\notes-local.json</code>；可查看、编辑、复制全文、删除。图片上传只在连接「原子笔记 / 电脑笔记库」时出现，普通下载用户不需要。</p></div>
+          <div class="mini"><h4>历史热榜</h4><p>查近一年某一天的热榜 TOP30，点行进入当日 K 线并自动定位到那一天；安卓 APK 不含这一页。</p></div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="kline" data-title="K 线与复盘长图">
+        <div class="sec-kicker"><span></span>05 / 图表</div>
+        <h2>K 线、分时与复盘长图</h2>
+
+        <h3>打开与基本操作</h3>
+        <ul>
+          <li>在 24h 榜单、排名走势、连板 / 情绪、历史热榜中点击任意股票行，打开该股 K 线弹窗。</li>
+          <li>默认展示日 K（前复权）。右上可选时间范围（1 年 / 半年 / 3 月 / 1 月 / 全部）；电脑端默认展示最近约 4 个月，手机端约 2 个月。</li>
+          <li>电脑端：鼠标左右拖动平移、滚轮缩放；手机端：单指拖动、双指捏合缩放。</li>
+          <li>日 K 图上<b>双击</b>某根 K 线（手机端双击 / 双点）切换到当天分时；分时 0 轴是昨收，09:30 有开盘锚点。</li>
+          <li>光标移到某天或某分钟，图例和副图读数跟随显示当天数值；移出后回到定位日。<br><span class="muted small">加载失败或超时会显示原因和「重试」按钮，点重试即可；K 线由服务端带 Key 请求，前端不接触 Key。</span></li>
+        </ul>
+
+        <h3>指标与副图</h3>
+        <ul>
+          <li><b>主图均线：</b>默认 MA 5 / 10 / 20 / 30，最多可开 6 条；量均默认 5 / 10。</li>
+          <li><b>副图指标：</b>MACD（12/26/9）、KDJ（9/3/3）、RSI（6/12/24）、BOLL（20/2）。</li>
+          <li>副图最多同时开 2 条，开第 3 条会自动关掉最早那条；指标参数修改即生效，配置保存在本机浏览器本地，换股 / 换页 / 重启保留。</li>
+          <li>分时可开 MACD 与昨日成交对比副图，状态单独保存。</li>
+          <li>指标用全量数据计算后只绘制可视区间，向左拖动不会出现预热空白；涨跌停价按代码前缀（10% / 20% / 30%，ST 5%）和前一日收盘计算。</li>
+        </ul>
+
+        <h3>每日收盘复盘长图</h3>
+        <ol>
+          <li>在 24h 首页点「复盘长图」，自动汇总当日六个情绪指标、连板梯队、热榜 Top10、较前日变化与主线题材。</li>
+          <li>弹窗内可预览；点「保存 PNG」导出横向紧凑版长图（约 1920×1410，适合发群或存档），点「重新生成」刷新。</li>
+          <li>配色跟随当前页面明暗主题：浅色主题导出浅底卡片，深色主题导出深底卡片。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section" id="settings" data-title="设置面板">
+        <div class="sec-kicker"><span></span>06 / 设置</div>
+        <h2>设置面板：五类开关</h2>
+        <p class="sec-lead">首页右上角齿轮，或手机右下角「⋯ → 设置」打开。设置面板在电脑端是双栏浮窗，手机端是顶部横向分类 + 单列卡片；左上角搜索框可搜设置项。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>分类</th><th>里面有什么</th><th>什么时候用</th></tr></thead>
+            <tbody>
+              <tr><td>连接与同步</td><td>API Key、电脑地址、安装包地址、保存连接设置、后台运行自检（安卓）、云端数据同步、与电脑同步、USB 数据线、重启服务</td><td>首次填 Key；手机连电脑或浏览器访问电脑服务；安卓后台抓取放行；多端互传记录。</td></tr>
+              <tr><td>外观</td><td>背景与壁纸（默认 / 纯色 / 渐变 / 壁纸 + 遮罩浓度）、字体与区块设置、区块大小</td><td>换成自己喜欢的背景；电脑端可拖右下角手柄调整区块宽高，双击手柄复位单块，或在「区块大小」里一键重置。</td></tr>
+              <tr><td>运行与导入</td><td>服务状态、开机自启、通达信 vipdoc 分时导入、CSV 分时导入</td><td>查看服务是否在跑；Windows 设置开机自启；从本地历史数据补充分时。</td></tr>
+              <tr><td>数据与备份</td><td>保留天数（备份保留 / 分时保存，可自定义不设上限）、立即归档、存储占用、数据健康、立即备份 / 恢复预览</td><td>管理磁盘占用；体检数据完整性；换机或误删前做备份与恢复。</td></tr>
+              <tr><td>关于与更新</td><td>使用说明（本页）、检查新版本、关于「聚焦」</td><td>随时回看这份说明；检查更新；确认版本和免责声明。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>几个容易忽略的实用点</h4>
+        <ul>
+          <li><b>背景与壁纸：</b>「默认」是暖橙渐变；「纯色 / 渐变」可选色并调遮罩浓度；「壁纸」支持上传自己图片（自动压缩，仅保存在本机）。</li>
+          <li><b>区块大小（桌面端）：</b>鼠标移到可见区块右下角出现手柄，拖右缘改宽、拖下缘改高、拖右下角同时改；双击手柄恢复单块默认。手机端自动保持堆叠布局，不显示手柄。</li>
+          <li><b>重启服务：</b>在设置里改了后台运行参数或更新文件需要重载时使用；不要直接结束系统进程。点「重启服务」后等页面自动轮询恢复。</li>
+          <li><b>历史分时导入：</b>「通达信分时导入」填通达信 <code>vipdoc</code> 目录；「CSV 分时导入」支持中文 / 英文表头（代码 / 日期 / 时间 / 开 / 高 / 低 / 收 / 量 / 额）、UTF-8 / UTF-16 / GBK 编码，可选成交量单位「股 / 手」与是否覆盖已有。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="data" data-title="数据、备份与同步">
+        <div class="sec-kicker"><span></span>07 / 数据</div>
+        <h2>数据、备份与多端同步</h2>
+
+        <h3>数据存在哪里</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>内容</th><th>Windows（安装目录下）</th><th>安卓</th></tr></thead>
+            <tbody>
+              <tr><td>热榜记录</td><td><code>data\records\*.json</code>，文件名即记录 ID（如 <code>2026-12-13_11-00.json</code>）</td><td>App 私有目录（随系统备份策略；卸载即清空）</td></tr>
+              <tr><td>连板快照</td><td><code>data\limit\*.json</code> 与 <code>data\limit-hourly\*.json.gz</code>（与整点记录同 ID 的时点快照）</td><td>本地缓存最新涨停池快照</td></tr>
+              <tr><td>笔记</td><td>本机笔记目录（由 <code>/api/notes/*</code> 读写）</td><td>App 私有目录</td></tr>
+              <tr><td>配置 / Key</td><td><code>data\config.json</code>（<b>包含 API Key，不要外传</b>）</td><td>App 私有配置</td></tr>
+              <tr><td>备份</td><td><code>data\backups\</code>（保留天数可自定义）</td><td>可在 App 内触发云端同步</td></tr>
+              <tr><td>安装日志</td><td><code>%LOCALAPPDATA%\FuyaoHot\install.log</code></td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cal warn"><span class="ci">!</span><span>没有数据库，所有记录就是这些 JSON / gzip 文件。备份或迁移时复制整个 <code>data\</code> 最稳妥；把 <code>config.json</code> 发给别人等于泄露 API Key。</span></div>
+
+        <h3>备份与恢复</h3>
+        <ol>
+          <li>打开「设置 → 数据与备份 → 备份与恢复」，点<b>立即备份</b>，会生成一份当前数据快照。</li>
+          <li>恢复前先点某份备份的<b>恢复</b>，弹窗会先预览即将覆盖哪些文件；确认后系统自动生成「恢复前快照」，再把备份合并覆盖回来。</li>
+          <li>备份里没有的现有新增文件不会被删除，避免误删近期记录。</li>
+          <li>「保留天数」可填任意正整数，不设上限；备份超过天数会在下次备份时自动清理，分时超过保存天数自动归档。</li>
+        </ol>
+        <p class="small muted">默认分时保留近 60 个交易日为 1 分钟原始日文件，更早的按股票合并成按月 <code>.json.gz</code>（仍保留 1 分钟精度）；看分时时会自动回查归档。可在「数据与备份 → 保留天数 / 立即归档」调整并查看占用。</p>
+
+        <h3>手机 ↔ 电脑同步</h3>
+        <ul>
+          <li><b>方式一（推荐）：云端数据同步。</b>在手机和电脑的「设置 → 连接与同步 → 云端数据同步」点「立即同步」，把本机数据同步到云端并与另一端对齐；只补缺失，不覆盖已有记录。</li>
+          <li><b>方式二：同 Wi-Fi 互传。</b>电脑端服务和手机在同一局域网时，在手机设置点「与电脑同步」，填写电脑地址（<code>http://电脑IP:8790</code>）；只合并双方缺失的记录。</li>
+          <li><b>方式三：USB 数据线。</b>连接手机后，在电脑设置里点「检测 USB」，或点「一键配置 adb 转发」；需要本机有 adb 环境，按界面提示操作。</li>
+          <li><b>手机浏览器 / 静态站访问电脑服务：</b>在「设置 → 连接与同步 → 电脑地址」填电脑服务地址后保存；手机 App 本地独立版不需要填电脑地址。</li>
+        </ul>
+        <div class="cal tip"><span class="ci">i</span><span><b>关于历史空档：</b>本机只抓实时榜单，关机、断网期间的空档不会自动补。云端同步可以拉取云端已有的整点记录与连板时点快照；仍缺失的档位会如实显示为缺档，不会编造。</span></div>
+      </section>
+
+      <section class="doc-section" id="faq" data-title="常见问题">
+        <div class="sec-kicker"><span></span>08 / 排查</div>
+        <h2>常见问题 FAQ</h2>
+        <div class="faq">
+          <details open>
+            <summary>Windows 提示「已保护你的电脑」或「未知发布者」，能装吗？</summary>
+            <p>能。安装包没有购买商业代码签名证书，Windows SmartScreen 会对所有未签名 exe 给出提示。点「更多信息」→「仍要运行」即可。安装前请确认文件来自下载页 / GitHub Releases，并核对 SHA-256 与下载页一致。</p>
+          </details>
+          <details>
+            <summary>双击 exe 后弹出的确认框是乱码 / 不认识的字？</summary>
+            <p>正常应显示「即将安装「聚焦」到本机，是否继续？」。如果看到「锟斤拷」等乱码，说明你手里是旧包或下载损坏：删除旧文件，回下载页重新下载当前版本，并核对 SHA-256。13.8.2 及以后已修复该问题。</p>
+          </details>
+          <details>
+            <summary>安装完后打开是空白 / 一直显示正在加载？</summary>
+            <p>先等 5~10 秒，首次启动需要拉起本机 Node 服务。若仍空白：<br>1) 确认能打开 <code>http://127.0.0.1:8790/api/health</code>（应返回 <code>ok</code>）；<br>2) 右键托盘图标退出后，重新双击桌面「聚焦」；<br>3) 打开 <code>%LOCALAPPDATA%\FuyaoHot\install.log</code> 查看安装是否完整；<br>4) 确认 8790 端口没有被其他程序占用。</p>
+          </details>
+          <details>
+            <summary>首页没有历史数据 / 只有一两条记录？</summary>
+            <p>全新安装时数据目录是空的，应用只从当前整点开始抓取，所以刚装好只有当前及之后的记录。点「立即抓取一次」先确认链路；之后让它保持运行，每个整点会自动新增一条。也可以到「设置 → 连接与同步 → 云端数据同步」补齐云端已有历史。</p>
+          </details>
+          <details>
+            <summary>API Key 校验失败怎么办？</summary>
+            <p>确认复制的是扶摇控制台完整 Key（常见前缀 <code>sk-fuyao-</code>），前后没有多余空格；确认设备可以访问外网；必要时重新登录 <a href="https://fuyao.aicubes.cn/" target="_blank" rel="noreferrer">fuyao.aicubes.cn</a> 重新生成 / 复制 Key。Key 只保存在本机 <code>data\config.json</code>，不会因为重启丢失。</p>
+          </details>
+          <details>
+            <summary>自动记录没有整点抓，或者缺档了？</summary>
+            <p>先确认首页「自动记录」开关是开的；Windows 端看托盘是否还在、电脑是否睡眠 / 关机（关机期间接口不提供历史实时榜，无法补回）；安卓端到「设置 → 连接与同步 → 后台运行自检」执行「一键放行后台限制」并「立即测试一次」。若只是漏了当前整点，点「立即抓取一次」即可。</p>
+          </details>
+          <details>
+            <summary>手机和电脑怎么同步？会覆盖我已有的数据吗？</summary>
+            <p>优先用「设置 → 连接与同步 → 云端数据同步 → 立即同步」；同 Wi-Fi 或 USB 也可点「与电脑同步」。同步只补双方缺失的记录，不覆盖已有数据；同一小时已有有效记录会跳过，不会重复占空间。</p>
+          </details>
+          <details>
+            <summary>K 线打不开 / 显示加载中很久？</summary>
+            <p>K 线由电脑服务带 Key 请求外部行情源，可能受网络影响超时（12 秒）。弹窗内会显示原因和「重试」按钮，点重试即可；若所有股票都失败，先检查 API Key 和电脑服务状态，再看设置里的「数据健康」。</p>
+          </details>
+          <details>
+            <summary>笔记页打开是空列表，还显示「本地」和「诊断」未连接，正常吗？</summary>
+            <p>正常。别人全新下载安装后没有本机的「原子笔记」服务或电脑笔记库，笔记页会自动使用<b>本地模式</b>：左上显示「0 条」和「本地」，左边空状态是「暂无笔记」，右边提示「选一条笔记查看正文」。点「新建」写标题和正文，保存后存在本机 <code>data\notes-local.json</code>，支持编辑、复制全文和删除；这个模式没有插图上传按钮，也不会上传云端。「诊断」显示原子笔记未连接是预期的，不用处理。</p>
+          </details>
+          <details>
+            <summary>为什么手机 App 只有 24h 一页？</summary>
+            <p>安卓本地独立版为了包体和手机性能只保留 24h 一页（13.7.20 起）。需要排名、高频、连板、情绪、历史等完整七页，请用 Windows 桌面版或电脑浏览器打开 <code>http://127.0.0.1:8790/</code>。</p>
+          </details>
+          <details>
+            <summary>怎么换背景、字体或调整区块大小？</summary>
+            <p>打开「设置 → 外观」：背景与壁纸支持默认、纯色、渐变和上传壁纸；区块大小在电脑端可用鼠标拖右下角手柄，或进「区块大小」列表统一复位。手机端自动保持响应式布局，不启用手柄。</p>
+          </details>
+          <details>
+            <summary>卸载后数据还在吗？</summary>
+            <p>Windows 卸载默认保留安装目录下的 <code>data\</code>，只有卸载时输入 <code>YES</code> 才会一起删除；安卓卸载 App 会清空私有数据。卸载前建议先在「数据与备份」里做一次备份，或把 Windows 的 <code>data\</code> 整个复制出来。</p>
+          </details>
+          <details>
+            <summary>数据安全吗？这份工具能给投资建议吗？</summary>
+            <p>所有记录、笔记、配置都默认存本机；只有你主动点云端同步时才会上传同步数据。本工具仅供学习研究，所有榜单、情绪和 K 线数据仅为客观记录，不构成任何投资建议；据此操作风险自负。</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="doc-section" id="appendix" data-title="速查表与声明">
+        <div class="sec-kicker"><span></span>09 / 速查</div>
+        <h2>速查表与声明</h2>
+        <div class="two-col">
+          <div class="mini">
+            <h4>常用地址 / 路径</h4>
+            <ul>
+              <li>本机服务：<code>http://127.0.0.1:8790/</code></li>
+              <li>健康检查：<code>/api/health</code> → <code>ok</code></li>
+              <li>Windows 数据：<code>&lt;安装目录&gt;\data\</code></li>
+              <li>Windows 安装日志：<code>%LOCALAPPDATA%\FuyaoHot\install.log</code></li>
+              <li>下载页：<code>dzm520.github.io/ths-fupangongju-fuyao-24h/download/</code></li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h4>日常节奏</h4>
+            <ul>
+              <li><b>盘前：</b>确认托盘 / App 在运行，自动记录和自动补抓已开</li>
+              <li><b>盘中：</b>每个整点自动落盘，随时点记录看榜单明细</li>
+              <li><b>收盘：</b>看连板、情绪页，生成当日复盘长图并保存</li>
+              <li><b>盘后：</b>写笔记，必要时备份或与手机同步</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cal ok"><span class="ci">✓</span><span>建议现在做：回到上面<a href="#before">「安装前准备」</a>，把清单逐项勾选；全部打勾后，这份工具就已经配置完成，可以开始每天的复盘了。</span></div>
+        <p class="small muted">版本与更新说明以 <code>version.js</code> 为唯一来源；本说明随安装包一起分发，也可在下载页与 GitHub Pages 在线查看。若说明与软件界面文字略有差异，以当前设备实际界面为准。</p>
+        <div class="cal warn"><span class="ci">!</span><span><b>免责声明：</b>「聚焦」是本地数据记录与复盘辅助工具，展示的榜单、连板、情绪和 K 线数据来自公开数据接口，可能存在延迟、缺失或口径差异；仅供学习研究，不构成任何证券投资建议。市场有风险，决策需独立判断。</span></div>
+      </section>
+
+      <p class="foot-note">聚焦 · 使用说明 <span id="footVer">v13.8.3</span> · 数据默认只保存在本机 · <a href="../" id="footHome">返回看板</a></p>
+    </main>
+  </div>
+</div>
+
+<script src="version.js"></script>
+<script>
+(function () {
+  var V = window.FuyaoVersion || {};
+  if (V.version) {
+    var verEl = document.getElementById('manualVer');
+    var footEl = document.getElementById('footVer');
+    if (verEl) verEl.textContent = 'v' + V.version;
+    if (footEl) footEl.textContent = 'v' + V.version;
+  }
+
+  /* 返回看板 / 返回首页：兼容本机 8790、GitHub Pages /manual/ 与安卓 file:// assets */
+  function fixHomeLinks() {
+    var back = document.getElementById('backHome');
+    var brand = document.getElementById('brandHome');
+    var foot = document.getElementById('footHome');
+    var href = '/';
+    try {
+      if (location.protocol === 'file:') {
+        href = 'dashboard.html';
+      } else if (/\/manual\/(index\.html)?$/.test(location.pathname) || /\/manual\/$/.test(location.pathname)) {
+        href = '../';
+      } else if (/\/manual\.html$/.test(location.pathname)) {
+        href = '/';
+      } else {
+        href = '../';
+      }
+    } catch (e) { href = '/'; }
+    if (back) back.setAttribute('href', href);
+    if (brand) brand.setAttribute('href', href);
+    if (foot) foot.setAttribute('href', href);
+    if (location.protocol === 'file:') {
+      if (back) back.lastChild.textContent = ' 返回看板';
+    }
+  }
+  fixHomeLinks();
+
+  /* 新手进度清单：localStorage 本地持久化 */
+  var CK_KEY = 'fuyao_manual_checklist_v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input[data-ck]'));
+  var countEl = document.getElementById('checkCount');
+  var barEl = document.getElementById('checkBar');
+  function readChecks() {
+    try {
+      var raw = localStorage.getItem(CK_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (e) { return {}; }
+  }
+  function writeChecks(obj) {
+    try { localStorage.setItem(CK_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+  function renderChecks() {
+    var done = 0;
+    boxes.forEach(function (b) { if (b.checked) done++; });
+    if (countEl) countEl.textContent = done + ' / ' + boxes.length;
+    if (barEl) barEl.style.width = (boxes.length ? Math.round(done * 100 / boxes.length) : 0) + '%';
+  }
+  var saved = readChecks();
+  boxes.forEach(function (b) {
+    var k = b.getAttribute('data-ck');
+    b.checked = !!saved[k];
+    b.addEventListener('change', function () {
+      var obj = readChecks();
+      if (b.checked) obj[k] = 1; else delete obj[k];
+      writeChecks(obj);
+      renderChecks();
+    });
+  });
+  renderChecks();
+  var resetBtn = document.getElementById('resetChecks');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    writeChecks({});
+    renderChecks();
+  });
+
+  /* 打印：自动展开 FAQ 的 details，打印后恢复 */
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#faq details'), function (d) {
+      if (!d.open) { d.open = true; openedForPrint.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (d) { d.open = false; });
+    openedForPrint = [];
+  });
+
+  /* 目录搜索：过滤章节 + 目录项 */
+  var search = document.getElementById('tocSearch');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.doc-section'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var tocEmpty = document.getElementById('tocEmpty');
+  var noSearch = document.getElementById('noSearch');
+  function applySearch() {
+    var q = search ? search.value.trim().toLowerCase() : '';
+    var visible = 0;
+    sections.forEach(function (sec) {
+      var hit = !q || sec.textContent.toLowerCase().indexOf(q) >= 0 || (sec.getAttribute('data-title') || '').toLowerCase().indexOf(q) >= 0;
+      sec.classList.toggle('is-hidden', !hit);
+      if (hit) visible++;
+    });
+    tocLinks.forEach(function (a) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      var target = id ? document.getElementById(id) : null;
+      a.classList.toggle('hide', !!(q && target && target.classList.contains('is-hidden')));
+    });
+    if (tocEmpty) tocEmpty.style.display = (q && !visible) ? 'block' : 'none';
+    if (noSearch) noSearch.style.display = (q && !visible) ? 'block' : 'none';
+  }
+  if (search) search.addEventListener('input', applySearch);
+
+  /* 移动端目录点击后收起 */
+  var mToc = document.getElementById('mobileToc');
+  if (mToc) {
+    Array.prototype.forEach.call(mToc.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { mToc.open = false; });
+    });
+  }
+
+  /* 目录高亮：滚动到当前章节时点亮左侧目录 */
+  if ('IntersectionObserver' in window) {
+    var map = {};
+    tocLinks.forEach(function (a) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      if (id && map[id] == null) map[id] = [];
+      if (id) map[id].push(a);
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var list = map[en.target.id];
+        if (!list) return;
+        tocLinks.forEach(function (a) { a.classList.remove('active'); });
+        list.forEach(function (a) { a.classList.add('active'); });
+      });
+    }, { rootMargin: '-20% 0px -68% 0px', threshold: 0 });
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+})();
+</script>
+</body>
+</html>

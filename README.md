@@ -4,6 +4,7 @@
   <p>整点抓取同花顺热榜与东财连板，本机落盘，四端同源。</p>
   <p>
     <a href="https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/"><img alt="下载页" src="https://img.shields.io/badge/下载页-GitHub%20Pages-e8384f?style=flat-square"></a>
+    <a href="https://dzm520.github.io/ths-fupangongju-fuyao-24h/manual/"><img alt="使用说明" src="https://img.shields.io/badge/使用说明-看这一份-e99043?style=flat-square"></a>
     <a href="https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/DZM520/ths-fupangongju-fuyao-24h?style=flat-square&label=最新版本"></a>
     <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%2F%2011%2064位-0078d4?style=flat-square">
     <img alt="Android" src="https://img.shields.io/badge/Android-6.0%2B-3ddc84?style=flat-square">
@@ -28,6 +29,7 @@
 | 安卓 | [FuyaoHotLocal.apk](https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk) | Android 6.0 及以上 | 本地独立版：自己抓、自己存、自己定时（只保留 24h 一页） |
 
 - **下载页**：<https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/> —— 显示最新版本号、安装包大小、更新说明和 SHA-256，支持在浏览器里校验本地安装包。
+- **使用说明**：<https://dzm520.github.io/ths-fupangongju-fuyao-24h/manual/> —— 安装前准备、Windows / 安卓安装步骤、首次配置、七个页面与 K 线、数据备份同步和常见问题；安装后也可在应用内「设置 → 关于与更新 → 使用说明」离线查看。
 - **全部版本**：<https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases>
 - 安装包未签名：Windows 若提示「已保护你的电脑」，点「更多信息」→「仍要运行」；安卓允许「未知来源」安装即可。
 - 包内为纯净副本，不含 API Key 与历史记录。
@@ -51,7 +53,7 @@
 | 连板 | `/lianban.html` | 连板梯队、封单、板型、晋级率 |
 | 情绪 | `/limit` | 情绪温度、周期定位、炸板/跌停、题材主线 |
 | 历史 | `/history.html` | 近 1 年每日热榜 TOP30，点行看当日 K 线 |
-| 笔记 | `/notes.html` | 本地笔记列表、读取、编辑、图片 |
+| 笔记 | `/notes.html` | 本地笔记：新建、查看、编辑、复制全文、删除（全新安装默认本地模式，存本机 `data\notes-local.json`，不含图片上传） |
 
 其他能力：
 

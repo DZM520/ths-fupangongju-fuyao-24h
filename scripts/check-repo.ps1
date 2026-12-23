@@ -45,7 +45,7 @@ if ($hits.Count) {
 }
 
 Section '5. 关键前端文件齐全'
-$required = @('unified.css', 'version.js', 'shared-nav.js', 'spa-nav.js', 'native.js', 'shared-sync.js', 'block-drag.js', 'theme-bg.js', 'shared-theme-ui.js', 'freq-seq.js', 'dashboard.html', 'trend.html', 'freq.html', 'lianban.html', 'limit.html', 'notes.html', 'history.html')
+$required = @('unified.css', 'version.js', 'shared-nav.js', 'spa-nav.js', 'native.js', 'shared-sync.js', 'block-drag.js', 'theme-bg.js', 'shared-theme-ui.js', 'freq-seq.js', 'dashboard.html', 'manual.html', 'trend.html', 'freq.html', 'lianban.html', 'limit.html', 'notes.html', 'history.html')
 $missing = @($required | Where-Object { -not (Test-Path -LiteralPath (Join-Path "$P\public" $_)) })
 if ($missing.Count) { Fail ('缺少：' + ($missing -join ', ')) } else { Pass ("关键文件齐全：" + $required.Count + " 个") }
 
@@ -368,6 +368,44 @@ foreach ($psRel24 in @('dist-exe\install.ps1', 'dist-exe\uninstall.ps1')) {
 }
 if ($bad24.Count) { $bad24 | ForEach-Object { Fail $_ } } else {
     Pass 'Windows 安装包文本编码正确：setup.sed/install.cmd 为 GBK 中文可读，install.ps1/uninstall.ps1 带 UTF-8 BOM'
+}
+
+Section '25. 使用说明单源三入口（下载页 / README / App 设置 + Pages）'
+$bad25 = @()
+$manualPath = "$P\public\manual.html"
+if (-not (Test-Path -LiteralPath $manualPath)) {
+    $bad25 += '缺少 public\manual.html'
+} else {
+    $mh = Get-Content -LiteralPath $manualPath -Raw -Encoding UTF8
+    foreach ($id in @('before', 'install', 'first-run', 'pages', 'kline', 'settings', 'data', 'faq', 'appendix')) {
+        if ($mh -notmatch ('id="' + [regex]::Escape($id) + '"')) { $bad25 += ('manual.html 缺少章节 #' + $id) }
+    }
+    if ($mh -notmatch 'src="version\.js"') { $bad25 += 'manual.html 未引用 version.js' }
+    if ($mh -notmatch 'notes-local\.json') { $bad25 += 'manual.html 未写清全新安装笔记页本地模式（notes-local.json）' }
+    if ($mh -match '笔记页[^<]{0,40}可插入图片') { $bad25 += 'manual.html 仍在描述本地笔记可插图' }
+}
+$dl25 = Get-Content -LiteralPath "$P\public\download.html" -Raw -Encoding UTF8
+if ($dl25 -notmatch 'href="\.\./manual/"') { $bad25 += '下载页缺少 ../manual/ 使用说明入口' }
+$dash25 = Get-Content -LiteralPath "$P\public\dashboard.html" -Raw -Encoding UTF8
+if ($dash25 -notmatch '使用说明' -or $dash25 -notmatch "location\.href='manual\.html'") { $bad25 += 'dashboard.html 设置缺少使用说明入口' }
+$shs25 = Get-Content -LiteralPath "$P\public\shared-settings.js" -Raw -Encoding UTF8
+if ($shs25 -notmatch '使用说明' -or $shs25 -notmatch 'manual\.html') { $bad25 += 'shared-settings.js 设置缺少使用说明入口' }
+$rd25 = Get-Content -LiteralPath "$P\README.md" -Raw -Encoding UTF8
+if ($rd25 -notmatch '/manual/') { $bad25 += 'README 缺少使用说明链接' }
+$srv25 = Get-Content -LiteralPath "$P\server.js" -Raw -Encoding UTF8
+if ($srv25 -notmatch "rel === 'manual'") { $bad25 += 'server.js 缺少 /manual/ 路由' }
+$dm25 = "$P\docs\manual\index.html"
+if (-not (Test-Path -LiteralPath $dm25)) {
+    $bad25 += '缺少 docs\manual\index.html（先跑 build-pages.py）'
+} elseif ((Get-FileHash -LiteralPath $manualPath -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $dm25 -Algorithm SHA256).Hash) {
+    $bad25 += 'docs\manual\index.html 与 public\manual.html 不一致（先跑 build-pages.py）'
+}
+$dd25 = "$P\docs\download\index.html"
+if (-not (Test-Path -LiteralPath $dd25) -or (Get-Content -LiteralPath $dd25 -Raw -Encoding UTF8) -notmatch 'href="\.\./manual/"') {
+    $bad25 += 'docs\download\index.html 缺少 ../manual/ 入口（先跑 build-pages.py）'
+}
+if ($bad25.Count) { $bad25 | ForEach-Object { Fail $_ } } else {
+    Pass '使用说明单源：public/manual.html → docs/manual/，下载页 / README / App 设置入口齐全，笔记说明与全新安装一致'
 }
 
 Write-Output ""
