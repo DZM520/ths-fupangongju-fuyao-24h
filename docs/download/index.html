@@ -55,11 +55,11 @@ footer a{color:var(--faint)}
 <body>
 <div class="wrap">
   <div class="hero">
-    <img src="./icon-512.png?v=13.8.2" alt="应用图标">
+    <img src="./icon-512.png" alt="应用图标">
     <div>
       <h1>聚焦</h1>
-      <p class="sub">电脑 · 安卓 两端 · 网盘分发</p>
-      <p class="updated">更新于 <b id="updatedAt">2026-12-13</b></p>
+      <p class="sub">电脑 · 安卓 两端 · GitHub 云端直链</p>
+      <p class="updated">更新于 <b id="updatedAt">2026-12-23</b></p>
     </div>
   </div>
 
@@ -69,10 +69,10 @@ footer a{color:var(--faint)}
       <span class="badge">安卓推荐</span>
       <h2><span class="ico"><svg width="17" height="17" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true"><path d="M420.55,301.93a24,24,0,1,1,24-24,24,24,0,0,1-24,24m-265.1,0a24,24,0,1,1,24-24,24,24,0,0,1-24,24m273.7-144.48,47.94-83a10,10,0,1,0-17.27-10h0l-48.54,84.07a301.25,301.25,0,0,0-246.56,0L116.18,64.35a10,10,0,1,0-17.27,10.06l47.94,83C64.53,202.22,8.24,285.55,0,384H576c-8.24-98.45-64.54-181.78-146.85-226.55"/></svg></span> 安卓版（APK）</h2>
       <p class="desc">装到手机每小时自动抓取记录，电脑关机也照常跑</p>
-      <span class="dl" id="apkBtn" style="cursor:default">联系发布者获取安装包（网盘分发）</span>
+      <a class="dl" id="apkBtn" href="https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk" rel="noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>下载安卓版 APK</a>
       <div class="meta">
         <span>版本 <b class="ver">v13.8.2</b></span>
-        <span>大小 <b id="apkSize">约 1.6 MB</b></span>
+        <span>大小 <b id="apkSize">约 1.8 MB</b></span>
         <span>适用 <b>Android 6.0 及以上</b></span>
       </div>
       <div class="sha">
@@ -86,7 +86,7 @@ footer a{color:var(--faint)}
       <span class="badge">电脑推荐</span>
       <h2><span class="ico"><svg width="17" height="17" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V32L203.8 65.7z"/></svg></span> 电脑版（Windows exe）</h2>
       <p class="desc">一键安装，自带运行环境，无需 Node / Python / 数据库</p>
-      <span class="dl alt" id="dlBtn" style="cursor:default">联系发布者获取安装包（网盘分发）</span>
+      <a class="dl alt" id="dlBtn" href="https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe" rel="noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>下载 Windows 安装包</a>
       <div class="meta">
         <span>版本 <b class="ver">v13.8.2</b></span>
         <span>大小 <b id="exeSize">约 33.5 MB</b></span>
@@ -117,13 +117,13 @@ footer a{color:var(--faint)}
   <div class="card">
     <h2 class="sec"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M12 11.5V16"/></svg></span> 安装说明</h2>
     <ul class="flat">
-      <li>安装包改为网盘分发，请联系发布者获取；下载后可用下方 SHA-256 本地校验。</li>
+      <li>安装包托管在 GitHub Releases（公开云端直链），点上方按钮下载最新版；下载后可用下方 SHA-256 本地校验。</li>
       <li>安装包未签名：Windows 提示「已保护你的电脑」→ 点「更多信息」→「仍要运行」。</li>
       <li>包内为纯净副本：不含 API Key 与历史记录，数据只存本机；仅供学习研究，不构成投资建议。</li>
     </ul>
   </div>
 
-  <footer>同花顺热榜 · 24h 无人值守记录 · 网盘分发<br><a href="./">返回看板</a></footer>
+  <footer>同花顺热榜 · 24h 无人值守记录 · GitHub Releases 云端下载<br><a href="https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases" target="_blank" rel="noreferrer">全部版本</a> · <a href="../">返回看板</a></footer>
 </div>
 <script>
 (function () {
@@ -139,6 +139,9 @@ footer a{color:var(--faint)}
     var ac = document.getElementById('apkShaCode'), ec = document.getElementById('exeShaCode');
     if (ac && V.apkSha) { ac.textContent = V.apkSha; ac.title = V.apkSha; }
     if (ec && V.exeSha) { ec.textContent = V.exeSha; ec.title = V.exeSha; }
+    var ab = document.getElementById('apkBtn'), eb = document.getElementById('dlBtn');
+    if (ab && V.apk) ab.href = V.apk;
+    if (eb && V.exe) eb.href = V.exe;
   }
 
   /* 下载后本地校验：拿文件自己算 SHA-256 和清单比，全程不联网。
@@ -181,7 +184,7 @@ footer a{color:var(--faint)}
     }
   }
   var s = document.createElement('script');
-  s.src = '/version.js?t=' + Date.now();
+  s.src = './version.js?t=' + Date.now();
   s.onload = setVersion;
   document.body.appendChild(s);
   // 按设备把对应安装卡提到最前并高亮
@@ -194,7 +197,7 @@ footer a{color:var(--faint)}
 })();
 </script>
 <script>/* verAutoPatch: 版本号统一读 version.js，避免写死后长期停留在旧版号 */
-(function(){try{fetch('/version.js?nc='+Date.now()).then(function(r){return r.text()}).then(function(t){
+(function(){try{fetch('./version.js?nc='+Date.now()).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/version\s*:\s*['"]([0-9.]+)['"]/); if(!m)return;
 document.querySelectorAll('.ver').forEach(function(e){e.textContent='v'+m[1]});
 }).catch(function(){})}catch(e){}})();
