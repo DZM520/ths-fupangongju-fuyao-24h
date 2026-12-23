@@ -4,9 +4,9 @@ window.FuyaoVersion = {
   apk: 'https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   date: '2026-12-23',
-  notes: '手机版设置面板适配：窄屏改为顶部横向分类导航 + 单列全宽内容，五类设置全部保留，不再左右挤压；桌面端修复浅色渐变主题右侧滚动条黑线，并恢复 GitHub Release 云端直链下载。',
+  notes: '手机版设置面板适配：窄屏改为顶部横向分类导航 + 单列全宽内容，五类设置全部保留，不再左右挤压；桌面端修复浅色渐变主题右侧滚动条黑线，并恢复 GitHub Release 云端直链下载；修复 Windows 安装包安装确认弹窗中文乱码。',
   apkSha: 'ede13c5f34405da1ba32d83b3c9fe3a2de5fad810ba4dbdb5cb6f4326fd39b5a',
-  exeSha: '96796ad2e64bbf094f714a3b3a3bb5e9670b4e7c184ad68dec27d85a37dddb54',
+  exeSha: '4c1ccc8ff4a390cde98037feefcff7d57c7642a5782d947a1faf15010ae0e1cf',
   apkSize: '1.8 MB',
   exeSize: '33.5 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
