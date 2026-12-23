@@ -410,5 +410,17 @@ if ($bad25.Count) { $bad25 | ForEach-Object { Fail $_ } } else {
 }
 
 Write-Output ""
+Section '26. 笔记页字号缩放不撑外框（12-23 错位修复起）'
+$notesChk = Get-Content -LiteralPath "$P\public\notes.html" -Raw
+$bad26 = @()
+if ($ucss -notmatch 'html\[data-fn-page="notes"\] body\{[^}]*zoom:1 !important') { $bad26 += 'unified.css 笔记页 body 未把字号缩放归零（body zoom 会撑大外框导致整页错位）' }
+if ($ucss -notmatch 'html\[data-fn-page="notes"\] \.list-panel > \*,\s*html\[data-fn-page="notes"\] \.doc-panel > \.content\{zoom:var\(--font-scale,1\);?\}') { $bad26 += 'unified.css 笔记页面板内容未单独跟随 --font-scale 缩放' }
+if ($notesChk -notmatch '\.panel-head\{[^}]*flex-wrap:wrap') { $bad26 += 'notes.html 列表头部未允许换行（本地/离线标签会压住新建按钮）' }
+if ($notesChk -notmatch '\.ph-actions\{[^}]*justify-content:flex-end') { $bad26 += 'notes.html 头部按钮区未右对齐，换行后会贴左' }
+if ($bad26.Count) { $bad26 | ForEach-Object { Fail $_ } } else {
+    Pass '笔记页字号缩放只作用于面板内部，外框/导航固定；头部标签与按钮自动换行不重叠'
+}
+
+Write-Output ""
 Write-Output ("check-repo：通过 $script:pass 项，失败 $script:fail 项")
 if ($script:fail -gt 0) { exit 1 } else { exit 0 }

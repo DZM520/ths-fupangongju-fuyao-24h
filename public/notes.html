@@ -76,8 +76,8 @@ body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:
   html.notes-light .btn.primary:hover{background:#d24f0a}
 
   /* 左栏：列表头部 / 搜索 / 一屏滚动列表 */
-  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 8px;flex:0 0 auto}
-  .ph-title{display:flex;align-items:center;gap:7px;min-width:0}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;row-gap:8px;padding:12px 14px 8px;flex:0 0 auto}
+  .ph-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;flex:0 0 auto}
   .ph-title b{font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:.2px}
   .cnt{font-size:11px;color:var(--notes-dim,#5c6f86);background:var(--notes-input,rgba(22,32,46,.045));
     padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--notes-line,rgba(22,32,46,.08))}
@@ -85,7 +85,7 @@ body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:
     background:rgba(255,154,94,.16);color:#c2410c;border:1px solid rgba(255,154,94,.35)}
   .mode-chip.local{background:rgba(120,140,170,.14);color:#4a5f78;border-color:rgba(120,140,170,.3)}
   html:not(.notes-light) .mode-chip.local{background:rgba(140,160,190,.16);color:#b6c6dc;border-color:rgba(140,160,190,.3)}
-  .ph-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .ph-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 auto}
   .panel-search{padding:0 12px 8px;flex:0 0 auto}
   .search{display:flex;align-items:center;gap:6px;background:var(--notes-input,rgba(22,32,46,.045));
     border:1px solid var(--notes-line,rgba(22,32,46,.1));border-radius:10px;padding:0 10px;height:36px;width:100%;min-width:0}

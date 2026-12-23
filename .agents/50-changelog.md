@@ -51,6 +51,20 @@
 
 ---
 
+## 2026-12-23 · 笔记页字号缩放错位与本地标签重叠修复（不改版本号）
+
+- 改动：`public\unified.css`
+- 改动：`public\notes.html`
+- 改动：`public\pages\*.js`
+- 改动：`scripts\check-repo.ps1`
+- 改动：`docs\unified.css`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：本机 8790 安装版 CDP：1440×900 四档字号 .layout 恒为 [55.5,90.3,1320,795.8]、doc 1440×900、无横向溢出；本地标签与新建按钮重叠面积 0；390×844/360×740 四档无横向溢出且重叠 0；真实点击 18px 与 SPA 切笔记页布局稳定；check-all.ps1 退出 0（check-repo 29/29、check-docs 6/6）。
+- 备注：按用户要求本轮不改版本号，不重打 APK/EXE；docs/unified.css 与安装版 public 已同步；写进 pitfalls #122。
+
+---
+
 ## 2026-12-23 · 使用说明补充 PC 版与手机端差异（不升版本）
 
 - 改动：`public\manual.html`

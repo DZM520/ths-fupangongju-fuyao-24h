@@ -52,6 +52,12 @@ td, th { padding: var(--fn-td-pad) !important; }
   .wrap, .shell { margin-left: var(--fn-x) !important; margin-right: var(--fn-x) !important; width: auto !important; max-width: none !important; align-self: stretch !important; }
 }
 html { overflow-y: scroll !important; }
+/* 桌面端：滚动交给 body。html 根背景在渐变/壁纸模式下是深色兜底色，留在 html 上会被透明滚动条轨道垫成右侧黑条；
+   body 自己承载壁纸背景，滚动条轨道透明处直接透出渐变/壁纸，无黑边、无错位。 */
+@media (min-width: 769px) {
+  html { height: 100% !important; overflow: hidden !important; }
+  html body { height: 100vh !important; min-height: 0 !important; overflow-y: auto; overflow-x: hidden !important; scrollbar-gutter: stable; }
+}
 
 /* ---- 情绪页左栏 = 24h 左栏同参数 ---- */
 #histDrawer {
@@ -82,9 +88,6 @@ body.hist-left .shell { padding-left: calc(var(--fn-left-w) + var(--fn-gap)) !im
 /* ---- 主区首块顶 = 90：由 shared-nav unifyLayout 运行时对齐（避免 margin 折叠） ---- */
 body.hist-left .shell { padding-top: 6px !important; }
 
-/* ---- 笔记搜索框：placeholder 不截断 ---- */
-#noteSearch { min-width: 220px !important; width: 100% !important; }
-
 /* ---- 去掉一切换页过渡动画：直接换内容，不做缩放/淡入 ---- */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 .panel, .card, .kcard, .wrap, .shell { animation: none !important; transition: none !important; }
@@ -96,10 +99,8 @@ body{padding:8px 14px 18px !important;}
 html:not([data-fn-page="dashboard"]) .wrap{padding-top:6px !important;}
 #histDrawer{left:56px !important;top:84px !important;width:250px !important;}html[data-fn-page="trend"] .wrap > .panel:first-child{margin-top:0 !important;}
 
-html[data-fn-page="notes"] .wrap{padding-left:0 !important;padding-right:0 !important;}
 html[data-fn-page="limit"] .shell{gap:14px !important;}html[data-fn-page="trend"] .wrap{margin-top:-8px !important;}
 html[data-fn-page="lianban"] .shell{padding-top:6px !important;}
-html[data-fn-page="notes"] .wrap{padding:6px 0 0 !important;}
 /* 情绪页主区首块 = 24h 操作栏同参数：56px 高、90 顶、14 间距 */
 html[data-fn-page="limit"] .shell{gap:14px !important;column-gap:14px !important;padding-top:6px !important;}
 html[data-fn-page="limit"] header{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;gap:10px !important;height:56px !important;box-sizing:border-box !important;padding:0 14px !important;margin:0 0 14px !important;background:rgba(255,255,255,.62) !important;border:1px solid rgba(128,128,128,.14) !important;border-radius:14px !important;color:#1c2b41 !important;}
@@ -107,22 +108,17 @@ html[data-fn-page="limit"] header h1{font-size:16px !important;margin:0 !importa
 html[data-fn-page="limit"] header .row{margin:0 !important;gap:8px !important;flex-wrap:nowrap !important;}
 html[data-fn-page="limit"] header .ghost{color:#1c2b41 !important;background:rgba(255,255,255,.5) !important;border:1px solid rgba(28,43,65,.22) !important;}
 html[data-fn-page="limit"] header .stamp-note, html[data-fn-page="limit"] header .hist-now{color:#5d6f8c !important;}
-html[data-fn-page="limit"] header .hist-badge{color:#8a4b2d !important;}html[data-fn-page="freq"] .wrap{display:block !important;}
+html[data-fn-page="limit"] header .hist-badge{color:#8a4b2d !important;}html[data-fn-page="freq"] .wrap{display:flex !important;flex-direction:column !important;flex:1 1 auto !important;min-height:0 !important;}
 html[data-fn-page="freq"] .panel{margin-left:0 !important;margin-right:0 !important;width:auto !important;max-width:none !important;}
-html[data-fn-page="notes"] body{overflow:visible !important;}
-html[data-fn-page="notes"] body{margin:0 !important;}
-html[data-fn-page="notes"] .wrap{padding:6px 42px 0 !important;margin:0 !important;max-width:none !important;width:auto !important;}
-html[data-fn-page="notes"] .wrap > div{margin-left:0 !important;margin-right:0 !important;}
 /* ===== 背景与配色：底色由各页主题脚本按用户选择（fuyao_dash_theme）控制，禁止在此写死 !important ===== */
 body.on-light .wall-area{border-color:rgba(0,0,0,.16);background:rgba(0,0,0,.02);}
 body.on-light .wall-area.has{background:rgba(255,154,94,.08);}
-html[data-fn-page="limit"], html[data-fn-page="notes"], html[data-fn-page="heat"], html[data-fn-page="ai"]{
+html[data-fn-page="limit"], html[data-fn-page="heat"], html[data-fn-page="ai"]{
   --bg1:#fdf2ec;--bg2:#fbe7dd;--bg3:#f9dfd3;--card:rgba(255,255,255,.78);--line:rgba(23,42,64,.09);
   --text:#22303f;--dim:#6d7c8c;--faint:#93a1b0;--accent:#ff7a3d;--up:#ff5252;--down:#00b36b;--warn:#c98600;
   --shadow:0 6px 24px rgba(120,80,60,.08);--notes-dim:#6d7c8c;
 }
 html[data-fn-page="limit"] .panel, html[data-fn-page="limit"] .card, html[data-fn-page="limit"] .kgrid, html[data-fn-page="limit"] .mkt,
-html[data-fn-page="notes"] .panel, html[data-fn-page="notes"] .card, html[data-fn-page="notes"] .note-item, html[data-fn-page="notes"] .doc-body,
 html[data-fn-page="heat"] .panel, html[data-fn-page="heat"] .card, html[data-fn-page="ai"] .panel, html[data-fn-page="ai"] .card{
   background:rgba(255,255,255,.78) !important;border-color:rgba(23,42,64,.09) !important;color:#22303f !important;
 }
@@ -131,7 +127,6 @@ html[data-fn-page="limit"] #histDrawer{background:rgba(255,255,255,.78) !importa
 html[data-fn-page="limit"] #histDrawer *{color:#22303f !important;}
 html[data-fn-page="limit"] #histDrawer .wk, html[data-fn-page="limit"] #histDrawer .cnt, html[data-fn-page="limit"] #histDrawer .drawer-sub{color:#6d7c8c !important;}
 html[data-fn-page="limit"] #histDrawer .tree-day-head:hover{background:rgba(23,42,64,.06) !important;}html[data-fn-page="limit"] .shell{grid-template-columns:250px minmax(0,1fr) !important;}
-html[data-fn-page="notes"] .wrap{overflow:visible !important;height:auto !important;}
 ::-webkit-scrollbar{width:9px !important;height:9px !important;}
 /* ===== 全站几何唯一控制源：导航条 / 内容容器 / 情绪左栏 同一条 1320 中轴 ===== */
 .wrap,.shell{width:min(1320px, 100%) !important;max-width:1320px !important;box-sizing:border-box !important;margin-left:auto !important;margin-right:auto !important;}
@@ -145,14 +140,30 @@ html[data-fn-page="limit"] .shell > header,
 html[data-fn-page="limit"] .shell > .panel{margin-left:0 !important;margin-right:0 !important;width:auto !important;max-width:none !important;}
 /* 排名：容器顶 = 24h 的 84，首块顶 90 */
 html[data-fn-page="trend"] .wrap{margin-top:0 !important;}
-/* 笔记：容器吃 1320 中轴，与导航条同左缘 */
-html[data-fn-page="notes"] .wrap{display:block !important;max-width:1320px !important;margin:0 auto !important;padding:6px 0 0 !important;}
-html[data-fn-page="notes"] .wrap > .layout{width:auto !important;max-width:none !important;margin:0 !important;}/* flex 列容器里 auto 外边距会取消拉伸，容器必须显式给宽，才能与导航条同宽同左缘 */
-html[data-fn-page="freq"] .wrap,
-html[data-fn-page="notes"] .wrap{
+/* 高频页必须撑满剩余高度：否则列表按内容撑开、底部被 body 裁掉，鼠标滚轮/拖动都滚不动 */
+html[data-fn-page="freq"] .wrap{
   width:min(1320px, 100%) !important;max-width:1320px !important;
-  margin-left:auto !important;margin-right:auto !important;align-self:center !important;flex:0 0 auto !important;
+  margin-left:auto !important;margin-right:auto !important;align-self:center !important;
+  flex:1 1 auto !important;min-height:0 !important;
 }
+/* ===== 笔记页（13.8.1 整页重做）：页面锁死一屏高，列表/正文各自内部滚动，不再拉成长列 ===== */
+html[data-fn-page="notes"]{height:100%;overflow:hidden !important;}
+html[data-fn-page="notes"] body{
+  height:100vh !important;min-height:0 !important;overflow:hidden !important;margin:0 !important;
+  padding:8px 14px 14px !important;display:flex !important;flex-direction:column !important;
+  zoom:1 !important; /* 字号缩放只作用于面板内容；body zoom 会把 1320 网格和 100vh 一起放大，导致整页错位/超出视口 */
+}
+html[data-fn-page="notes"] .list-panel > *,
+html[data-fn-page="notes"] .doc-panel > .content{zoom:var(--font-scale,1);}
+html[data-fn-page="notes"] .wrap{
+  width:min(1320px, 100%) !important;max-width:1320px !important;margin:0 auto !important;padding:6px 0 0 !important;
+  flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;
+  overflow:hidden !important;align-self:center !important;
+}
+html[data-fn-page="notes"] .wrap > .layout{width:100% !important;max-width:none !important;margin:0 !important;flex:1 1 auto !important;min-height:0 !important;height:auto !important;overflow:hidden !important;}
+html[data-fn-page="notes"] .layout > .panel{margin-bottom:0 !important;min-width:0 !important;min-height:0 !important;}
+html[data-fn-page="notes"] #noteSearch{min-width:0 !important;width:100% !important;}
+html[data-fn-page="notes"] .note-list{overflow-y:auto !important;flex:1 1 auto !important;min-height:0 !important;}
 /* ===== 常驻式 SPA：页面被父文档用 iframe 常驻时，自身导航条只留占位 ===== */
 html[data-fn-embed="1"] #fnBar{visibility:hidden !important;pointer-events:none !important;}
 html[data-fn-embed="1"] body{padding-top:8px !important;}
@@ -203,8 +214,14 @@ html[data-fn-embed="1"] body{padding-top:8px !important;}
   table{min-width:0 !important;width:100% !important;}
   th,td{padding:var(--fn-td-pad) !important;font-size:var(--fn-fs-table) !important;}
 
-  /* 笔记页：不再吃 1320 中轴 */
-  html[data-fn-page="notes"] .wrap{padding:6px 8px 0 !important;max-width:100% !important;}
+  /* 笔记页：窄屏回到整页滚动：列表限高 42vh、正文整宽 */
+  html[data-fn-page="notes"]{height:auto !important;overflow-y:auto !important;}
+  html[data-fn-page="notes"] body{height:auto !important;min-height:100vh !important;overflow:visible !important;display:block !important;padding:6px 8px 14px !important;}
+  html[data-fn-page="notes"] .wrap{display:block !important;overflow:visible !important;height:auto !important;flex:0 0 auto !important;max-width:100% !important;padding:6px 0 0 !important;}
+  html[data-fn-page="notes"] .wrap > .layout{display:block !important;height:auto !important;overflow:visible !important;}
+  html[data-fn-page="notes"] .layout > .panel{overflow:visible !important;margin-bottom:10px !important;}
+  html[data-fn-page="notes"] .note-list{max-height:42vh !important;overflow-y:auto !important;}
+  html[data-fn-page="notes"] .doc-scroll{overflow:visible !important;}
 
   /* 行容器在窄屏必须允许换行：桌面是 nowrap，右侧分段控件会被挤成几像素宽，
      里面的按钮整排溢出到屏幕外（实测 #srcSeg 只剩 8px、按钮右缘跑到 426）。 */
