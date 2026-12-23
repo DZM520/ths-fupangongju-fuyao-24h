@@ -377,10 +377,11 @@ if (-not (Test-Path -LiteralPath $manualPath)) {
     $bad25 += '缺少 public\manual.html'
 } else {
     $mh = Get-Content -LiteralPath $manualPath -Raw -Encoding UTF8
-    foreach ($id in @('before', 'install', 'first-run', 'pages', 'kline', 'settings', 'data', 'faq', 'appendix')) {
+    foreach ($id in @('before', 'install', 'first-run', 'pages', 'platforms', 'kline', 'settings', 'data', 'faq', 'appendix')) {
         if ($mh -notmatch ('id="' + [regex]::Escape($id) + '"')) { $bad25 += ('manual.html 缺少章节 #' + $id) }
     }
     if ($mh -notmatch 'src="version\.js"') { $bad25 += 'manual.html 未引用 version.js' }
+    if ($mh -notmatch 'PC 版和手机端有什么不同' -or $mh -notmatch '完整七页' -or $mh -notmatch '导航只有 24h 首页') { $bad25 += 'manual.html 缺少 PC 版与手机端差异说明' }
     if ($mh -notmatch 'notes-local\.json') { $bad25 += 'manual.html 未写清全新安装笔记页本地模式（notes-local.json）' }
     if ($mh -match '笔记页[^<]{0,40}可插入图片') { $bad25 += 'manual.html 仍在描述本地笔记可插图' }
 }
@@ -405,7 +406,7 @@ if (-not (Test-Path -LiteralPath $dd25) -or (Get-Content -LiteralPath $dd25 -Raw
     $bad25 += 'docs\download\index.html 缺少 ../manual/ 入口（先跑 build-pages.py）'
 }
 if ($bad25.Count) { $bad25 | ForEach-Object { Fail $_ } } else {
-    Pass '使用说明单源：public/manual.html → docs/manual/，下载页 / README / App 设置入口齐全，笔记说明与全新安装一致'
+    Pass '使用说明单源：public/manual.html → docs/manual/，下载页 / README / App 设置入口齐全，PC/手机端差异与笔记说明准确'
 }
 
 Write-Output ""

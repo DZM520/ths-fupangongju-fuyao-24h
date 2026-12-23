@@ -300,11 +300,12 @@ td:first-child{font-weight:600;color:#1e2d44;white-space:nowrap}
       <a href="#install">二、安装步骤</a>
       <a href="#first-run">三、首次启动</a>
       <a href="#pages">四、页面地图</a>
-      <a href="#kline">五、K 线与复盘长图</a>
-      <a href="#settings">六、设置面板</a>
-      <a href="#data">七、数据与同步</a>
-      <a href="#faq">八、常见问题</a>
-      <a href="#appendix">九、速查与声明</a>
+      <a href="#platforms">五、PC 版与手机端区别</a>
+      <a href="#kline">六、K 线与复盘长图</a>
+      <a href="#settings">七、设置面板</a>
+      <a href="#data">八、数据与同步</a>
+      <a href="#faq">九、常见问题</a>
+      <a href="#appendix">十、速查与声明</a>
     </nav>
   </details>
 
@@ -320,6 +321,7 @@ td:first-child{font-weight:600;color:#1e2d44;white-space:nowrap}
       <a href="#first-run">首次启动</a>
       <div class="toc-title">使用</div>
       <a href="#pages">页面地图</a>
+      <a href="#platforms">PC 版与手机端区别</a>
       <a href="#kline">K 线与复盘长图</a>
       <a href="#settings">设置面板</a>
       <a href="#data">数据、备份与同步</a>
@@ -463,8 +465,28 @@ Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
         </div>
       </section>
 
+      <section class="doc-section" id="platforms" data-title="PC 版与手机端区别">
+        <div class="sec-kicker"><span></span>05 / 平台</div>
+        <h2>PC 版和手机端有什么不同</h2>
+        <p class="sec-lead">先说结论：<b>电脑端功能最全，安卓 App 是随身携带的 24h 本地版</b>；手机浏览器连接电脑服务时，看到的是电脑端的七页内容，但电脑必须开着。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>对比项</th><th>PC 版（Windows 安装版 / 电脑浏览器）</th><th>安卓 App（本地独立版）</th></tr></thead>
+            <tbody>
+              <tr><td>可用页面</td><td>完整七页：24h、排名、高频、连板、情绪、笔记、历史</td><td>导航只有 24h 首页；排名、高频、连板、情绪、笔记、历史没有入口</td></tr>
+              <tr><td>数据与抓取</td><td>电脑上的本机 Node 服务整点抓取，存在安装目录 <code>data\</code></td><td>App 自己抓取，存在手机 App 私有目录；和电脑是两份独立数据，不会自动出现到另一边</td></tr>
+              <tr><td>后台运行</td><td>窗口关闭后收进系统托盘继续抓，可在设置里开开机自启；首页有「自动记录」开关</td><td>由系统定时任务抓取，需要在「设置 → 连接与同步 → 后台运行自检」放行后台限制；首页不显示「自动记录」开关</td></tr>
+              <tr><td>操作方式</td><td>鼠标拖动、滚轮缩放 K 线，双击日 K 看分时；可拖区块右下角手柄调整宽高；设置面板是双栏浮窗</td><td>单指拖动、双指缩放 K 线，双击日 K 看分时；没有区块拖拽手柄；设置面板是顶部分类 + 单列卡片，菜单在右下角「⋯」</td></tr>
+              <tr><td>电脑端专属</td><td>历史热榜、笔记页、排名 / 高频 / 连板 / 情绪页、通达信 / CSV 分时导入、数据备份与恢复、数据健康与保留策略、区块大小拖拽</td><td>只围绕 24h 记录、榜单明细、K 线 / 分时、云端同步和设置，不包含上面这些电脑端页面和工具</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cal tip"><span class="ci">i</span><span><b>手机浏览器连接电脑服务：</b>用手机浏览器打开 <code>http://电脑IP:8790/</code> 时，用的是电脑端页面，七个页面都能访问，窄屏会自动变成单列布局；它依赖电脑开机并运行「聚焦」，不是离线版。只想在手机上随身看 24h 和 K 线，装安卓 App 即可。</span></div>
+        <div class="cal ok"><span class="ci">✓</span><span><b>两端相同的核心功能：</b>24h 整点记录、榜单明细、K 线弹窗、主题设置和云端数据同步都可用。两端数据互相独立，用「云端数据同步」或同 Wi-Fi / USB 同步补齐缺失记录，不会覆盖已有数据。</span></div>
+      </section>
+
       <section class="doc-section" id="kline" data-title="K 线与复盘长图">
-        <div class="sec-kicker"><span></span>05 / 图表</div>
+        <div class="sec-kicker"><span></span>06 / 图表</div>
         <h2>K 线、分时与复盘长图</h2>
 
         <h3>打开与基本操作</h3>
@@ -494,7 +516,7 @@ Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
       </section>
 
       <section class="doc-section" id="settings" data-title="设置面板">
-        <div class="sec-kicker"><span></span>06 / 设置</div>
+        <div class="sec-kicker"><span></span>07 / 设置</div>
         <h2>设置面板：五类开关</h2>
         <p class="sec-lead">首页右上角齿轮，或手机右下角「⋯ → 设置」打开。设置面板在电脑端是双栏浮窗，手机端是顶部横向分类 + 单列卡片；左上角搜索框可搜设置项。</p>
         <div class="table-wrap">
@@ -519,7 +541,7 @@ Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
       </section>
 
       <section class="doc-section" id="data" data-title="数据、备份与同步">
-        <div class="sec-kicker"><span></span>07 / 数据</div>
+        <div class="sec-kicker"><span></span>08 / 数据</div>
         <h2>数据、备份与多端同步</h2>
 
         <h3>数据存在哪里</h3>
@@ -558,7 +580,7 @@ Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
       </section>
 
       <section class="doc-section" id="faq" data-title="常见问题">
-        <div class="sec-kicker"><span></span>08 / 排查</div>
+        <div class="sec-kicker"><span></span>09 / 排查</div>
         <h2>常见问题 FAQ</h2>
         <div class="faq">
           <details open>
@@ -617,7 +639,7 @@ Get-FileHash .\FuyaoHotLocal.apk -Algorithm SHA256</code></pre>
       </section>
 
       <section class="doc-section" id="appendix" data-title="速查表与声明">
-        <div class="sec-kicker"><span></span>09 / 速查</div>
+        <div class="sec-kicker"><span></span>10 / 速查</div>
         <h2>速查表与声明</h2>
         <div class="two-col">
           <div class="mini">
