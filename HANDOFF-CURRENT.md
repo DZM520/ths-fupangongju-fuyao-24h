@@ -13,7 +13,7 @@
   - 安装中：`dist-exe\install.cmd`（GBK）控制台打印使用说明在线地址与安装后离线入口；`dist-exe\setup.sed` IExpress 确认框保持 GBK 正确文案（见 #120）。
   - 安装后：`public\dashboard.html` 与 `public\shared-settings.js` 的「关于与更新」新增「使用说明」行，按钮 `location.href='manual.html'`，离线读安装目录内副本；`server.js` 新增 `/manual`、`/manual/` → `manual.html` 路由；`public\pages\*.js` 已用 `node _build-pages.js` 重生成。
   - 校正笔记页（普通用户全新安装的真实行为）：笔记页先尝试原子笔记（9200–9700）/电脑笔记库，普通用户没有这些环境时自动落到**本地模式**——列表 0 条 +「本地」标签 +「暂无笔记」，右侧「选一条笔记查看正文」；点「新建」是标题 + 多行 textarea（支持纯文本或 HTML），保存到 `data\notes-local.json`，支持查看/编辑/复制全文/删除，**没有图片上传按钮**；「诊断」显示原子笔记未连接属正常。`manual.html`/`README.md` 已按此描述，不再写「可插入图片」。
-  - 本轮补充：`docs\manual\index.html` 与源同哈希（`build-pages.py` 重新生成）；`scripts\check-repo.ps1` 第 25 节加入 `platforms` 章节和 PC/手机端差异内容校验；本机安装版 `E:\AppStoreDownload\聚焦\public\manual.html` 已由 `scripts\sync-app.ps1 -Restart` 同步；**按用户要求本次不升版本号、不重打 APK/EXE、不重传 Release**（当前 13.8.3 安装包内嵌的离线说明仍是 9 章旧版，下次出包自动带入本页）。
+  - 本轮补充：`docs\manual\index.html` 与源同哈希（`build-pages.py` 重新生成）；`scripts\check-repo.ps1` 第 25 节加入 `platforms` 章节和 PC/手机端差异内容校验；本机安装版 `E:\\AppStoreDownload\\聚焦\\public\\manual.html` 已由 `scripts\\sync-app.ps1 -Restart` 同步；线上 Pages `/manual/` 已更新（commit `cbd84633`，返回 200 且含 `#platforms`）；**按用户要求本次不升版本号、不重打 APK/EXE、不重传 Release**（当前 13.8.3 安装包内嵌的离线说明仍是 9 章旧版，下次出包自动带入本页）。
   - 实测（本机 8790 安装版 + headless Edge CDP）：
     - 1440×900：`scrollWidth=1440` 无横向溢出；10 章节 id 齐全（含 `#platforms`）；版本 `v13.8.3`；左侧 TOC 显示、移动目录隐藏；桌面/手机目录均有 `#platforms` 入口；返回链接 `../`。
     - 390×844 / 360×740：`scrollWidth == innerWidth`（390 / 360）无文档级横向溢出；`#platforms` 对比表 3 列在 `.table-wrap` 内横向滑动（506 / 332、302）；手机目录显示，章节内容完整。

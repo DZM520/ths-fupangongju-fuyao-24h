@@ -57,7 +57,7 @@
 - 改动：`docs\manual\index.html`
 - 改动：`scripts\check-repo.ps1`
 - 改动：`HANDOFF-CURRENT.md`
-- 验证：CDP 1440/390/360 实测 10 章节、无文档横向溢出、对比表 5 行；check-repo 25 节含 #platforms 校验；本机 8790 与安装目录 manual.html 同哈希；线上 Pages 待推送后复查
+- 验证：CDP 1440/390/360 实测 10 章节、无文档横向溢出、对比表 5 行；check-repo 25 节含 #platforms 校验；本机 8790 与安装目录 manual.html 同哈希；线上 Pages 已更新并复查（commit cbd84633，/manual/ 返回 200 且含 #platforms）
 
 ---
 
