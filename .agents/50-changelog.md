@@ -51,6 +51,27 @@
 
 ---
 
+## 2026-12-24 · v13.8.6 · 手机高频自定义工具条 + 系统公告弹窗样式 + 更新日志
+
+- 改动：`public\dashboard.html`
+- 改动：`public\mobile-freq.js`
+- 改动：`public\shared-notice.js`
+- 改动：`scripts\test-notice.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`public\download.html`
+- 改动：`scripts\publish.ps1`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`docs\download\index.html`
+- 改动：`docs\download\version.js`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：node --check 通过；无头 Edge 经本机 8790 实测 390×844/360×800/320×720 高频页无横向溢出（docSw=视口宽、mfPageSw=374/344/304），自定义区间 12-02~12-04 返回 63 只/74 档、重置回 34 只/24 档，前1名排序/次数、显示 5 只/全部 34、搜索「平潭」展开 34 并高亮定位、浅色/深色 FuyaoBg 实时切换均通过；scripts\\test-notice.js 78 项断言全过（1440×900 / 390×844 / 360×740 / 320×568，boxBg rgb(26,31,39)）；APK 13.8.6 aapt versionCode=130806，assets 含 mobile-freq.js/shared-notice.js 且无旧页（sha256 a386e13c…）；EXE FuyaoHotSetup-v1386-shell.exe 35,319,808 B（sha256 c21336e8…）；Release v13.8.6 两资产 uploaded 且正文含 notes+changes；主仓 Pages version.js 与固定组织 version.js 均返回 13.8.6；check-all.ps1 退出 0
+- 备注：无 adb/模拟器，未做 Android 真机 WebView 渲染验收；更新日志入口=下载页「更新日志」卡片 + GitHub Release 正文（version.js changes 单一来源），旧版本记录见 GitHub Releases。
+
+---
+
 ## 2026-12-24 · v13.8.5 · 安卓 24h 连板/概念修复 + 手机高频页 + 功能键区整理
 
 - 改动：`android\src\com\fuyao\hotreco\LimitLite.java`

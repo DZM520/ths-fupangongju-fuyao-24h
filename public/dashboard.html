@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="热榜">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png?v=13.8.5">
+<link rel="icon" href="/icon-192.png?v=13.8.6">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -917,14 +917,46 @@ body.mf-open #mfPage{display:block}
 .mf-controls{padding:8px 10px;margin-bottom:8px}
 .mf-controls .mf-row{display:flex;align-items:center;gap:6px;width:100%}
 .mf-controls .mf-row+.mf-row{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.mf-controls .mf-src-row{gap:8px}
 #mfPage .seg{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
 #mfPage .seg button{border:none;background:transparent;color:var(--dim);padding:5px 8px;font-size:11.5px;font-weight:600;border-radius:6px;line-height:1.3;min-height:26px}
 #mfPage .seg button.on{background:linear-gradient(135deg,#ff9a5e,#e8590c);color:#04121f}
-#mfPage .mf-range{margin-left:auto}
+#mfPage .mf-range{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;margin-left:0;padding:2px;gap:2px}
+#mfPage .mf-range button{padding:5px 0;text-align:center;white-space:nowrap;font-size:11.5px}
+.mf-note{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mf-meta{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mf-sortbtn{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:600;line-height:1.3;min-height:24px}
+.mf-sortbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--accent);border-radius:7px;padding:0 8px;font-family:inherit;font-size:10.5px;font-weight:600;line-height:1;height:26px;cursor:pointer;white-space:nowrap}
+.mf-custom{display:none;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.mf-custom.open{display:block}
+.mf-custom+.mf-row{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.mf-custom-fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
+.mf-dt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mf-dt span{font-size:10px;color:var(--dim);line-height:1.2;padding-left:2px}
+.mf-dt input{width:100%;min-width:0;height:34px;padding:0 7px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:11.5px;font-weight:600;outline:none;color-scheme:dark}
+.mf-dt input:focus{border-color:rgba(255,154,94,.6)}
+.mf-dt-sep{padding-bottom:10px;font-size:11px;color:var(--dim)}
+.mf-custom-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.mf-custom-actions .ghost{height:30px;padding:0 13px;border-radius:8px;font-size:11.5px;font-weight:600}
+.mf-custom-actions .mf-apply{background:rgba(255,154,94,.14);border-color:rgba(255,154,94,.42);color:var(--accent)}
+.mf-custom .mf-dt input.invalid{border-color:rgba(255,82,82,.75)}
+.mf-search-row{gap:6px}
+.mf-search{flex:1 1 auto;min-width:0;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:12px;outline:none;color-scheme:dark}
+.mf-search::placeholder{color:var(--dim)}
+.mf-search:focus{border-color:rgba(255,154,94,.55)}
+.mf-search-row .ghost{flex:0 0 auto;height:34px;padding:0 12px;border-radius:9px;font-size:12px;font-weight:600}
+.mf-rank-row{flex-wrap:wrap;gap:5px 6px;row-gap:6px}
+.mf-rank-row .mf-sortbtn{height:26px}
+.mf-show-group{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto}
+.mf-board-title{font-size:12px;font-weight:700;color:var(--text);letter-spacing:.2px;white-space:nowrap}
+.mf-num{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--dim);white-space:nowrap}
+.mf-num input{width:38px;height:26px;padding:0 2px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:11.5px;font-weight:600;text-align:center;outline:none;appearance:textfield;-moz-appearance:textfield;color-scheme:dark}
+.mf-num input::-webkit-inner-spin-button,.mf-num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mf-num input:focus{border-color:rgba(255,154,94,.55)}
+.mf-allbtn{height:26px;padding:0 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mf-allbtn:hover{border-color:rgba(255,154,94,.45);color:var(--accent)}
 .mf-list{display:block;min-height:120px}
 .mf-item{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:4px;align-items:center;padding:7px 9px 6px;margin-bottom:6px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.028);content-visibility:auto;contain-intrinsic-size:76px}
+.mf-item.focused{border-color:rgba(255,154,94,.65);box-shadow:0 0 0 1px rgba(255,154,94,.22)}
 .mf-ix{grid-row:1;font-size:11px;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
 .mf-main{grid-row:1;min-width:0;display:flex;align-items:center;gap:5px}
 .mf-name{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px dashed rgba(255,154,94,.42);cursor:pointer;max-width:9em}
@@ -958,7 +990,22 @@ body.on-light .mf-delta.up{color:#d93025}
 body.on-light .mf-delta.down{color:#0b8043}
 body.on-light .mf-stats .em b{color:#0277bd}
 body.on-light .mf-sortbtn{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.14);color:#c2410c}
+body.on-light .mf-search,body.on-light .mf-dt input,body.on-light .mf-num input,body.on-light .mf-allbtn{background:rgba(255,255,255,.86);border-color:rgba(0,0,0,.14);color:#16202e;color-scheme:light}
+body.on-light .mf-custom-actions .mf-apply{background:rgba(194,65,12,.08);border-color:rgba(194,65,12,.32);color:#c2410c}
+body.on-light .mf-item.focused{border-color:rgba(194,65,12,.55);box-shadow:0 0 0 1px rgba(194,65,12,.18)}
 body.on-light .mf-sk i{background:rgba(0,0,0,.07)}
+@media(max-width:360px){
+  .mf-controls{padding:7px 8px}
+  #mfPage .mf-range button{font-size:10.5px;padding:5px 0}
+  .mf-rank-row{gap:4px 4px}
+  .mf-num{font-size:10.5px;gap:2px}
+  .mf-num input{width:33px}
+  .mf-show-group{gap:4px}
+  .mf-sortbtn{padding:0 6px}
+  .mf-allbtn{padding:0 7px;font-size:10.5px}
+  .mf-custom-fields{gap:4px}
+  .mf-dt input{padding:0 5px;font-size:10.5px}
+}
 @media(max-width:640px){
   .exp-controls{display:flex;align-items:center;justify-content:flex-start;gap:4px;row-gap:6px;flex-wrap:wrap;min-width:0;width:100%}
   .exp-controls>.exp-days,.exp-controls>.exp-switches,.exp-controls>.cover-inline,.exp-controls>#mfBtn,.exp-controls>#fnSetBtn{flex:0 0 auto}
@@ -1460,16 +1507,46 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
   <header class="mf-head">
     <button type="button" class="ghost" id="mfBack" aria-label="返回 24h">‹ 24h</button>
     <div class="mf-headtitle"><b>高频上榜</b><span id="mfMeta">统计中…</span></div>
-    <button type="button" class="ghost" id="mfRefresh">刷新</button>
   </header>
   <div class="panel mf-controls">
-    <div class="mf-row">
+    <div class="mf-row mf-src-row">
       <div class="seg" id="mfSrcSeg"><button type="button" data-src="ths">同花顺</button><button type="button" data-src="em">东财</button></div>
-      <div class="seg mf-range" id="mfRangeSeg"><button type="button" data-hours="24">近1天</button><button type="button" data-hours="72">近3天</button><button type="button" data-hours="168">近7天</button></div>
+      <span class="mf-note" id="mfNote">上榜=进前20名 · 前10名次数另计</span>
     </div>
-    <div class="mf-row">
-      <span class="mf-meta" id="mfNote">上榜=进前20名 · 前10名次数另计</span>
-      <button type="button" class="mf-sortbtn" id="mfSortBtn">按上榜</button>
+    <div class="mf-row mf-range-row">
+      <div class="seg mf-range" id="mfRangeSeg" title="快捷时间区间">
+        <button type="button" data-range="quick" data-hours="24">近1天</button>
+        <button type="button" data-range="quick" data-hours="48">近2天</button>
+        <button type="button" data-range="quick" data-hours="72">近3天</button>
+        <button type="button" data-range="quick" data-hours="120">近5天</button>
+        <button type="button" data-range="quick" data-hours="168">近7天</button>
+        <button type="button" data-range="all">全部</button>
+        <button type="button" data-range="custom">自定义</button>
+      </div>
+    </div>
+    <div class="mf-custom" id="mfCustomRange">
+      <div class="mf-custom-fields">
+        <label class="mf-dt"><span>开始时间</span><input type="datetime-local" id="mfFrom" step="60" aria-label="起始时间"></label>
+        <span class="mf-dt-sep">至</span>
+        <label class="mf-dt"><span>结束时间</span><input type="datetime-local" id="mfTo" step="60" aria-label="结束时间"></label>
+      </div>
+      <div class="mf-custom-actions">
+        <button type="button" class="ghost mf-apply" id="mfApply">应用</button>
+        <button type="button" class="ghost" id="mfReset">重置</button>
+      </div>
+    </div>
+    <div class="mf-row mf-search-row">
+      <input class="mf-search" id="mfSearch" type="search" placeholder="搜代码 / 名称 / 首字母" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="搜索股票">
+      <button type="button" class="ghost" id="mfRefresh">刷新</button>
+    </div>
+    <div class="mf-row mf-rank-row">
+      <span class="mf-board-title">上榜排行</span>
+      <button type="button" class="mf-sortbtn" id="mfSortBtn" title="点击切换排序口径：按上榜档数 ↔ 按进前N名档数">按上榜</button>
+      <label class="mf-num">前<input type="number" id="mfRankN" min="1" max="20" step="1" inputmode="numeric" value="10" aria-label="前N名次数">名次数</label>
+      <span class="mf-show-group">
+        <label class="mf-num">显示前<input type="number" id="mfShowN" min="1" step="1" inputmode="numeric" value="20" aria-label="显示前几只">只</label>
+        <button type="button" class="mf-allbtn" id="mfShowAllBtn" title="显示全部上榜股票">全部</button>
+      </span>
     </div>
   </div>
   <div class="mf-list" id="mfList"><div class="mf-empty">加载中…</div></div>
@@ -1690,7 +1767,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.5';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.6';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -2754,7 +2831,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.5';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.6';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     if (window.__setShowPane) window.__setShowPane('conn');
     if ($('setUserVer')) $('setUserVer').textContent = '本地数据 · v' + appVer;

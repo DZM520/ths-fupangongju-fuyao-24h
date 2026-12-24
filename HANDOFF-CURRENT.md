@@ -2,43 +2,38 @@
 
 > 只写「现状 + 下一步」。历史全在 `.agents\50-changelog.md`。接手先读本页。
 
-## 现状（2026-12-24 · v13.8.5，含系统公告弹窗；首条测试公告已推送并线上验证）
+## 现状（2026-12-24 · v13.8.6，手机高频自定义工具条 + 公告弹窗样式 + 更新日志）
 
-- **版本**：13.8.5 / versionCode 130805（`public\version.js` 唯一真源）；`public\sw.js` 缓存 `fuyao-hot-v13.8.5`。`notes`：手机端 24h 修复连板数与概念列，新增高频上榜页并把操作栏排成 覆盖→高频→设置 一列；补齐系统公告弹窗能力。
-- **13.8.5 产物与发布**：
-  - GitHub Release `v13.8.5` 为 `latest`，两资产已上传：`FuyaoHotLocal.apk` 1,662,018 B / sha256 `76c26c78dcd0ec0a89c2c9143282176fadcf8f487b07fb037dcb4092bb5228e7`；`FuyaoHotSetupCN.exe` 35,315,712 B / sha256 `78f73d6f146204aff108aae3d2d01d730c32f375d85d00b2c927a7334c036f68`（与 `public\version.js` 的 apkSha/exeSha 一致）。
-  - 固定 `https://fuyao-hot-update.github.io/version.js` 与旧 Pages `download/version.js` 均为 13.8.5；本机安装目录 `E:\AppStoreDownload\聚焦` 已同步 13.8.5 并重启，本机 8790 `/api/status` 返回 version=13.8.5、recordCount=1366。
-  - Android 13.8.5 包 assets/www 仍只保留 dashboard/download/manual（不含 trend/freq/lianban/limit/notes/history 与 `pages/`，按约定）；保留 `mobile-freq.js`、`shared-notice.js`、`shared-kline.js`。
-- **本轮安卓连板/高频改动（13.8.5）**：
-  - 连板/概念：`LimitLite` 按记录日期抓东财 ZT/ZB/DT 历史池 + 同花顺原因（盘前/周末回退上一交易日，内存 6 日，当天盘中 2 分钟 TTL / 收盘冻结）；炸板池用 `zttj.days` 作连板高度；`MainActivity.limitDayAsync` 后台线程回传，`native.js` 新 `buildLimitDay` 统一盘中过滤/炸板回补/收盘补漏，并新增 `/api/records/range`（600 档分批）。
-  - 关键坑：东财 `qdate` 对历史日期查询也返回最新交易日，不能当 `tradeDate`；`snapshotForDate` 以请求日 `cursor` 为 `tradeDate`，今天 09:30 前强制回退上一交易日（见 `pitfalls.md` #123）。
-  - 手机高频：`dashboard.html` 内嵌 `#mfPage` + `public\mobile-freq.js`，复用 24h body 主题/背景与 `/api/records/range`（上榜=前20，前10次数另计，同花顺/东财、近1/3/7天、排序、K 线）；不增加独立 freq.html。操作栏删旧 50ms 轮询，改 matchMedia + 一次摆放：覆盖 → 高频 → 设置。
-  - 验证：真实 2026-12-24 数据 23 档×100 行对比 PC `/api/limit/day` 仅剩 PC 空原因/炸板仅行业名差异；无头 Edge 390×844 经代理实测首行「2板 海洋养殖+水产加工+大健康」、高频页 20 只、无横向溢出、明暗主题同步、按钮顺序正确。**环境无 adb/模拟器，未做 Android 真机渲染验收。**
-- **系统公告远程推送（已上线）**：
-  - 能力：`public\shared-notice.js`（七个业务页外链，`public\pages\*.js` 快照已含）→ 页面可见时每 60 秒 / 切回前台立即拉 `https://fuyao-hot-update.github.io/notice.js`（纯 `<script>` JSONP，安卓 file:// 可用）；未读公告弹深色「系统公告」弹窗（标题 / 发布时间 / 蓝色重点行 / 链接 / 灰色小字 + 「更多公告」列表 + 「我知道了」+ 右上角 ×）；已读按公告 `id` 记 `localStorage.fuyao_notice_ack_v1`（同 id 只弹一次，换 id 才会重新弹）；PC 常驻 SPA 只在顶层页实例化（iframe 子页跳过）；未读多条时点「我知道了」自动接着弹下一条。
-  - 首条测试公告已推：清单源 `docs\notice.js`（`id: 2026-12-24-v1385-test`，标题「系统公告功能上线啦（测试）」，date 2026-12-24），`pwsh -File scripts\publish-notice.ps1` 提交固定组织仓库 `notice.js`（commit `5435394c4ff0cfc565e03d52efc95250ae5023a4`），44 秒 Pages 生效，线上全文 SHA256 `295c010561a34fae198476fe71d6b6ac35e2ce723d6a1747a246e3675f121d1b` 与本地一致。旧占位空清单 sha `1940aa2a` 已被覆盖，占位已不存在（上线的是真实公告）。
-  - **线上实测**（全新 Edge profile 打开真实 `http://127.0.0.1:8790/`，系统 Node 22.23.4 + CDP，12/12 断言通过）：页面加载约 1.8 秒首屏自动弹出，弹窗 480×395（1440×900），390×844 下宽 362 不溢出；实测发出 `https://fuyao-hot-update.github.io/notice.js?t=...` 请求；点「我知道了」关闭并写入 `fuyao_notice_ack_v1` = `{"2026-12-24-v1385-test":<ts>}`，刷新不再弹。截图 `_shot_notice\live_online_1440x900.png`、`live_online_closed.png`、`live_online_390x844.png`。
-  - 回归：`scripts\test-notice.js` 在隔离实例（18792 + 本地模拟清单 18793 + 无头 Edge）78 项断言全过（弹窗内容/样式/链接、更多公告、已读队列、轮询推送、× 关闭、SPA 单弹窗、HTML 注入不执行、清单 404 静默、1440×900 / 390×844 / 360×740 / 320×568 无溢出；截图 `_shot_notice\desktop_1440x900_detail.png` 等 6 张）。用系统 Node 跑：`C:\Users\m\.workbuddy\binaries\node\versions\22.23.4-6\node.exe scripts\test-notice.js`（项目 `runtime\node.exe` 的 WebSocket 对 Edge 159 不回包）。`check-all.ps1` 退出 0。
-  - **老 13.8.4 及以下没有弹窗组件**，收不到公告（最多看到原有更新条）；需用户升级到 13.8.5 后才在 60 秒内收到。移动端 13.8.5 APK 已包含 `shared-notice.js`（仅 dashboard 等内置页外链）。
-- **回归**：`pwsh -File scripts\check-all.ps1` 退出 0（check-version 13.8.5 / 130805 等）。
+- **版本**：13.8.6 / versionCode 130806（`public\version.js` 唯一真源）；`public\sw.js` 缓存 `fuyao-hot-v13.8.6`。`notes`：手机端高频上榜支持自定义时间、搜索定位、前N名次数与显示条数；系统公告弹窗样式优化；下载页与 Release 新增更新日志。
+- **13.8.6 产物与发布**：
+  - GitHub Release `v13.8.6` 为 `latest`，两资产已上传：`FuyaoHotLocal.apk` 1,666,114 B / sha256 `a386e13cb82418dfd5ca611204537eec9bb72949ad7069ec7fa6d7d1b9e25857`；`FuyaoHotSetupCN.exe` 35,319,808 B / sha256 `c21336e83a4c39d3296bdd82b014b0fa08ff3cc75f9cba453c2337e88c2bfb88`（与 `public\version.js` 的 apkSha/exeSha 一致）。Release 正文由 `publish.ps1` 写入 `notes` + `changes`（更新内容）。
+  - 固定 `https://fuyao-hot-update.github.io/version.js`、主仓 `docs/download/version.js` 均已更新为 13.8.6（含 `changes`）；本机安装目录 `E:\AppStoreDownload\聚焦` 已同步 13.8.6 并重启，本机 8790 `/api/status` 返回 version=13.8.6。
+  - Android 13.8.6 包 assets/www 只保留 24h 一页所需 29 个文件 + `fonts/`（不含 trend/freq/lianban/limit/notes/history 与 `pages/`）；保留 `mobile-freq.js`、`shared-notice.js`、`shared-kline.js`、`manual.html`、`download.html`。
+- **13.8.6 本轮改动**：
+  - 手机高频页（`#mfPage`，内嵌 dashboard，不另开页面）：新增最近 1/2/3/5/7 天、全部、自定义起止时间（`mfFrom/mfTo` 复用 `shared-nav.js` 双月区间选择器，`mfApply/mfReset`）；搜索定位（`FuyaoStockSearch`，选股自动展开「全部」并滚动高亮）；前 N 名次数（`mfRankN` 1-20，受前20名上榜口径限制，切换「按前N名」排序）；显示前 N 只 + 全部（`mfShowN/mfShowAllBtn`）；来源切换（同花顺/东财）与刷新。`public\mobile-freq.js` 已整文件重写，旧固定近 1/3/7 天、旧排序/显示全部逻辑移除。功能键区在 390/360 单行排完，320 自动把「显示前 N 只 + 全部」整组换到第二行右对齐；明暗主题随 `FuyaoBg` 实时变化，无横向溢出。
+  - 系统公告弹窗（`public\shared-notice.js`）：全量重写弹窗样式/配色（遮罩 `rgba(3,7,14,.72)` + blur 5px，卡片 `#1a1f27` 圆角 20，内容卡 `#242a33` 圆角 14，蓝色重点行/链接 `#4ea1ff`，底部按钮高 48 圆角 12，`@media(max-width:480px)` 适配）。
+  - 更新日志：`public\version.js` 新增 `changes` 数组；`public\download.html` 新增「更新日志」卡片（动态读 `version.js` 的 `changes`，旧版本链接 GitHub Releases）；`scripts\publish.ps1` 新建/更新 Release 正文为 `notes` + `changes`，并把 `changes` 同步到线上 `docs/download/version.js`；固定组织仓库 `fuyao-hot-update/fuyao-hot-update.github.io` 根 `version.js` 由 Contents API 同步。
+  - 验证：`node --check` 过；无头 Edge 经本机 8790 实测 390×844（`docSw=390`、`mfPageSw=374`、`controls 372/372`）、360×800 单行、320×720 两行右对齐无溢出；自定义区间双月选择器选 12-02~12-04 后 `共63只 · 自定义 · 74档`；重置回 `共34只 · 近1天 · 24档`；前1名排序/前1名次数、显示5只/全部34只、搜索「平潭」自动展开34并高亮定位、浅色/深色（`FuyaoBg.set` 纯色深底）实时切换均通过；`scripts\test-notice.js` 78 项断言全过（含 1440×900 / 390×844 / 360×740 / 320×568 弹窗与 `boxBg rgb(26, 31, 39)`）；`scripts\check-all.ps1` 退出 0。**无 adb/模拟器，未做 Android 真机 WebView 渲染验收。**
+- **13.8.5 已完成**（保留供追溯）：安卓 24h 连板/概念修复（`LimitLite` 按记录日期抓东财历史池 + 同花顺原因，盘前/周末回退，炸板用 `zttj.days`，`native.js` 统一过滤/补漏，新增 `/api/records/range`）；手机高频首次上线；操作栏顺序 覆盖→高频→设置；系统公告能力上线并推送首条测试公告 `2026-12-24-v1385-test`（`localStorage.fuyao_notice_ack_v1` 记已读，13.8.4 及以下收不到公告）。
+- **回归**：`pwsh -File scripts\check-all.ps1` 退出 0（check-version 13.8.6 / 130806 等）。
 
-## 当前版本产物（13.8.5）
+## 当前版本产物（13.8.6）
 
-- APK：`E:\AI\FuyaoHot\fuyao-build\app\out\FuyaoHotLocal.apk`，1,662,018 B（1.6 MB），sha256 `76c26c78dcd0ec0a89c2c9143282176fadcf8f487b07fb037dcb4092bb5228e7`。
-- EXE：`E:\AI\FuyaoHot\fuyao247\dist-exe\FuyaoHotSetup-v1385-shell.exe`，35,315,712 B，sha256 `78f73d6f146204aff108aae3d2d01d730c32f375d85d00b2c927a7334c036f68`。
-- 本机正式服务：`http://127.0.0.1:8790`（安装版目录 `E:\AppStoreDownload\聚焦`），已同步到 13.8.5。
+- APK：`E:\AI\FuyaoHot\fuyao-build\app\out\FuyaoHotLocal.apk`，1,666,114 B（1.6 MB），sha256 `a386e13cb82418dfd5ca611204537eec9bb72949ad7069ec7fa6d7d1b9e25857`。
+- EXE：`E:\AI\FuyaoHot\fuyao247\dist-exe\FuyaoHotSetup-v1386-shell.exe`，35,319,808 B，sha256 `c21336e83a4c39d3296bdd82b014b0fa08ff3cc75f9cba453c2337e88c2bfb88`。
+- 本机正式服务：`http://127.0.0.1:8790`（安装版目录 `E:\AppStoreDownload\聚焦`），已同步到 13.8.6。
 
 ## 遗留 / 注意
 
 - **GitHub 用户名 `DZM520` 与仓库名 `ths-fupangongju-fuyao-24h` 尚未修改**；新用户名也未确定。
 - 固定组织仓库的 `version.js` 目前仍指向当前 `DZM520` 仓库的下载页/Release；未来改名后必须同步把固定清单里的 `apk`/`exe`/`url` 改到新仓库地址，否则 13.8.4+ 客户端会继续读旧地址。
-- 早前记录新组织曾对 OAuth token 写 Contents API 返回 403；2026-12-24 实测用凭据管理器 `git:https://github.com` 的 token 写固定组织仓库 `notice.js` / `version.js` 成功（`publish-notice.ps1` 等脚本可直接用）。若后续再遇 403，改用已登录 GitHub 的内置浏览器网页提交（不要为此放开组织第三方权限，也不要写入令牌）。
+- 固定组织仓库 `version.js` / `notice.js` 用凭据管理器 `git:https://github.com` 的 token 写 Contents API 已实测成功；GitHub Pages 生效有 1~3 分钟延迟，提交后要轮询线上并加 `?t=` 绕缓存。
 - 旧 13.8.3 客户端可通过旧 Pages 发现 13.8.4；若在未升级前就改个人用户名，旧 Pages 域名和旧客户端的自动更新会失效，因此仍须保持「先发过渡版 → 老用户升级 → 再改用户名」的顺序。
 - 其他旧遗留：本机到 `api.github.com` 偶发连接重置，Contents/Release API 失败重试即可；笔记页本地模式是正常降级路径。
-- 本机没有 git 可执行文件（`.git` 存在）；本轮发版通过 `publish.ps1` + GitHub API 完成，源码/页面/文档已按白名单用 Git Data API 提交到 main（commit `b8fb2da84b620e4257ba8b90a016d5d32fc43ce0`）。安卓硬件返回键关闭 `#mfPage` 未实现（当前仍走 WebView canGoBack/退出）。
+- PATH 无全局 git；可用便携 `_tools\git\cmd\git.exe` 或工作区 `push-whitelist.py`（Git Data API）提交；只提交本轮文件。安卓硬件返回键关闭 `#mfPage` 未实现（当前仍走 WebView canGoBack/退出）。
 
 ## 下一步建议
 
 1. 等用户确定新用户名/仓库名后，再按 `.agents\release.md` 做全量替换、推送、重打包并更新固定清单（13.8.4/13.8.5 过渡版已发出，老用户升级后再改名）。
-2. 发版时始终把最新 `public\version.js` 同步到组织仓库根 `version.js`（网页编辑提交后复核 `https://fuyao-hot-update.github.io/version.js` 返回新版本）。
-3. 每次改动更新源相关逻辑，必须实测本机页面请求固定地址、页面显示当前版本且不覆盖本地版本。
+2. 后续发版始终把最新 `public\version.js` 同步到固定组织仓库根 `version.js`（`publish.ps1` 不自动更新它），并复核固定地址返回新版本。
+3. 后续新增下载页静态内容时，`publish.ps1` 只更新线上 `version.js` / 静态版号，不会推整份 `docs/download/index.html`，需通过 main 提交（`push-whitelist.py`）带到 Pages。

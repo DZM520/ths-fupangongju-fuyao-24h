@@ -65,7 +65,7 @@ python E:\AI\FuyaoHot\fuyao247\scripts\_zip_payload.py         # files=60 zip≈
 ## 4. GitHub Release（云端安装包，下载页直链）
 
 - 资产固定名：安卓 `FuyaoHotLocal.apk`、Windows `FuyaoHotSetupCN.exe`，保证 `releases/latest/download/<资产名>` 直链可用。
-- `publish.ps1` 自动复用/创建 tag `v<版本>` 的 Release（`draft=false`、`make_latest=true`），先删同名旧资产，再用 `uploads.github.com` 上传并校验云端 `size` 与本地一致。
+- `publish.ps1` 自动复用/创建 tag `v<版本>` 的 Release（`draft=false`、`make_latest=true`），先删同名旧资产，再用 `uploads.github.com` 上传并校验云端 `size` 与本地一致；Release 正文由 `public\version.js` 的 `notes` + `changes` 生成（已有 Release 也 PATCH 更新），不再只写一行下载说明。
 - 只重传 APK：`pwsh -File scripts\upload-apk.ps1`（默认当前版本 tag，也可 `-Tag vX.Y.Z`）；会打印大小 / SHA256 / 直链。
 - 验收：`GET /repos/DZM520/ths-fupangongju-fuyao-24h/releases/tags/v<版本>` 两个资产 `state=uploaded`，`size` 与 `digest`（`sha256:...`）与本地文件一致，`/releases/latest` 指向当前版本。
 
@@ -81,7 +81,8 @@ $p='https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/version.js?t=' +
 (curl.exe -sL --max-time 60 $p | Select-String -Pattern "version:|apkSha|exeSha").Line
 ```
 
-- 文案 `notes` 必须同步：`publish.ps1` 会带上；若线上仍旧，跑 `pwsh -File scripts\sync-download-version.ps1`（Contents API 全文覆盖）。
+- 文案 `notes` 与 `changes` 必须同步：`publish.ps1` 会带上；若线上仍旧，跑 `pwsh -File scripts\sync-download-version.ps1`（Contents API 全文覆盖）。`publish.ps1` 4b 只局部替换线上 `docs/download/index.html` 的版号/大小，不推新增的下载页 HTML；改动下载页结构后需把 `docs/download/index.html` 随 main 一起提交（`push-whitelist.py`）。
+- **固定更新清单** `https://fuyao-hot-update.github.io/version.js`（组织仓库 `fuyao-hot-update/fuyao-hot-update.github.io` 根 `version.js`）`publish.ps1` 不会自动更新：发版后必须用凭据管理器 token 走 Contents API 提交 `public\version.js` 全文，再轮询固定地址（Pages 有 1~3 分钟延迟）确认版本号与 `changes` 已生效。
 - 下载页 `docs\download\index.html` 与 `public\download.html` 提供 GitHub Release 安装包直链（`releases/latest/download/FuyaoHotLocal.apk` / `FuyaoHotSetupCN.exe`），版本/SHA/本地校验保留；`public\download.html` 是唯一源，用 `scripts\build-pages.py` 的 `build_download()` 生成 `docs\download\` 副本。
 - `version.js` 的 `apk` / `exe` 字段指向对应 latest/download 直链；下载页 JS 用相对路径 `./version.js`，本机（`/download.html`）与 Pages（`/download/`）都能加载。
 - 判据：线上 `version.js` 的 `notes` 与本机逐字一致。
