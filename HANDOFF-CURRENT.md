@@ -17,6 +17,7 @@
   - 验证：`node --check` 过；无头 Edge 经本机 8790 实测 390×844（`docSw=390`、`mfPageSw=374`、`controls 372/372`）、360×800 单行、320×720 两行右对齐无溢出；自定义区间双月选择器选 12-02~12-04 后 `共63只 · 自定义 · 74档`；重置回 `共34只 · 近1天 · 24档`；前1名排序/前1名次数、显示5只/全部34只、搜索「平潭」自动展开34并高亮定位、浅色/深色（`FuyaoBg.set` 纯色深底）实时切换均通过；`scripts\test-notice.js` 78 项断言全过（含 1440×900 / 390×844 / 360×740 / 320×568 弹窗与 `boxBg rgb(26, 31, 39)`）；`scripts\check-all.ps1` 退出 0。**无 adb/模拟器，未做 Android 真机 WebView 渲染验收。**
 - **13.8.5 已完成**（保留供追溯）：安卓 24h 连板/概念修复（`LimitLite` 按记录日期抓东财历史池 + 同花顺原因，盘前/周末回退，炸板用 `zttj.days`，`native.js` 统一过滤/补漏，新增 `/api/records/range`）；手机高频首次上线；操作栏顺序 覆盖→高频→设置；系统公告能力上线并推送首条测试公告 `2026-12-24-v1385-test`（`localStorage.fuyao_notice_ack_v1` 记已读，13.8.4 及以下收不到公告）。
 - **回归**：`pwsh -File scripts\check-all.ps1` 退出 0（check-version 13.8.6 / 130806 等）。
+- **收尾清理（2026-12-24）**：删除临时 Edge profile 39 个（663.5 MB）、Agent 工作区测试探针/截图/proxy 文件 29 个（2.79 MB）、项目 `_shot_notice`（1.01 MB）、`dist-exe\payload` / `payload.zip` / `payload.zip.bak` / `setup-build.sed` 与旧版 v13.8.3 / v13.8.4 / v13.8.5 EXE，共释放约 923.5 MB；保留当前 v13.8.6 APK / EXE 与 GitHub Release 云端资产。
 
 ## 当前版本产物（13.8.6）
 

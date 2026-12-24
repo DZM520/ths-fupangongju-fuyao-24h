@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-24 · v13.8.6 · 收尾清理临时文件
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\50-changelog.md`
+- 验证：删除临时 Edge profile 39 个 663.5 MB、Agent 工作区探针/截图/proxy 29 个 2.79 MB、_shot_notice 1.01 MB、dist-exe payload/payload.zip/payload.zip.bak/setup-build.sed 与旧版 v13.8.3/84/85 EXE 共约 123.5 MB；合计释放约 923.5 MB；保留 FuyaoHotSetup-v1386-shell.exe 与 FuyaoHotLocal.apk；check-all 退出 0，check-release.ps1 -LocalOnly 退出 0
+- 备注：仅清理临时/旧构建产物，未动 data、runtime、_tools、GitHub Release 资产与当前 13.8.6 安装包。
+
+---
+
 ## 2026-12-24 · v13.8.6 · 新增发布防漏检查脚本 check-release.ps1 并接入 publish.ps1
 
 - 改动：`scripts\check-release.ps1`
