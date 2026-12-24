@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-24 · v13.8.6 · 推送 GitHub 更名事项系统公告
+
+- 改动：`docs\notice.js`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\50-changelog.md`
+- 验证：publish-notice.ps1 校验通过并推送固定仓库 commit 868d5c19，线上 notice.js 49 秒生效且 SHA256 25a38edaf8140bf0d0f9b064f7fcf07fbb9515ae2ed26aca5a4fb99af7ba0712 与本地一致；无头 Edge 经本机 8790 实测 1440×900 与 390×844 弹窗自动打开、标题「GitHub 更名事项公告」/日期/正文/邮箱 2981447643@qq.com 正确，390 宽 box=362、docSw=390 无横向溢出；check-all 退出 0
+- 备注：原测试公告已从清单移除；13.8.5+ 客户端将在 60 秒内或切回前台时收到新公告。
+
+---
+
 ## 2026-12-24 · v13.8.6 · 回填 Release v13.8.5 / v13.8.4 更新日志
 
 - 改动：`HANDOFF-CURRENT.md`
