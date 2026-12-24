@@ -232,6 +232,33 @@ if (-not $SkipPage) {
         }
         if (-not $done) { throw ('图标同步失败：' + $it.remote) }
     }
+
+    # 4d) 固定更新清单（组织仓库根 version.js）：更新检查不依赖个人用户名，漏改这里客户端永远检测不到新版
+    $fixedOwner = 'fuyao-hot-update'
+    $fixedRepo = 'fuyao-hot-update.github.io'
+    $fixedApi = 'https://api.github.com/repos/' + $fixedOwner + '/' + $fixedRepo
+    $fixedText = [IO.File]::ReadAllText($vjsPath, [Text.Encoding]::UTF8)
+    $fixedB64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($fixedText))
+    $fCur = $null
+    try {
+        $fCur = Invoke-RestMethod ($fixedApi + '/contents/version.js?ref=main') -Headers $headers -TimeoutSec 30
+    } catch {
+        $code = $null
+        try { $code = [int]$_.Exception.Response.StatusCode } catch {}
+        if ($code -ne 404) { throw ('读取固定更新清单失败：' + $_.Exception.Message) }
+    }
+    if ($fCur -and (($fCur.content -replace '\s', '') -eq $fixedB64)) {
+        Write-Host ('   固定更新清单已是 ' + $ver + '，无需改动')
+    } else {
+        $fb = @{
+            message = ('chore(release): 固定更新清单同步到 ' + $ver)
+            content = $fixedB64
+            branch = 'main'
+        }
+        if ($fCur -and $fCur.sha) { $fb.sha = $fCur.sha }
+        Put-WithRetry ($fixedApi + '/contents/version.js') $headers ($fb | ConvertTo-Json -Compress) | Out-Null
+        Write-Host ('   固定更新清单 → ' + $ver)
+    }
 } else {
     Step '4/5 跳过线上文件'
 }
@@ -307,3 +334,13 @@ Write-Host '发版完成（GitHub Release 云端下载）。验证三点：'
 Write-Host ('   1) Release ' + $tag + ' 含 FuyaoHotLocal.apk / FuyaoHotSetupCN.exe，size 与本地一致')
 Write-Host ('   2) https://dzm520.github.io/' + $Repo + '/download/version.js 返回 ' + $ver)
 Write-Host ('   3) http://127.0.0.1:8790/version.js 返回 ' + $ver)
+
+if (-not $SkipPage -and -not $SkipRelease) {
+    Step '发布检查（防漏）'
+    & pwsh -NoProfile -File (Join-Path $P 'scripts\check-release.ps1') -WaitSeconds 240
+    if ($LASTEXITCODE -ne 0) {
+        throw '发布检查未通过，请按上方 FAIL 项补齐后再通知用户'
+    }
+} else {
+    Write-Host '已跳过发布检查（-SkipPage 或 -SkipRelease）。'
+}

@@ -82,7 +82,7 @@ $p='https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/version.js?t=' +
 ```
 
 - 文案 `notes` 与 `changes` 必须同步：`publish.ps1` 会带上；若线上仍旧，跑 `pwsh -File scripts\sync-download-version.ps1`（Contents API 全文覆盖）。`publish.ps1` 4b 只局部替换线上 `docs/download/index.html` 的版号/大小，不推新增的下载页 HTML；改动下载页结构后需把 `docs/download/index.html` 随 main 一起提交（`push-whitelist.py`）。
-- **固定更新清单** `https://fuyao-hot-update.github.io/version.js`（组织仓库 `fuyao-hot-update/fuyao-hot-update.github.io` 根 `version.js`）`publish.ps1` 不会自动更新：发版后必须用凭据管理器 token 走 Contents API 提交 `public\version.js` 全文，再轮询固定地址（Pages 有 1~3 分钟延迟）确认版本号与 `changes` 已生效。
+- **固定更新清单** `https://fuyao-hot-update.github.io/version.js`（组织仓库 `fuyao-hot-update/fuyao-hot-update.github.io` 根 `version.js`）由 `publish.ps1` 步骤 4d 自动同步（Contents API 提交 `public\version.js` 全文）；发版末尾自动调用 `scripts\check-release.ps1 -WaitSeconds 240` 校验本地、Release 资产 SHA256、主仓下载页、固定清单，失败会抛错。平时也可独立运行 `pwsh -File scripts\check-release.ps1` 复查，`-LocalOnly` 只查本地；若固定清单仍是旧版，直接看 FAIL 项提示。
 - 下载页 `docs\download\index.html` 与 `public\download.html` 提供 GitHub Release 安装包直链（`releases/latest/download/FuyaoHotLocal.apk` / `FuyaoHotSetupCN.exe`），版本/SHA/本地校验保留；`public\download.html` 是唯一源，用 `scripts\build-pages.py` 的 `build_download()` 生成 `docs\download\` 副本。
 - `version.js` 的 `apk` / `exe` 字段指向对应 latest/download 直链；下载页 JS 用相对路径 `./version.js`，本机（`/download.html`）与 Pages（`/download/`）都能加载。
 - 判据：线上 `version.js` 的 `notes` 与本机逐字一致。

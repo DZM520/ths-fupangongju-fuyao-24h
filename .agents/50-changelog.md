@@ -51,6 +51,19 @@
 
 ---
 
+## 2026-12-24 · v13.8.6 · 新增发布防漏检查脚本 check-release.ps1 并接入 publish.ps1
+
+- 改动：`scripts\check-release.ps1`
+- 改动：`scripts\publish.ps1`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\50-changelog.md`
+- 验证：check-release.ps1 对 v13.8.6 实跑全 PASS 退出 0（本地五处版本同源、apk/exe SHA256、changes、docs 下载页、Release latest 与两项资产 digest、主仓下载页 version.js+HTML、固定更新清单逐字一致、本机 8790）；将 -FixedUrl 指向错误清单时退出 1 并准确报「固定更新清单 version.js 与本地不一致（漏改）」，证明能拦住漏改；-LocalOnly 退出 0；publish.ps1 / check-release.ps1 经 PowerShell Parser 语法检查通过；check-all 退出 0
+- 备注：publish.ps1 步骤 4d 自动同步组织仓库 version.js，末尾自动调用 check-release.ps1 -WaitSeconds 240；未改版本号。
+
+---
+
 ## 2026-12-24 · v13.8.6 · 推送 GitHub 更名事项系统公告
 
 - 改动：`docs\notice.js`
