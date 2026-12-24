@@ -51,6 +51,70 @@
 
 ---
 
+## 2026-12-24 · v13.8.5 · 安卓 24h 连板/概念修复 + 手机高频页 + 功能键区整理
+
+- 改动：`android\src\com\fuyao\hotreco\LimitLite.java`
+- 改动：`android\src\com\fuyao\hotreco\MainActivity.java`
+- 改动：`public\native.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\mobile-freq.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`.agents\frontend.md`
+- 改动：`.agents\arch.md`
+- 改动：`.agents\release.md`
+- 改动：`.agents\pitfalls.md`
+- 验证：LimitLite/snapshotForDate 按记录日期抓东财 ZT/ZB/DT + 同花顺原因，盘前/周末回退，炸板用 zttj.days；Node VM 23 档×100 行与 PC /api/limit/day 对比，剩余差异仅 PC 空原因/炸板仅行业名；390×844 代理真实 8790 实测首行「2板 海洋养殖+水产加工+大健康」、#mfPage 20 只/无横向溢出/明暗主题同步、按钮顺序 覆盖→高频→设置；APK 13.8.5 aapt versionCode=130805、assets 含 mobile-freq.js/shared-notice.js 且无旧页；check-all 退出 0；GitHub Release v13.8.5 两资产 uploaded，固定版 version.js 返回 13.8.5
+- 备注：APK 1,662,018 B sha256 76c26c78dcd0ec0a89c2c9143282176fadcf8f487b07fb037dcb4092bb5228e7；EXE 35,315,712 B sha256 78f73d6f146204aff108aae3d2d01d730c32f375d85d00b2c927a7334c036f68。手机高频内嵌 dashboard 不增加独立页面；环境无 adb/模拟器，未做真机渲染验收。
+
+---
+
+## 2026-12-24 · v13.8.5 · 系统公告 13.8.5 发布并推送首条测试公告
+
+- 改动：`docs\notice.js`
+- 验证：publish-notice.ps1 推送成功（commit 5435394c，Pages 44 秒生效）；全新 Edge 实测本机 8790 真实服务 12/12 通过：首屏约 1.8 秒弹窗、点「我知道了」写 fuyao_notice_ack_v1 后刷新不再弹，390×844 不溢出；截图 _shot_notice\live_online_*.png
+- 备注：另一会话并发完成 13.8.5 APK/EXE 构建与 publish；线上 notice.js 已由空占位替换为测试公告 2026-12-24-v1385-test（SHA256 295c0105…）；老 13.8.4 收不到弹窗，需升级 13.8.5。
+
+---
+
+## 2026-12-24 · 系统公告远程推送组件就绪（未发版，等文案）
+
+- 改动：`public\shared-notice.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\trend.html`
+- 改动：`public\freq.html`
+- 改动：`public\limit.html`
+- 改动：`public\history.html`
+- 改动：`public\lianban.html`
+- 改动：`public\notes.html`
+- 改动：`public\pages\*.js`
+- 改动：`docs\notice.js`
+- 改动：`scripts\publish-notice.ps1`
+- 改动：`scripts\test-notice.js`
+- 改动：`.agents\arch.md`
+- 改动：`.agents\release.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 验证：隔离实例 18792 + 模拟清单 18793 + 无头 Edge：scripts\test-notice.js 78 项断言全过（1440x900 / 390x844 / 360x740 / 320x568；截图 _shot_notice\*.png）；publish-notice.ps1 -DryRun 通过；固定仓库 notice.js 空清单占位 GET 200；check-all 退出 0
+- 备注：尚未升 13.8.5、未发版、未推送任何公告内容
+
+---
+
+## 2026-12-24 · v13.8.4 · 更新检查切到独立固定地址（GitHub Pages 过渡版）
+
+- 改动：`public\update-check.js`
+- 改动：`public\shared-settings.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`share-site\ios\*`
+- 改动：`docs\*`
+- 验证：固定地址 https://fuyao-hot-update.github.io/version.js 返回 13.8.4；旧 Pages 清单同步 13.8.4；Release v13.8.4 两资产 state=uploaded 且 size/sha 与本地一致；本机 8790 浏览器实测请求固定地址并显示当前 v13.8.4 · 已是最新；check-all 退出 0；APK versionCode=130804/versionName=13.8.4，assets/www 仅 dashboard/download/manual
+- 备注：个人用户名与仓库名未改；固定清单仍指向当前 DZM520 仓库，改名后须同步更新固定清单里的 apk/exe/url；组织仓库通过内置浏览器提交（OAuth API 403）
+
+---
+
 ## 2026-12-23 · 全站调字号错位 + 区块拖拽可缩小/不跳变修复（不改版本号）
 
 - 改动：`public\shared-theme-ui.js`

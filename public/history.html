@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN" data-fn-page="history" data-fg-light="1">
+<head><script src="theme-bg.js"></script><script src="api-base-boot.js"></script><script src="native.js"></script><style id="pageBgBoot">html{background:#f7ded0;-webkit-tap-highlight-color:transparent}body,body *{text-shadow:none!important;-webkit-text-stroke:0!important}body #fnBar{width:calc(100% - 16px)!important;max-width:1320px!important;margin:8px auto 14px!important;border-radius:14px!important;border:1px solid rgba(128,128,128,.14)!important;box-shadow:0 4px 22px rgba(0,0,0,.10)!important;box-sizing:border-box!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>历史热榜 · 近 1 年每日热榜 · 聚焦</title>
+<style>
+  :root{
+    --bg1:#fdf2ec;--bg2:#fbe7dd;--bg3:#f9dfd3;
+    --card:rgba(255,255,255,.78);--line:rgba(23,42,64,.09);
+    --text:#22303f;--dim:#6d7c8c;--faint:#93a1b0;
+    --accent:#ff7a3d;--up:#ff5252;--down:#00b36b;--warn:#c98600;
+    --shadow:0 6px 24px rgba(120,80,60,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font:13px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);
+    background-color:var(--bg,#f7ded0);background-image:var(--bg-image,none);
+    background-size:cover;background-position:center;background-attachment:fixed;background-repeat:no-repeat;
+    min-height:100vh;padding:8px;position:relative;z-index:0}
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--bg-overlay,transparent);pointer-events:none}
+  body.bg-default{background-color:#f7ded0;background-image:linear-gradient(135deg,#ffecd2 0%,#fcb69f 100%)}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:1320px;margin:0 auto}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 2px 12px}
+  .ttl{display:flex;align-items:baseline;gap:9px;min-width:0}
+  .ttl h1{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+  .ttl .mark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px rgba(255,122,61,.16);align-self:center}
+  .ttl .sub{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grow{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.72);font-size:11.5px;color:var(--dim);white-space:nowrap}
+  .chip b{color:var(--text);font-weight:600}
+  .btn{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.82);font-size:12px;
+    line-height:1.3;white-space:nowrap}
+  .btn:hover{border-color:rgba(255,122,61,.45);color:#b44a17}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn:focus-visible,.daybtn:focus-visible,.row:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+
+  /* 日期条 */
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;margin-bottom:10px}
+  .daybtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.82);
+    font-size:20px;line-height:1;color:var(--dim);display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .daybtn:hover:not(:disabled){border-color:rgba(255,122,61,.45);color:var(--accent)}
+  .daybtn:disabled{opacity:.35;cursor:not-allowed}
+  .datepick{display:flex;align-items:center;gap:8px;min-width:0}
+  .datepick .lbl{font-size:11.5px;color:var(--dim);white-space:nowrap}
+  #dateInput{font:inherit;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);
+    width:146px;height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.92)}
+  .wk{font-size:12px;color:var(--dim);min-width:30px;white-space:nowrap}
+  .tip{font-size:11px;color:var(--dim);margin-left:2px;white-space:nowrap}
+  .tip.warn{color:var(--warn)}
+  .range{font-size:11px;color:var(--faint);margin:0 4px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .range b{font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  /* 榜单 */
+  .board{padding:0;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+  .board-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .board-head .bh-t{font-size:14px;font-weight:700}
+  .board-head .bh-date{font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;padding:8px 10px 12px}
+  .row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;
+    padding:8px 10px;border-radius:9px;text-align:left;background:transparent;border:1px solid transparent}
+  .row:hover{background:rgba(255,122,61,.07);border-color:rgba(255,122,61,.16)}
+  .row:active{background:rgba(255,122,61,.12)}
+  .rank{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;
+    font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--dim);background:rgba(23,42,64,.055)}
+  .rank.top{color:#fff;background:linear-gradient(135deg,#ff9a5e,#e8590c);box-shadow:0 1px 6px rgba(232,89,12,.25)}
+  .rank.mid{color:#b44a17;background:rgba(255,122,61,.13)}
+  .stock{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .stock-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .name{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .code{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .tk{font-size:11px;color:var(--dim)}
+  .ex{display:inline-block;font-size:9.5px;line-height:1;padding:2px 4px;border-radius:4px;border:1px solid var(--line);
+    color:var(--faint);background:rgba(255,255,255,.55);letter-spacing:.2px}
+  .stock-sub{display:flex;align-items:center;gap:5px;min-width:0;font-size:10.5px;color:var(--faint);line-height:1.4}
+  .heat{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tag-limit{display:inline-block;flex:0 0 auto;font-size:10px;font-weight:700;line-height:1.35;padding:1px 5px;border-radius:5px;
+    color:#b44a17;background:rgba(255,122,61,.14);border:1px solid rgba(255,122,61,.28);white-space:nowrap}
+  .tag-limit.hot{color:#fff;background:linear-gradient(135deg,#ff9a5e,#e8590c);border-color:transparent}
+  .tag-limit.broken{color:#5d6f8c;background:rgba(120,140,170,.12);border-color:rgba(120,140,170,.22)}
+  .limit-reason{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--faint);flex:1 1 auto}
+  .quote{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto;font-variant-numeric:tabular-nums;min-width:62px}
+  .quote-top{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .price{font-size:12.5px;font-weight:600;color:var(--text)}
+  .pct{font-size:11.5px;font-weight:700;padding:1px 5px;border-radius:5px;line-height:1.4}
+  .pct.up{color:#d92b2b;background:rgba(255,82,82,.10)}
+  .pct.down{color:#008a53;background:rgba(0,179,107,.10)}
+  .pct.flat{color:var(--dim);background:rgba(23,42,64,.06)}
+  .quote-src{font-size:9.5px;color:var(--faint);white-space:nowrap}
+  .quote.na .price,.quote.na .pct{color:var(--faint);background:transparent;font-weight:500}
+  .kline-hint{font-size:10.5px;color:var(--faint);opacity:0;margin-left:4px;white-space:nowrap}
+  .row:hover .kline-hint,.row:focus-visible .kline-hint{opacity:1}
+  .chip.quote-chip{background:rgba(255,122,61,.09);border-color:rgba(255,122,61,.22);color:#8a4b2d}
+
+  /* 状态 */
+  .state{padding:56px 18px;text-align:center;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;justify-content:center}
+  .state .st{font-size:14px;font-weight:600;color:var(--text)}
+  .state .ss{font-size:12px;color:var(--dim);max-width:520px;line-height:1.7;word-break:break-word}
+  .state .btn{margin-top:4px}
+  .hide{display:none!important}
+  footer{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.62);border:1px solid var(--line);
+    font-size:11px;color:var(--dim);line-height:1.8}
+  footer b{color:var(--text)}
+  footer code{background:rgba(23,42,64,.06);padding:1px 5px;border-radius:4px;font-size:10.5px}
+  footer .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 4px;font-size:10px;background:#fff}
+
+  @media(max-width:860px){
+    .grid{grid-template-columns:minmax(0,1fr);padding:6px 6px 10px}
+    .board{min-height:420px}
+  }
+  @media(max-width:520px){
+    body{padding:8px}
+    .ttl h1{font-size:16px}
+    .ttl .sub{display:none}
+    .bar{padding:9px 10px;gap:6px}
+    .datepick .lbl{display:none}
+    #dateInput{width:132px}
+    .range{font-size:10.5px}
+    .board-head{padding:10px 12px}
+    .row{grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:8px 7px}
+    .rank{width:26px;height:23px;font-size:11px}
+    .name{font-size:12.5px}
+    .quote{min-width:56px}
+    .price{font-size:12px}
+    .pct{font-size:11px}
+    .quote-src{display:none}
+    .limit-reason{display:none}
+    .kline-hint{display:none}
+  }
+</style>
+<link id="fnUnifiedCss" rel="stylesheet" href="unified.css"></head>
+<body class="on-light">
+<style id="fnShell">
+/* 首屏骨架样式（与 shared-nav.js 完全一致，先画出再增强，避免版面跳动） */
+#fnBar{position:sticky;top:0;z-index:30;display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+padding:8px 16px;margin:0 0 10px;background:rgba(11,18,32,.30);
+backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+#fnBar .fn-brand{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+color:#e6edf7;letter-spacing:.4px;white-space:nowrap;margin-right:2px}
+#fnBar .fn-brand i{display:inline-block;width:7px;height:7px;border-radius:50%;
+background:linear-gradient(135deg,#ff9a5e,#e8590c);box-shadow:0 0 8px rgba(255,154,94,.7)}
+#fnNav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:rgba(255,255,255,.055);
+border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:3px}
+#fnNav button{background:transparent;border:none;color:#9fb0c6;padding:6px 11px;border-radius:7px;
+font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;line-height:1.3;white-space:nowrap}
+#fnNav button.on{color:#04121f;background:linear-gradient(135deg,#ff9a5e,#e8590c);
+box-shadow:0 1px 8px rgba(255,154,94,.35)}
+#fnSetBtn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);
+color:#e6edf7;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 13px;
+font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+#fnSetBtn svg{width:13px;height:13px;flex:0 0 auto}
+body.on-light #fnBar{background:rgba(244,247,251,.9);border-bottom-color:rgba(0,0,0,.1)}
+body.on-light #fnBar .fn-brand{color:#16202e}
+body.on-light #fnNav{background:rgba(0,0,0,.045);border-color:rgba(0,0,0,.09)}
+body.on-light #fnNav button{color:#4a5f78}
+body.on-light #fnNav button.on{color:#04121f;background:linear-gradient(135deg,#ff9a5e,#e8590c)}
+body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-color:rgba(0,0,0,.14)}
+@media(max-width:720px){
+#fnBar{padding:7px 10px;gap:6px;flex-wrap:nowrap;align-items:center}
+#fnBar .fn-brand{display:none}
+#fnNav{padding:2px;gap:1px;flex:1 1 0%;min-width:0;overflow-x:auto;flex-wrap:nowrap;
+-ms-overflow-style:none;scrollbar-width:none}
+#fnNav button{padding:6px 9px;font-size:12px;flex:0 0 auto}
+#fnSetBtn{padding:6px 10px;font-size:12px;margin-left:0;flex:0 0 auto}
+}
+.bg-img,.bg-vignette,.bg-img-tag{pointer-events:none!important}
+</style>
+<div id="fnBar"><div class="fn-brand"><i></i>聚焦</div><nav id="fnNav"><button type="button" data-page="/">24h</button><button type="button" data-page="/trend">排名</button><button type="button" data-page="/freq">高频</button><button type="button" data-page="/lianban.html">连板</button><button type="button" data-page="/limit">情绪</button><button type="button" data-page="/notes.html">笔记</button><button type="button" data-page="/history.html" class="on">历史</button></nav><button type="button" id="fnSetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button></div>
+<script>/* 同步注入统一导航：document.write 保证首帧即有导航条，避免版面跳动 */
+(function(){
+var p=location.pathname;
+var local=location.protocol==="file:"||/\/ios\//.test(p);
+document.write('<script src="'+(local?'':'/')+'shared-nav.js"><\/script>');
+document.write('<script src="'+(local?'':'/')+'spa-nav.js"><\/script>');
+})();</script>
+<script>/* 同步注入全站统一 K 线弹窗 */
+(function(){
+var p=location.pathname;
+var local=location.protocol==="file:"||/\/ios\//.test(p);
+document.write('<script src="'+(local?'':'/')+'shared-kline.js"><\/script>');
+})();</script>
+
+<div class="wrap">
+  <div class="top">
+    <div class="ttl"><span class="mark"></span><h1>历史热榜</h1><span class="sub">扶摇 API · 近 1 年每日热榜 TOP30</span></div>
+    <span class="grow"></span>
+    <span class="chip" id="rangeChip">可查 <b>近 1 年</b></span>
+    <button class="btn" id="btnReload" type="button" title="重新读取当前日期">刷新</button>
+  </div>
+
+  <section class="card bar" aria-label="日期选择">
+    <button class="daybtn" id="prevDay" type="button" aria-label="前一天" title="前一天（←）">‹</button>
+    <div class="datepick">
+      <span class="lbl">查询日期</span>
+      <input id="dateInput" type="date" autocomplete="off" aria-label="查询日期">
+      <span class="wk" id="weekday">—</span>
+    </div>
+    <button class="daybtn" id="nextDay" type="button" aria-label="后一天" title="后一天（→）">›</button>
+    <span class="grow"></span>
+    <span class="tip" id="tip" role="status" aria-live="polite"></span>
+    <button class="btn" id="btnToday" type="button">今天</button>
+  </section>
+  <div class="range">可查询范围：<b id="minLabel">—</b> 至 <b id="maxLabel">—</b>（扶摇 API 仅保留近 1 年，按自然日）</div>
+
+  <section class="card board" aria-label="历史热榜榜单">
+    <div class="board-head">
+      <span class="bh-t">每日热榜</span>
+      <span class="bh-date" id="dateTitle">—</span>
+      <span class="chip quote-chip hide" id="quoteChip">当时信息</span>
+      <span class="grow"></span>
+      <span class="chip" id="countChip">读取中</span>
+    </div>
+    <div class="grid hide" id="list" role="list"></div>
+    <div class="state" id="stateBox">
+      <div class="st" id="stateTitle">正在读取当日热榜…</div>
+      <div class="ss" id="stateSub">—</div>
+      <button class="btn hide" id="stateBtn" type="button">重试</button>
+    </div>
+  </section>
+
+  <footer>
+    数据来源：<b>扶摇 API</b> 历史热榜（<code>hot-stock-list-history</code>）· 每只个股右侧补充<b>当时信息</b>（当时价 / 涨跌幅 / 热度 / 涨停标签）：优先取本机该日收盘热榜快照与涨停快照，老日期用历史日 K 收盘价兜底 · 点击任意股票查看 K 线 · 可用键盘 <span class="kbd">←</span> <span class="kbd">→</span> 切换日期
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var listEl = document.getElementById('list');
+  var stateBox = document.getElementById('stateBox');
+  var stateTitle = document.getElementById('stateTitle');
+  var stateSub = document.getElementById('stateSub');
+  var stateBtn = document.getElementById('stateBtn');
+  var dateInput = document.getElementById('dateInput');
+  var weekdayEl = document.getElementById('weekday');
+  var dateTitle = document.getElementById('dateTitle');
+  var countChip = document.getElementById('countChip');
+  var prevBtn = document.getElementById('prevDay');
+  var nextBtn = document.getElementById('nextDay');
+  var todayBtn = document.getElementById('btnToday');
+  var reloadBtn = document.getElementById('btnReload');
+  var tipEl = document.getElementById('tip');
+  var quoteChip = document.getElementById('quoteChip');
+  var minLabel = document.getElementById('minLabel');
+  var maxLabel = document.getElementById('maxLabel');
+
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var EX_NAME = { SH: '上交所', SZ: '深交所', BJ: '北交所' };
+  var memCache = {};
+  var reqSeq = 0;
+  var tipTimer = null;
+  var state = { date: '', min: '', max: '', today: '', lastItems: null, lastError: '' };
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function weekdayOf(s) {
+    var d = parseDate(s);
+    return d ? WEEK[d.getDay()] : '—';
+  }
+  function addDays(s, n) {
+    var d = parseDate(s);
+    if (!d) return s;
+    d.setDate(d.getDate() + n);
+    return fmtDate(d);
+  }
+  function initRange() {
+    var now = new Date();
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    state.today = fmtDate(t);
+    state.max = state.today;
+    var y = t.getFullYear() - 1, mo = t.getMonth();
+    var lastDay = new Date(y, mo + 1, 0).getDate();
+    var d = t.getDate();
+    if (d > lastDay) d = lastDay;
+    state.min = fmtDate(new Date(y, mo, d));
+    dateInput.min = state.min;
+    dateInput.max = state.max;
+    minLabel.textContent = state.min;
+    maxLabel.textContent = state.max;
+  }
+
+  function showTip(msg, warn) {
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+    tipEl.textContent = msg || '';
+    tipEl.className = 'tip' + (warn ? ' warn' : '');
+    if (msg) {
+      tipTimer = setTimeout(function () { tipEl.textContent = ''; tipEl.className = 'tip'; }, 4500);
+    }
+  }
+  function updateHead(date) {
+    weekdayEl.textContent = weekdayOf(date);
+    dateTitle.textContent = date + ' · ' + weekdayOf(date);
+  }
+  function syncButtons() {
+    var d = state.date;
+    prevBtn.disabled = !d || d <= state.min;
+    nextBtn.disabled = !d || d >= state.max;
+    todayBtn.disabled = d === state.today;
+  }
+  function setDateInput(v) {
+    state.date = v;
+    dateInput.value = v;
+    updateHead(v);
+    syncButtons();
+  }
+
+  function showState(kind, title, sub) {
+    listEl.classList.add('hide');
+    stateBox.classList.remove('hide');
+    stateBox.removeAttribute('data-kind');
+    stateBox.setAttribute('data-kind', kind);
+    stateTitle.textContent = title || '';
+    stateSub.textContent = sub || '';
+    stateBtn.classList.toggle('hide', kind !== 'error');
+  }
+  function showList(items) {
+    stateBox.classList.add('hide');
+    listEl.classList.remove('hide');
+  }
+
+  function exOf(it) {
+    var th = String((it && it.thscode) || '');
+    var m = /\.([A-Za-z]{2})$/.exec(th);
+    if (m) return m[1].toUpperCase();
+    var tk = String((it && it.ticker) || '');
+    if (/^(6|9)/.test(tk)) return 'SH';
+    if (/^(0|2|3)/.test(tk)) return 'SZ';
+    if (/^(4|8)/.test(tk)) return 'BJ';
+    return '';
+  }
+  function tickerOf(it) {
+    var tk = String((it && it.ticker) || '');
+    if (tk) return tk;
+    var th = String((it && it.thscode) || '');
+    return th.replace(/\.[A-Za-z]{2}$/, '');
+  }
+
+  /* 当时信息格式化：价格 / 涨跌幅（红涨绿跌）/ 热度 / 涨停标签 */
+  function finiteNum(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+  function fmtPrice(v) {
+    var n = finiteNum(v);
+    return n === null ? '' : n.toFixed(2);
+  }
+  function fmtPct(v) {
+    var n = finiteNum(v);
+    if (n === null) return '';
+    return (n > 0 ? '+' : '') + n.toFixed(2) + '%';
+  }
+  function fmtHeat(v) {
+    var n = finiteNum(v);
+    if (n === null) return '';
+    if (n >= 1e8) return (n / 1e8).toFixed(2) + '亿';
+    if (n >= 1e4) return (n / 1e4).toFixed(1) + '万';
+    return String(Math.round(n));
+  }
+  function quoteSourceText(src) {
+    if (src === 'record') return '本机快照';
+    if (src === 'kline') return '收盘K线';
+    if (src === 'mixed') return '快照+K线';
+    return '';
+  }
+  function updateQuoteChip(j) {
+    if (!quoteChip) return;
+    var src = j && j.quoteSource;
+    if (!src || src === 'none') {
+      quoteChip.classList.add('hide');
+      return;
+    }
+    var txt = '';
+    if (src === 'record') {
+      var at = j.snapshot && j.snapshot.capturedAt ? String(j.snapshot.capturedAt).replace(/^.*?(\d{2}:\d{2}).*$/, '$1') : '';
+      txt = '当时信息 · 本机快照' + (at ? ' ' + at : '');
+    } else if (src === 'mixed') {
+      txt = '当时信息 · 本机快照 + 收盘K线';
+    } else {
+      txt = '当时信息 · 历史收盘K线';
+    }
+    quoteChip.textContent = txt;
+    quoteChip.classList.remove('hide');
+  }
+
+  function renderItems(date, items) {
+    listEl.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it, idx) {
+      var rank = Number(it && it.rank) || (idx + 1);
+      var name = String((it && it.name) || '').trim() || ('#' + rank);
+      var ticker = tickerOf(it);
+      var ex = exOf(it);
+      var thscode = String((it && it.thscode) || (ticker && ex ? ticker + '.' + ex : ticker));
+      var price = finiteNum(it && it.price);
+      var pct = finiteNum(it && it.changePct);
+      var heat = finiteNum(it && it.heat);
+      var limitLabel = String((it && it.limitLabel) || '').trim();
+      var limitReason = String((it && it.limitReason) || '').trim();
+      var srcTxt = quoteSourceText(it && it.quoteSource);
+      var snapAt = String((it && it.snapshotAt) || '').trim();
+
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'row';
+      row.setAttribute('role', 'listitem');
+      row.setAttribute('data-thscode', thscode);
+      row.setAttribute('data-name', name);
+      var tipParts = [name + (ticker ? ' ' + ticker : '') + ' · 点击查看 K 线'];
+      if (price !== null || pct !== null) {
+        tipParts.push('当时：' + (price !== null ? price.toFixed(2) : '—') + ' / ' + (pct !== null ? fmtPct(pct) : '—'));
+      }
+      if (heat !== null) tipParts.push('热度 ' + fmtHeat(heat));
+      if (limitLabel) tipParts.push(limitLabel + (limitReason ? '（' + limitReason + '）' : ''));
+      if (srcTxt) tipParts.push('来源：' + srcTxt + (snapAt ? ' ' + snapAt : ''));
+      row.title = tipParts.join(' / ');
+
+      var rk = document.createElement('span');
+      rk.className = 'rank' + (rank <= 3 ? ' top' : (rank <= 10 ? ' mid' : ''));
+      rk.textContent = String(rank);
+
+      /* 股票主体：名称代码行 + 热度/涨停/原因行 */
+      var st = document.createElement('span');
+      st.className = 'stock';
+      var stTop = document.createElement('span');
+      stTop.className = 'stock-top';
+      var nm = document.createElement('span');
+      nm.className = 'name';
+      nm.textContent = name;
+      stTop.appendChild(nm);
+      var cd = document.createElement('span');
+      cd.className = 'code';
+      var tkEl = document.createElement('span');
+      tkEl.className = 'tk';
+      tkEl.textContent = ticker || '—';
+      cd.appendChild(tkEl);
+      if (ex) {
+        var exEl = document.createElement('span');
+        exEl.className = 'ex';
+        exEl.textContent = ex;
+        if (EX_NAME[ex]) exEl.title = EX_NAME[ex];
+        cd.appendChild(exEl);
+      }
+      stTop.appendChild(cd);
+      st.appendChild(stTop);
+
+      var stSub = document.createElement('span');
+      stSub.className = 'stock-sub';
+      if (heat !== null) {
+        var ht = document.createElement('span');
+        ht.className = 'heat';
+        ht.textContent = '热度 ' + fmtHeat(heat);
+        stSub.appendChild(ht);
+      }
+      if (limitLabel) {
+        var tg = document.createElement('span');
+        tg.className = 'tag-limit' + (/炸板|开板/.test(limitLabel) ? ' broken' : (/\d+连板|涨停/.test(limitLabel) ? ' hot' : ''));
+        tg.textContent = limitLabel;
+        if (limitReason) tg.title = limitLabel + '：' + limitReason;
+        stSub.appendChild(tg);
+      }
+      if (limitReason) {
+        var rs = document.createElement('span');
+        rs.className = 'limit-reason';
+        rs.textContent = limitReason;
+        rs.title = limitReason;
+        stSub.appendChild(rs);
+      }
+      if (stSub.childNodes.length) st.appendChild(stSub);
+
+      /* 右侧：当时价格 + 涨跌幅 */
+      var qt = document.createElement('span');
+      qt.className = 'quote' + (price === null && pct === null ? ' na' : '');
+      var qtTop = document.createElement('span');
+      qtTop.className = 'quote-top';
+      var pr = document.createElement('span');
+      pr.className = 'price';
+      pr.textContent = price !== null ? price.toFixed(2) : '—';
+      qtTop.appendChild(pr);
+      if (pct !== null) {
+        var pc = document.createElement('span');
+        pc.className = 'pct ' + (pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat');
+        pc.textContent = fmtPct(pct);
+        qtTop.appendChild(pc);
+      }
+      qt.appendChild(qtTop);
+      if (srcTxt) {
+        var qs = document.createElement('span');
+        qs.className = 'quote-src';
+        qs.textContent = srcTxt;
+        if (snapAt) qs.title = srcTxt + ' · ' + snapAt;
+        qt.appendChild(qs);
+      }
+
+      row.appendChild(rk);
+      row.appendChild(st);
+      row.appendChild(qt);
+      frag.appendChild(row);
+    });
+    listEl.appendChild(frag);
+  }
+
+  function cacheable(date) {
+    return date < state.today;
+  }
+
+  function fetchDate(date) {
+    if (cacheable(date) && memCache[date]) return Promise.resolve(memCache[date]);
+    return fetch('/api/hot-history?date=' + encodeURIComponent(date), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('服务返回 HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.error) || '接口返回异常');
+        if (cacheable(date)) memCache[date] = j;
+        return j;
+      });
+  }
+
+  function loadDate(date, opts) {
+    opts = opts || {};
+    var seq = ++reqSeq;
+    state.lastError = '';
+    state.lastItems = null;
+    updateHead(date);
+    syncButtons();
+    countChip.textContent = '读取中';
+    if (quoteChip) quoteChip.classList.add('hide');
+    showState('loading', '正在读取当日热榜…', date + ' · 扶摇 API 历史热榜');
+    fetchDate(date).then(function (j) {
+      if (seq !== reqSeq) return;
+      var items = Array.isArray(j.items) ? j.items.slice() : [];
+      items.sort(function (a, b) { return (Number(a && a.rank) || 999) - (Number(b && b.rank) || 999); });
+      state.lastItems = items;
+      var actualDate = (j.date && /^\d{4}-\d{2}-\d{2}$/.test(j.date)) ? j.date : date;
+      if (actualDate !== state.date) { setDateInput(actualDate); }
+      countChip.textContent = items.length + ' 只';
+      updateQuoteChip(j);
+      if (!items.length) {
+        showState('empty', '这一天暂无热榜数据', '换前一天 / 后一天试试；扶摇 API 历史热榜仅保留近 1 年，按自然日查询。');
+        return;
+      }
+      renderItems(actualDate, items);
+      showList(items);
+    }).catch(function (err) {
+      if (seq !== reqSeq) return;
+      var msg = String((err && err.message) || err || '未知错误');
+      if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) msg = '连不上本机服务（127.0.0.1:8790），请确认「聚焦」服务已启动。';
+      state.lastError = msg;
+      countChip.textContent = '读取失败';
+      if (quoteChip) quoteChip.classList.add('hide');
+      showState('error', '读取失败', msg);
+    });
+  }
+
+  function go(date, opts) {
+    setDateInput(date);
+    loadDate(date, opts);
+  }
+
+  function requestDate(v) {
+    if (!parseDate(v)) return;
+    if (v < state.min || v > state.max) {
+      var c = v < state.min ? state.min : state.max;
+      var why = v < state.min ? '超过 1 年范围，已跳到最早可查日期 ' + state.min : '不能查询未来日期，已回到今天 ' + state.today;
+      go(c);
+      showTip(why, true);
+      return;
+    }
+    showTip('', false);
+    go(v);
+  }
+
+  dateInput.addEventListener('change', function () { requestDate(dateInput.value); });
+  prevBtn.addEventListener('click', function () {
+    if (prevBtn.disabled) return;
+    showTip('', false);
+    go(addDays(state.date, -1));
+  });
+  nextBtn.addEventListener('click', function () {
+    if (nextBtn.disabled) return;
+    showTip('', false);
+    go(addDays(state.date, 1));
+  });
+  todayBtn.addEventListener('click', function () {
+    if (todayBtn.disabled) return;
+    showTip('', false);
+    go(state.today);
+  });
+  reloadBtn.addEventListener('click', function () {
+    showTip('', false);
+    delete memCache[state.date];
+    loadDate(state.date, { force: true });
+  });
+  stateBtn.addEventListener('click', function () {
+    loadDate(state.date);
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.row') : null;
+    if (!row) return;
+    var thscode = row.getAttribute('data-thscode') || '';
+    var name = row.getAttribute('data-name') || '';
+    if (!thscode) return;
+    /* 历史热榜当前显示的榜单顺序（按名次升序）带进 K 线，上一名/下一名照当日榜单走 */
+    var rankList = [];
+    (state.lastItems || []).forEach(function (it) {
+      var th = String((it && it.thscode) || '').trim().toUpperCase();
+      if (!/^[0-9]{6}\.(SH|SZ|BJ)$/.test(th)) {
+        var tk = tickerOf(it), ex = exOf(it);
+        th = (tk && ex) ? (tk + '.' + ex) : '';
+      }
+      if (th) rankList.push({ code: th, name: String((it && it.name) || '').trim() || th });
+    });
+    if (window.FuyaoKline && typeof window.FuyaoKline.open === 'function') {
+      var opt = { date: state.date };
+      if (rankList.length) opt.rank = { list: rankList };
+      window.FuyaoKline.open(thscode.toUpperCase(), name, opt);
+    } else {
+      showTip('K 线组件未加载，请刷新页面重试', true);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    var tag = t && t.tagName ? t.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (e.key === 'ArrowLeft' && !prevBtn.disabled) { e.preventDefault(); prevBtn.click(); }
+    else if (e.key === 'ArrowRight' && !nextBtn.disabled) { e.preventDefault(); nextBtn.click(); }
+  });
+
+  window.addEventListener('popstate', function () {
+    var m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search || '');
+    if (m && parseDate(m[1]) && m[1] >= state.min && m[1] <= state.max && m[1] !== state.date) {
+      setDateInput(m[1]); loadDate(m[1]);
+    }
+  });
+
+  initRange();
+  var qs = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search || '');
+  var initial = (qs && parseDate(qs[1]) && qs[1] >= state.min && qs[1] <= state.max) ? qs[1] : state.today;
+  go(initial);
+})();
+</script>
+<script>(function(){var p=location.pathname;var local=location.protocol==='file:'||/\/ios\//.test(p);document.write('<script src="'+(local?'':'/')+'shared-settings.js"><\/script>');})();</script>
+<script src="shared-sync.js"></script>
+<script src="update-check.js"></script>
+<script src="shared-notice.js"></script>
+<script>/* 全站统一外观设置 */
+(function(){var p=location.pathname;var local=location.protocol==="file:"||/\/ios\//.test(p);document.write('<script src="'+(local?'':'/')+'shared-theme-ui.js"><\/script>');})();</script>
+</body>
+</html>

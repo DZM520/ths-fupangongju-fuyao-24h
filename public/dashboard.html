@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="热榜">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png?v=13.8.4">
+<link rel="icon" href="/icon-192.png?v=13.8.5">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -901,6 +901,80 @@ body.on-light .ghost:hover{color:#c2410c}
 body.on-light footer{color:#5d6f8c}
 </style>
 <style id="hidePageTitle">header h1{display:none!important}header.plan-head h1{display:none!important}</style>
+<style id="mobileFreqCss">
+/* 手机端高频页：和 24h 同一个 body 背景与主题变量，不另起一套页面/网络请求 */
+#mfBtn{display:none}
+#mfPage{display:none}
+body.mf-open{overflow-x:hidden!important}
+body.mf-open .shell,body.mf-open .drawer-mask,body.mf-open .drawer-handle{display:none!important}
+body.mf-open #mfPage{display:block}
+#mfPage{max-width:640px;margin:0 auto;padding:0 0 calc(18px + env(safe-area-inset-bottom));color:var(--text)}
+.mf-head{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.mf-head .ghost{flex:0 0 auto;padding:7px 10px;font-size:12px;border-radius:9px;min-height:32px}
+.mf-headtitle{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.mf-headtitle b{font-size:15px;letter-spacing:.2px;white-space:nowrap}
+.mf-headtitle span{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-controls{padding:8px 10px;margin-bottom:8px}
+.mf-controls .mf-row{display:flex;align-items:center;gap:6px;width:100%}
+.mf-controls .mf-row+.mf-row{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+#mfPage .seg{display:inline-flex;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+#mfPage .seg button{border:none;background:transparent;color:var(--dim);padding:5px 8px;font-size:11.5px;font-weight:600;border-radius:6px;line-height:1.3;min-height:26px}
+#mfPage .seg button.on{background:linear-gradient(135deg,#ff9a5e,#e8590c);color:#04121f}
+#mfPage .mf-range{margin-left:auto}
+.mf-meta{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mf-sortbtn{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--accent);border-radius:7px;padding:4px 8px;font-size:10.5px;font-weight:600;line-height:1.3;min-height:24px}
+.mf-list{display:block;min-height:120px}
+.mf-item{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:4px;align-items:center;padding:7px 9px 6px;margin-bottom:6px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.028);content-visibility:auto;contain-intrinsic-size:76px}
+.mf-ix{grid-row:1;font-size:11px;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+.mf-main{grid-row:1;min-width:0;display:flex;align-items:center;gap:5px}
+.mf-name{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px dashed rgba(255,154,94,.42);cursor:pointer;max-width:9em}
+.mf-delta{font-size:9.5px;font-weight:700;font-style:normal;flex:0 0 auto}
+.mf-delta.up{color:#ff5f57}.mf-delta.down{color:#12a150}.mf-delta.flat{color:var(--dim)}
+.mf-lead{margin-left:auto;flex:0 0 auto;font-size:10px;color:var(--dim);white-space:nowrap}
+.mf-lead b{font-size:13px;color:var(--accent);margin-left:2px}
+.mf-seq{grid-column:1/-1;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;padding:5px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.mf-seq::-webkit-scrollbar{display:none}
+.mf-rk{flex:0 0 auto;font-style:normal;font-size:10px;line-height:1;padding:3px 0;width:20px;text-align:center;border-radius:4px;background:rgba(255,255,255,.06);color:var(--dim);font-variant-numeric:tabular-nums}
+.mf-rk.empty{background:transparent;opacity:.35}
+.mf-rk.over{opacity:.35;background:transparent}
+.mf-rk.hot{background:rgba(255,82,82,.16);color:#ff7675;font-weight:600}
+.mf-rk.best.hot{background:rgba(255,82,82,.3);color:#ff5252;font-weight:700}
+.mf-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 9px;font-size:10px;color:var(--dim);line-height:1.45}
+.mf-stats b{color:var(--text);font-weight:600;margin-left:2px}
+.mf-stats .em b{color:#4fc3f7}
+.mf-more{display:block;width:100%;margin:2px 0 0;padding:8px 10px;border:1px dashed var(--line);background:transparent;color:var(--accent);border-radius:9px;font-size:11.5px;font-weight:600}
+.mf-empty{padding:28px 12px;text-align:center;color:var(--dim);font-size:12px;line-height:1.7}
+.mf-sk{padding:9px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.mf-sk i{display:block;height:9px;border-radius:4px;background:rgba(255,255,255,.07);margin:6px 0}
+.mf-sk i:nth-child(1){width:38%}.mf-sk i:nth-child(2){width:85%}.mf-sk i:nth-child(3){width:60%}
+body.on-light #mfPage .seg{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}
+body.on-light #mfPage .seg button{color:#4a5f78}
+body.on-light #mfPage .seg button.on{color:#04121f}
+body.on-light .mf-item{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.12)}
+body.on-light .mf-rk{background:rgba(0,0,0,.05)}
+body.on-light .mf-rk.hot{background:rgba(198,40,40,.12);color:#c62828}
+body.on-light .mf-rk.best.hot{background:rgba(198,40,40,.2);color:#c62828}
+body.on-light .mf-delta.up{color:#d93025}
+body.on-light .mf-delta.down{color:#0b8043}
+body.on-light .mf-stats .em b{color:#0277bd}
+body.on-light .mf-sortbtn{background:rgba(255,255,255,.82);border-color:rgba(0,0,0,.14);color:#c2410c}
+body.on-light .mf-sk i{background:rgba(0,0,0,.07)}
+@media(max-width:640px){
+  .exp-controls{display:flex;align-items:center;justify-content:flex-start;gap:4px;row-gap:6px;flex-wrap:wrap;min-width:0;width:100%}
+  .exp-controls>.exp-days,.exp-controls>.exp-switches,.exp-controls>.cover-inline,.exp-controls>#mfBtn,.exp-controls>#fnSetBtn{flex:0 0 auto}
+  .exp-controls .exp-switches{gap:5px}
+  .exp-controls .sw{flex:0 0 auto}
+  .exp-controls .cover-inline{margin-left:auto!important}
+  #mfBtn{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 4px!important;font-size:11px!important;line-height:1!important;border-radius:7px;flex:0 0 auto;font-weight:600;color:#ff9a5e;border:1px solid rgba(255,154,94,.38);background:rgba(255,154,94,.10)}
+  body.on-light #mfBtn{color:#c2410c;border-color:rgba(194,65,12,.32);background:rgba(194,65,12,.08)}
+  .exp-controls #fnSetBtn{margin:0!important;width:24px!important;height:24px!important;min-height:24px!important;max-height:24px!important;padding:0!important;font-size:0!important;gap:0!important;justify-content:center!important;flex:0 0 auto}
+  .exp-controls #fnSetBtn svg{width:13px!important;height:13px!important}
+}
+@media(max-width:340px){
+  .exp-controls .sw span{display:none}
+  .exp-controls .sw{font-size:0;gap:0}
+}
+</style>
 <link id="fnUnifiedCss" rel="stylesheet" href="unified.css"></head>
 <body>
 <script>/* 首屏字体预应用（背景由 theme-bg.js 统一处理） */
@@ -1074,6 +1148,7 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
             <label class="sw" title="错过整点后，启动或恢复网络时补抓漏掉的档位"><input type="checkbox" id="autoCatchUp"><span class="lbl-full">自动补抓</span><span class="lbl-short">补抓</span></label>
           </div>
           <span class="cover-inline" title="近 7 天整点覆盖率">覆盖 <b id="stCover">—</b></span>
+          <button type="button" class="ghost" id="mfBtn" title="查看高频上榜">高频</button>
         </div>
       </div>
       <div class="msg" id="catchUpMsg"></div>
@@ -1381,6 +1456,25 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
   </main>
 </div>
 
+<div id="mfPage" aria-hidden="true">
+  <header class="mf-head">
+    <button type="button" class="ghost" id="mfBack" aria-label="返回 24h">‹ 24h</button>
+    <div class="mf-headtitle"><b>高频上榜</b><span id="mfMeta">统计中…</span></div>
+    <button type="button" class="ghost" id="mfRefresh">刷新</button>
+  </header>
+  <div class="panel mf-controls">
+    <div class="mf-row">
+      <div class="seg" id="mfSrcSeg"><button type="button" data-src="ths">同花顺</button><button type="button" data-src="em">东财</button></div>
+      <div class="seg mf-range" id="mfRangeSeg"><button type="button" data-hours="24">近1天</button><button type="button" data-hours="72">近3天</button><button type="button" data-hours="168">近7天</button></div>
+    </div>
+    <div class="mf-row">
+      <span class="mf-meta" id="mfNote">上榜=进前20名 · 前10名次数另计</span>
+      <button type="button" class="mf-sortbtn" id="mfSortBtn">按上榜</button>
+    </div>
+  </div>
+  <div class="mf-list" id="mfList"><div class="mf-empty">加载中…</div></div>
+</div>
+
 <div class="drawer-mask" id="drawerMask"></div>
 <div class="drawer-handle" id="drawerHandle">›</div>
 
@@ -1596,7 +1690,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.4';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.5';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -1638,10 +1732,12 @@ function renderStreakTag(ticker) {
     const tip = st.status === 'loading'
       ? '连板数据加载中…'
       : st.mode === 'unavailable'
-        ? '当前设备只缓存最新涨停池，这一档的连板请在电脑端查看'
-        : st.status === 'none'
-          ? '这一档没有匹配到涨停池数据'
-          : '该时点未涨停，没有连板数';
+        ? '这一档匹配不到对应交易日的涨停池'
+        : st.mode === 'error'
+          ? '连板数据暂时取不到，稍后重试'
+          : st.status === 'none'
+            ? '这一档没有匹配到涨停池数据'
+            : '该时点未涨停，没有连板数';
     return '<span class="lb-none" title="' + tip + '">—</span>';
   }
   // 只显示连续涨停次数 streak（9天6板这类非连续的不算，streak=1 即首板）
@@ -1700,7 +1796,10 @@ async function loadStreakForDay(recOrDay) {
         from: (r && r.from) || '',
         mode: (r && r.mode) || '',
       };
-      streakDayCache[key] = rec;
+      /* 只有拿到有效口径才写缓存；网络失败/日期未命中不锁死，下一次点这档还会重试 */
+      if (r && r.ok && rec.mode !== 'error' && rec.mode !== 'unavailable') {
+        streakDayCache[key] = rec;
+      }
       if (curStreakDay === key) {
         curStreakState = {
           status: Object.keys(map).length ? 'ok' : 'none',
@@ -2655,7 +2754,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.4';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.5';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     if (window.__setShowPane) window.__setShowPane('conn');
     if ($('setUserVer')) $('setUserVer').textContent = '本地数据 · v' + appVer;
@@ -3907,35 +4006,30 @@ if ('serviceWorker' in navigator) {
 <script src="shared-sync.js"></script>
 
 <script src="update-check.js"></script>
+<script src="shared-notice.js"></script>
+<script src="mobile-freq.js"></script>
 <script>
-/* 手机端：顶部导航条已在 CSS 里整条收起，这里把「设置」按钮搬到「刷新」下方的空白处，
-   保证设置仍能打开。按钮的点击事件由 shared-nav.js 直接绑在 #fnSetBtn 上，
-   移动节点不会丢事件；桌面端保持原样，按钮留在导航条里。 */
+/* 手机端把「设置」移到操作栏「高频」右侧：覆盖 → 高频 → 设置，桌面端保持在导航条。
+   统一导航在顶部同步注入，DOM 到位后一次摆放即可；窗口旋转/缩放时重排。 */
 (function(){
   var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : null;
   function slot(){ return document.querySelector('.exp-panel .cover-inline') || document.querySelector('.cover-inline'); }
-  function toPanel(){
-    var b = document.getElementById('fnSetBtn'), c = slot();
-    if (!b || !c) return false;
-    if (b.previousElementSibling !== c) { b.setAttribute('data-moved','1'); c.insertAdjacentElement('afterend', b); }
-    return true;
+  function mfEntry(){ return document.getElementById('mfBtn'); }
+  function place(){
+    var b = document.getElementById('fnSetBtn'), c = slot(), m = mfEntry(), bar = document.getElementById('fnBar');
+    if (!b || !c || !m) return;
+    if (mq && mq.matches) {
+      if (c.nextElementSibling !== m) c.insertAdjacentElement('afterend', m);
+      if (m.nextElementSibling !== b) m.insertAdjacentElement('afterend', b);
+      b.setAttribute('data-moved', '1');
+    } else if (b.getAttribute('data-moved')) {
+      b.removeAttribute('data-moved');
+      if (bar) bar.appendChild(b);
+    }
   }
-  function toBar(){
-    var b = document.getElementById('fnSetBtn'), bar = document.getElementById('fnBar');
-    if (!b || !bar) return;
-    if (b.getAttribute('data-moved')) { b.removeAttribute('data-moved'); bar.appendChild(b); }
-    bar.style.removeProperty('display');
-  }
-  function sync(){
-    if (!mq) return;
-    if (mq.matches) {
-      if (toPanel()) return;
-      var n = 0, t = setInterval(function(){ n++; if (toPanel() || n > 60) clearInterval(t); }, 50);
-    } else { toBar(); }
-  }
-  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
-  else sync();
+  if (mq && mq.addEventListener) mq.addEventListener('change', place);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
+  else place();
 })();
 </script>
 </body>

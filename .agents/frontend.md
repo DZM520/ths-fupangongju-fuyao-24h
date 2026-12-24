@@ -63,7 +63,7 @@
 ## 6. 移动端（WebView）与 Pages
 
 - 资源走 `file:///android_asset/www/...`，短路由由 `shared-nav.js` 映射成 `xxx.html`。
-- **13.7.20 起 APK 只剩 24h 一页**；web/http 与电脑端有 7 页（24h / 排名 / 高频 / 连板 / 情绪 / 笔记 / 历史）。`spa-nav.js` 手机端 `slice(0,1)` 只预载首页，是性能设计，不要改。
+- **13.7.20 起 APK 只剩 24h 一页**；web/http 与电脑端有 7 页（24h / 排名 / 高频 / 连板 / 情绪 / 笔记 / 历史）。手机高频页是 `dashboard.html` 内的 `#mfPage` 视图（`public\mobile-freq.js`，复用 24h body 主题背景与 Android `/api/records/range`），不单独打包 `freq.html`。手机操作栏顺序为 覆盖 → 高频 → 设置，`shared-nav.js` 手机端 `slice(0,1)` 只预载首页，是性能设计，不要改。
 - 安全区：底部留 `env(safe-area-inset-bottom)`。
 - 长按不弹菜单（13.7.9 起），菜单只从右下角「⋯」打开。
 - 手机榜单（≤640px）：`table-layout:auto`，不输出 `<colgroup>`；保留单元格但 `width:0;visibility:hidden` 隐藏列（不要 `display:none`，会错位）；概念列不限宽，整表横向滑动。

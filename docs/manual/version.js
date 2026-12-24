@@ -1,12 +1,12 @@
 /* 本机更新清单：电脑端服务随项目一起升级，手机 App 通过它判断是否有新版。 */
 window.FuyaoVersion = {
-  version: '13.8.4',
+  version: '13.8.5',
   apk: 'https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk',
   exe: 'https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN.exe',
   date: '2026-12-24',
-  notes: '更新检查改走独立固定地址，更换 GitHub 用户名或仓库名后仍可收到升级提示；清理已失效的备用更新源。',
-  apkSha: '1c6eeac63bbc0067ecd9b7599c7e72814c1d590b87881c667b1fc96181017ddb',
-  exeSha: '8e50c32492c97785e52e8506a5f8633c6b7190efabc80c134edae884573138a1',
+  notes: '手机端 24h 修复连板数与概念列，新增高频上榜页并把操作栏排成 覆盖→高频→设置 一列；补齐系统公告弹窗能力。',
+  apkSha: '76c26c78dcd0ec0a89c2c9143282176fadcf8f487b07fb037dcb4092bb5228e7',
+  exeSha: '78f73d6f146204aff108aae3d2d01d730c32f375d85d00b2c927a7334c036f68',
   apkSize: '1.6 MB',
   exeSize: '33.5 MB',
   url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
