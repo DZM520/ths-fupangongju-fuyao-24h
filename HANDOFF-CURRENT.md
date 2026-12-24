@@ -35,7 +35,7 @@
 - 早前记录新组织曾对 OAuth token 写 Contents API 返回 403；2026-12-24 实测用凭据管理器 `git:https://github.com` 的 token 写固定组织仓库 `notice.js` / `version.js` 成功（`publish-notice.ps1` 等脚本可直接用）。若后续再遇 403，改用已登录 GitHub 的内置浏览器网页提交（不要为此放开组织第三方权限，也不要写入令牌）。
 - 旧 13.8.3 客户端可通过旧 Pages 发现 13.8.4；若在未升级前就改个人用户名，旧 Pages 域名和旧客户端的自动更新会失效，因此仍须保持「先发过渡版 → 老用户升级 → 再改用户名」的顺序。
 - 其他旧遗留：本机到 `api.github.com` 偶发连接重置，Contents/Release API 失败重试即可；笔记页本地模式是正常降级路径。
-- 本机没有 git 可执行文件（`.git` 存在）；本轮发版通过 `publish.ps1` + GitHub API 完成，后续有 git 时按白名单提交源码与 docs 改动。安卓硬件返回键关闭 `#mfPage` 未实现（当前仍走 WebView canGoBack/退出）。
+- 本机没有 git 可执行文件（`.git` 存在）；本轮发版通过 `publish.ps1` + GitHub API 完成，源码/页面/文档已按白名单用 Git Data API 提交到 main（commit `b8fb2da84b620e4257ba8b90a016d5d32fc43ce0`）。安卓硬件返回键关闭 `#mfPage` 未实现（当前仍走 WebView canGoBack/退出）。
 
 ## 下一步建议
 
