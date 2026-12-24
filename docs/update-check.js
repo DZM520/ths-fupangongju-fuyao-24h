@@ -5,7 +5,7 @@
  *
  * 特性：
  *  - 当前版本从随程序部署的 version.js 读取，不再硬编码（改版本只改 version.js）
- *  - 同时询问多个清单：本机/电脑服务、GitHub Pages、公网 v2、GitHub Release API
+ *  - 同时询问多个清单：本机/电脑服务、独立固定更新地址、GitHub Release API
  *  - 取所有来源里的最高版本，避免某个清单没同步就误报「已是最新」
  *  - 事件委托绑定，设置面板里的按钮、页面上的按钮都能用
  *  - 任何失败都有明确文案，绝不静默无反应
@@ -15,10 +15,8 @@
   if (window.FuyaoUpdate) return;
 
   var REPO = 'DZM520/ths-fupangongju-fuyao-24h';
-  var PAGES_VERSION = 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/version.js';
-  var V2_VERSION = window.__FUYAO_VERSION_URL__ ||
-    'https://fuyao-hot-download-v2.app.workbuddy.host/version.js?sharecode=POGJGT7FPB';
-  var V2_DOWNLOAD = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
+  var FIXED_VERSION = 'https://fuyao-hot-update.github.io/version.js';
+  var DOWNLOAD_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var API_LATEST = 'https://api.github.com/repos/' + REPO + '/releases/latest';
   var IS_FILE = location.protocol === 'file:';
   var SEEN_KEY = 'fuyao_seen_version';
@@ -224,8 +222,7 @@
       if (v) { v.from = 'pc'; v._download = b + '/download.html'; v._apk = b + (v.apk && v.apk.charAt(0) === '/' ? v.apk : '/' + (v.apk || 'FuyaoHotLocal.apk')); }
       return v;
     }));
-    jobs.push(loadManifest(PAGES_VERSION, 5000).then(function (v) { if (v) v.from = 'pages'; return v; }));
-    jobs.push(loadManifest(V2_VERSION, 5000).then(function (v) { if (v) v.from = 'v2'; return v; }));
+    jobs.push(loadManifest(FIXED_VERSION, 5000).then(function (v) { if (v) v.from = 'fixed'; return v; }));
     jobs.push(loadRelease(5000));
     if (IS_FILE) jobs.push(loadManifest(SELF_URL, 1500)); // 至少让「当前版本」可用
 
@@ -237,7 +234,7 @@
       });
       if (!best) return null;
       if (!best._download) {
-        best._download = best.url || (IS_FILE && pcBase() ? pcBase() + '/download.html' : V2_DOWNLOAD);
+        best._download = best.url || (IS_FILE && pcBase() ? pcBase() + '/download.html' : DOWNLOAD_PAGE);
       }
       if (!best._apk) {
         best._apk = best.apk ? (/^https?:\/\//i.test(best.apk) ? best.apk : (pcBase() || '') + '/' + best.apk.replace(/^\//, '')) :

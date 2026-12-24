@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="热榜">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png?v=13.8.3">
+<link rel="icon" href="/icon-192.png?v=13.8.4">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -1596,7 +1596,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.3';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.4';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -2167,8 +2167,8 @@ async function loadLatest() {
 }
 
 /* 公网下载页 / 公网 APK 直链（设置面板「安装包地址」默认值） */
-var PUBLIC_SHARE = 'https://fuyao-hot-download-v2.app.workbuddy.host/?sharecode=POGJGT7FPB';
-var PUBLIC_APK = 'https://fuyao-hot-download-v2.app.workbuddy.host/FuyaoHotLocal.apk?sharecode=POGJGT7FPB';
+var PUBLIC_SHARE = 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/';
+var PUBLIC_APK = 'https://github.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal.apk';
 var publicShare = PUBLIC_SHARE;
 var publicApk = PUBLIC_APK;
 
@@ -2655,7 +2655,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.3';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.4';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     if (window.__setShowPane) window.__setShowPane('conn');
     if ($('setUserVer')) $('setUserVer').textContent = '本地数据 · v' + appVer;
