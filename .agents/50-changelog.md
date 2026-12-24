@@ -51,6 +51,15 @@
 
 ---
 
+## 2026-12-24 · v13.8.6 · 回填 Release v13.8.5 / v13.8.4 更新日志
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\50-changelog.md`
+- 验证：GitHub Release API PATCH v13.8.5(id 496231430)/v13.8.4(id 496152567) 成功；匿名打开两个 Release 页面确认已显示「聚焦 v13.8.5 更新内容」「聚焦 v13.8.4 更新内容」及安装包/下载页；check-all 退出 0
+- 备注：未改代码与版本号；仅更新 GitHub Release 正文和文档记录。
+
+---
+
 ## 2026-12-24 · v13.8.6 · 手机高频自定义工具条 + 系统公告弹窗样式 + 更新日志
 
 - 改动：`public\dashboard.html`
