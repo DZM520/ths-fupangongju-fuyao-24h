@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="热榜">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png?v=13.8.6">
+<link rel="icon" href="/icon-192.png?v=13.8.7">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -1767,7 +1767,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.6';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.7';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -2437,9 +2437,9 @@ $('latestTable').addEventListener('click', (e) => {
 var manageMode = false;
 var selected = new Set();
 
-async function loadRecords() {
+async function loadRecords(force) {
   const M = window.__fnRecsMeta;
-  if (M && Date.now() - M.at < 60000) {
+  if (!force && M && Date.now() - M.at < 60000) {
     recItems = M.items;
     $('recCount').textContent = '全部 ' + M.total + ' 条';
     paintRecords(); updateSelInfo();
@@ -2562,7 +2562,7 @@ async function deleteSelected() {
   if (r.ok) {
     selected.clear();
     setManage(false);
-    loadRecords();
+    loadRecords(true);
     loadStatus();
     loadLatest();
   } else {
@@ -2746,7 +2746,7 @@ async function runCloudSync() {
           (skipHour ? '、同小时已有 ' + skipHour + ' 条' : '') + '，新增 ' + added + ' 条，跳过 ' + skipped + ' 条，失败 ' + failed + ' 条' + src + limText);
       }
     }
-    try { loadLatest(); loadRecords(); } catch (e) {}
+    try { loadLatest(); loadRecords(true); } catch (e) {}
   } catch (e) {
     cloudSay('同步失败：' + (e && e.message ? e.message : e), true);
   } finally {
@@ -2831,7 +2831,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.6';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.7';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     if (window.__setShowPane) window.__setShowPane('conn');
     if ($('setUserVer')) $('setUserVer').textContent = '本地数据 · v' + appVer;
@@ -2886,7 +2886,7 @@ if (NATIVE) {
     if (!NATIVE.testHourly) return;
     $('diagInfo').innerHTML = '正在测试抓取…';
     NATIVE.testHourly();
-    setTimeout(() => { refreshDiag(); loadLatest(); loadRecords(); }, 3500);
+    setTimeout(() => { refreshDiag(); loadLatest(); loadRecords(true); }, 3500);
   });
 
   $('setSave').addEventListener('click', async () => {
@@ -3324,7 +3324,7 @@ $('saveKeyBtn').addEventListener('click', async () => {
     if (r.ok) {
       msg($('keyMsg'), '校验通过（' + r.keyHint + '），已开始自动记录', 'ok');
       $('keyInput').value = '';
-      setTimeout(() => { loadStatus(); loadLatest(); loadRecords(); }, 1200);
+      setTimeout(() => { loadStatus(); loadLatest(); loadRecords(true); }, 1200);
     } else {
       msg($('keyMsg'), '失败：' + (r.error || '校验失败'), 'err');
     }
@@ -3340,7 +3340,7 @@ $('captureBtn').addEventListener('click', async () => {
     const r = await j('/api/capture', { method: 'POST' });
     if (r.ok) {
       msg($('actionMsg'), '已抓取：' + r.record.id + '（' + r.record.count + ' 只）', 'ok');
-      loadStatus(); loadLatest(); loadRecords();
+      loadStatus(); loadLatest(); loadRecords(true);
     } else {
       msg($('actionMsg'), '失败：' + (r.error || '抓取失败'), 'err');
     }
@@ -3377,7 +3377,7 @@ try {
   if (Number.isFinite(_d) && _d > 0) $('exportDays').value = Math.min(_d, 3650);
 } catch (e) {}
 
-$('refreshBtn').addEventListener('click', () => { loadStatus(); loadLatest(); loadRecords(); });
+$('refreshBtn').addEventListener('click', () => { loadStatus(); loadLatest(); loadRecords(true); });
 
 /* ================= v13.8 运营面板：数据健康 / 存储归档 / 备份恢复 / CSV 导入 =================
    只在「本机桌面服务」同源访问时显示（手机 App / GitHub Pages 静态站没有本机数据，不显示也不请求）。 */

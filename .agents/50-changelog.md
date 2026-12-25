@@ -51,6 +51,29 @@
 
 ---
 
+## 2026-12-25 · v13.8.7 · 修复云端同步后记录列表命中 60 秒缓存迟迟不刷新
+
+- 改动：`public\dashboard.html`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 改动：`public\download.html`
+- 改动：`public\pages\*.js`
+- 改动：`docs\download\version.js`
+- 改动：`docs\download\index.html`
+- 验证：基线复现：60s 内缓存时刷新列表 afterDays=0（全部 0 条）；修复后无头 Edge 1440×900 刷新 60 天/1377 条；真实 runCloudSync() 2.1s 完成后立即 60 天/1377 条；390×844、360×740 cached=0/forced=60 无横向溢出；APK 13.8.7（130807，1,666,114 B，sha256 510fa419…de3d）assets 含 loadRecords(force) 且无 freq/pages；EXE 35,319,808 B sha256 9c18c9ac…4a7a；publish.ps1 -SkipBuild 全链路 PASS（Release v13.8.7 两资产 sha 一致、主仓/固定清单/8790 均 13.8.7）；check-all.ps1 exit 0。
+- 备注：本轮同时把 public/*.html 内残留 13.8.6 静态版本号/图标戳统一到 13.8.7 并重建 pages/docs；未改公告与数据。
+
+---
+
+## 2026-12-24 · v13.8.6 · 收尾清理旧安装包、构建中间产物与无头 Edge 缓存
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\release.md`
+- 验证：删除 dist-exe\FuyaoHotSetup-v1383/1384/1385-shell.exe、payload.zip(.bak)、setup-build.sed，安卓 out 除 FuyaoHotLocal.apk 外的中间产物、_shot_notice、工作区 live-verify.cjs、%TEMP% 无头 Edge 缓存 143 个目录（141.5 MB）与 6 张测试截图；保留 v1386 EXE（35,319,808 B sha256 c21336e8…）与 APK（1,666,114 B sha256 a386e13c…）校验未变；check-all 退出 0
+
+---
+
 ## 2026-12-24 · v13.8.6 · 收尾清理临时文件
 
 - 改动：`HANDOFF-CURRENT.md`

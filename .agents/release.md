@@ -58,7 +58,7 @@ python E:\AI\FuyaoHot\fuyao247\scripts\_zip_payload.py         # files=60 zip≈
 # e) python _set_exe_icon.py <exe> <ico>   # IExpress 不支持图标，写 PE 资源
 ```
 
-- `dist-exe\build-setup.ps1` 可全自动出包；异常时按上面四步手工兜底。
+- `dist-exe\build-setup.ps1` 可全自动出包；异常时按上面四步手工兜底。`dist-exe\payload\` 是构建中间目录（可由 `build-setup.ps1` 自动创建并重建，收尾可清理）；手工兜底前先确保该目录存在（`New-Item -ItemType Directory dist-exe\payload -Force`）。
 - 编码：`setup.sed` / `install.cmd` 必须 GBK；`install.ps1` 必须 UTF-8 BOM；`install.ps1` 装到 `%LOCALAPPDATA%\聚焦`。
 - 校验：图标 `ExtractAssociatedIcon` 与源 ico 逐像素比 `maxdiff=0`（第一次 null 等 1 秒重试）；载荷找 `MSCF` → 切 CAB → `expand.exe -F:*` → `payload.zip` SHA256 与本地一致。
 
@@ -112,6 +112,6 @@ $p='https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/version.js?t=' +
 ## 9. 系统公告推送（13.8.5 起）
 
 - 客户端 `public\shared-notice.js`（七个业务页外链 + `_build-pages.js` 快照）：每 60 秒 / 切回前台拉 `https://fuyao-hot-update.github.io/notice.js`（纯 `<script>` JSONP，安卓 file:// 可用）；按公告 `id` 记已读在 `localStorage.fuyao_notice_ack_v1`，未读才弹「系统公告」窗；PC 常驻 SPA 只在顶层页实例化（iframe 子页跳过）。
-- 清单源是 `docs\notice.js`（2026-12-24 已随 13.8.5 发出首条测试公告 `2026-12-24-v1385-test`，线上固定仓库 `notice.js` 与其逐字一致）：改完跑 `pwsh -File scripts\publish-notice.ps1`（校验结构 → 推固定组织仓库 `notice.js` → 轮询 Pages 逐字比对 SHA256，约 1~3 分钟）；`-DryRun` 只校验，`-VerifyOnly` 只查线上。发新公告换新 `id`（已读用户才会再弹）；下架旧公告把该项 `active: false`。
+- 清单源是 `docs\notice.js`（当前线上是「GitHub 更名事项公告」`2026-12-24-github-rename`，13.8.5 时的测试公告 `2026-12-24-v1385-test` 已从清单移除）：改完跑 `pwsh -File scripts\publish-notice.ps1`（校验结构 → 推固定组织仓库 `notice.js` → 轮询 Pages 逐字比对 SHA256，约 1~3 分钟）；`-DryRun` 只校验，`-VerifyOnly` 只查线上。发新公告换新 `id`（已读用户才会再弹）；下架旧公告把该项 `active: false`。
 - 固定组织仓库 `notice.js` 的 Contents API 写入用凭据管理器 `git:https://github.com` 已实测成功；若再遇 403 则用已登录 GitHub 的浏览器网页提交。
-- 老版本（≤13.8.4）没有弹窗组件，收不到公告；必须先把带 `shared-notice.js` 的版本发出去并等用户升级（13.8.5 已于 2026-12-24 发布）。回归：`node scripts\test-notice.js`（需系统 Node 22.23+，项目 runtime\node.exe 的 WebSocket 对 Edge 159 不回包）78 项断言 + `_shot_notice\*.png` 截图；线上实测见 `_shot_notice\live_online_1440x900.png`、`live_online_closed.png`、`live_online_390x844.png`（12 项断言，首屏约 1.8 秒弹出，点「我知道了」后写入 `fuyao_notice_ack_v1` 且刷新不再弹）。
+- 老版本（≤13.8.4）没有弹窗组件，收不到公告；必须先把带 `shared-notice.js` 的版本发出去并等用户升级（13.8.5 已于 2026-12-24 发布）。回归：`node scripts\test-notice.js`（需系统 Node 22.23+，项目 runtime\node.exe 的 WebSocket 对 Edge 159 不回包）78 项断言，运行时自动重建 `_shot_notice\*.png` 截图（测试目录属临时产物，收尾可清）；线上实测见 `.agents\50-changelog.md` 当日记录（1440×900 与 390×844 弹窗、点「我知道了」写入 `fuyao_notice_ack_v1` 后刷新不再弹）。
