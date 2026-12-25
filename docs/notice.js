@@ -3,7 +3,7 @@
  * 发布：改本文件 → pwsh -File scripts\publish-notice.ps1
  * 线上地址：https://fuyao-hot-update.github.io/notice.js
  * 生效范围：13.8.5 及以上版本（PC 网页 / Windows 桌面壳 / 安卓 App）；
- *          客户端每 60 秒拉一次、切回前台立即补查，只对未读公告弹「系统公告」窗。
+ *          客户端每 60 秒拉一次、切回前台立即补查，只对未读且 active 的公告自动弹「系统公告」窗。
  *
  * 字段说明：
  *   updated  清单更新时间（仅备注）
@@ -16,15 +16,37 @@
  *               "! 文本" → 灰色小字提示
  *               其余      → 白色正文
  *             行内支持 **加粗**、[文字](https://链接)；裸网址自动变蓝可点
- *     active  可选，false = 下架不显示（默认 true）
+ *     active  可选，false = 不再自动弹窗提醒，但保留在「历史公告」里可回看（默认 true）
  */
 window.FuyaoNotices = {
-  updated: '2026-12-24 23:42',
+  updated: '2026-12-25 21:30',
   items: [
+    {
+      id: '2026-12-25-github-rename-huuohuo',
+      title: 'GitHub 更名与地址变更公告',
+      date: '2026-12-25',
+      body: [
+        '# 更名安排',
+        '聚焦计划在近期完成 GitHub 更名：个人用户名由 **DZM520** 改为 **huuohuo**，项目仓库名由 **ths-fupangongju-fuyao-24h** 改为 **fuyao-hot**。改名生效时间以实际操作为准，届时旧链接会切换为新地址。',
+        '# 变更后的地址',
+        '新账号主页：https://github.com/huuohuo',
+        '新仓库地址：https://github.com/huuohuo/fuyao-hot',
+        '新项目主页：https://huuohuo.github.io/fuyao-hot/',
+        '新下载页：https://huuohuo.github.io/fuyao-hot/download/',
+        '原仓库地址、原下载页，以及对应的 Release 页面和收藏夹书签都会随更名变为新地址；旧链接可能失效或仅做临时跳转，请尽快改用上面的新地址。',
+        '# 不受影响的部分',
+        '应用内自动检查更新的固定地址（https://fuyao-hot-update.github.io/version.js）和公告地址（https://fuyao-hot-update.github.io/notice.js）保持不变；已安装的电脑端、安卓端无需重装，仍会正常收到版本更新提示。',
+        '软件功能、本地历史数据和使用方式均不变；需要重新下载安装包时，请从新的下载页获取。',
+        '# 遇到问题请联系',
+        '如果更名后仍出现无法更新、无法下载或其他异常，请发邮件至 **2981447643@qq.com**，并附上使用的版本号和问题截图，我们会尽快处理。',
+        '! 感谢大家一直以来的支持，祝大家一路长红！'
+      ]
+    },
     {
       id: '2026-12-24-github-rename',
       title: 'GitHub 更名事项公告',
       date: '2026-12-24',
+      active: false,
       body: [
         '# 近期更名说明',
         '近期将对聚焦的 GitHub 账号和项目仓库进行更名。更名期间或完成后，旧的仓库链接、下载地址及自动更新地址可能暂时失效，部分用户可能遇到无法检查更新或无法下载新版的情况。',

@@ -159,9 +159,15 @@ public class MainActivity extends Activity {
 
         web.loadUrl("file:///android_asset/www/dashboard.html");
 
-        CaptureJob.ensure(this);
-        AlarmScheduler.scheduleNext(this); // 精确整点闹钟（主要定时）
-        catchUpIfNeeded();
+        // 定时/补抓初始化放到首屏绘制之后，避免启动时和 WebView 抢主线程
+        web.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                try { CaptureJob.ensure(MainActivity.this); } catch (Exception ignored) {}
+                try { AlarmScheduler.scheduleNext(MainActivity.this); } catch (Exception ignored) {}
+                try { catchUpIfNeeded(); } catch (Exception ignored) {}
+            }
+        }, 800);
     }
 
     private ValueCallback<Uri[]> filePathCallback;
@@ -773,6 +779,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String ids() {
             return new JSONArray(Arrays.asList(store.ids())).toString();
+        }
+
+        @JavascriptInterface
+        public String recordsMeta(int limit) {
+            return store.recordsMetaJson(limit);
         }
 
         @JavascriptInterface

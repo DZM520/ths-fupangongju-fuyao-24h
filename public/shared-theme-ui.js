@@ -190,7 +190,10 @@
   function loadDeviceFonts(cb, force) {
     deviceFonts = []; fontSource = 'system'; cb([]);
   }
-  var SIZES = [{ n: '12px', v: 0.88 }, { n: '14px', v: 1 }, { n: '16px', v: 1.12 }, { n: '18px', v: 1.25 }];
+  var SIZES = [
+    { n: '10px', v: 0.75 }, { n: '12px', v: 0.88 }, { n: '14px', v: 1 }, { n: '16px', v: 1.12 },
+    { n: '18px', v: 1.25 }, { n: '20px', v: 1.4 }, { n: '22px', v: 1.55 }
+  ];
   // 十六进制颜色 → rgba（供阴影透明度用）
   function hexToRgba(hex, alpha) {
     var c = String(hex || '#000000').replace('#', '');

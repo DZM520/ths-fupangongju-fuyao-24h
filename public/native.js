@@ -218,8 +218,35 @@
   }
 
   function listRecords(limitRaw) {
-    var ids = parseIds();
     var all = String(limitRaw) === 'all' || String(limitRaw) === '0';
+    var lim = all ? 0 : (Number(limitRaw) || 60);
+    // 安卓：一次桥调用取全部摘要（原生只流式读到 rows 前，不读整份 JSON），
+    // 避免开屏时逐条 readRec 跨桥传几十 MB 卡住 WebView
+    if (N && N.recordsMeta) {
+      var metaRaw = '';
+      try { metaRaw = N.recordsMeta(lim); } catch (e) { metaRaw = ''; }
+      if (metaRaw) {
+        try {
+          var pack = JSON.parse(metaRaw);
+          var arr = pack.items || [];
+          var out = new Array(arr.length);
+          for (var k = 0; k < arr.length; k++) {
+            var m = arr[k] || {};
+            out[k] = {
+              id: m.id,
+              sheetName: m.sheetName || m.id,
+              capturedAt: m.capturedAt || m.id,
+              count: m.count || 0,
+              reason: m.reason || '',
+              previewUrl: '/api/records/' + m.id,
+              xlsxUrl: ''
+            };
+          }
+          return { ok: true, total: pack.total || arr.length, items: out };
+        } catch (e2) {}
+      }
+    }
+    var ids = parseIds();
     var take = all ? ids : ids.slice(0, Number(limitRaw) || 60);
     var items = [];
     take.forEach(function (id) {

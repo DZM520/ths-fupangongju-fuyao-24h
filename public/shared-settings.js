@@ -252,6 +252,7 @@
     '        <div class="fn-set-sec-title">版本更新</div>',
     '        <div class="fn-set-card">',
     '          <div class="fn-set-row"><div class="fn-set-row-ico gray">📖</div><div class="fn-set-row-main"><div class="fn-set-row-t">使用说明</div><div class="fn-set-row-d">安装步骤、首次配置、页面功能、数据备份和常见问题（可离线查看）</div></div><div class="fn-set-row-r"><button type="button" class="ghost" onclick="location.href=\'manual.html\'">查看</button></div></div>',
+    '          <div class="fn-set-row" id="stNoticeHistoryRow"><div class="fn-set-row-ico purple">🔔</div><div class="fn-set-row-main"><div class="fn-set-row-t">历史公告</div><div class="fn-set-row-d">回看往期系统公告与更新通知（已归档的公告也保留在这里）</div></div><div class="fn-set-row-r"><button type="button" class="ghost" id="stNoticeHistoryBtn">查看</button></div></div>',
     '          <div class="fn-set-row" id="stUpdateBox"><div class="fn-set-row-ico orange">↻</div><div class="fn-set-row-main"><div class="fn-set-row-t">检查新版本</div><div class="fn-set-row-d" id="stVerMsg">当前 v…</div></div><div class="fn-set-row-r"><button type="button" class="ghost" id="stCheckUpdate">检查更新</button></div></div>',
     '          <div class="fn-set-row"><div class="fn-set-row-ico gray">ℹ</div><div class="fn-set-row-main"><div class="fn-set-row-t">关于「聚焦」</div><div class="fn-set-row-d">A 股热榜复盘工具 · 数据只保存在你的电脑本机，仅供学习研究，不构成投资建议。</div></div></div>',
     '        </div>',
@@ -339,7 +340,8 @@
         { n: '楷体', v: 'KaiTi,"楷体",serif' }
       ];
       var sizes = [
-        { n: '小', v: 0.9 }, { n: '标准', v: 1 }, { n: '大', v: 1.1 }, { n: '特大', v: 1.2 }
+        { n: '10px', v: 0.75 }, { n: '12px', v: 0.88 }, { n: '14px', v: 1 }, { n: '16px', v: 1.12 },
+        { n: '18px', v: 1.25 }, { n: '20px', v: 1.4 }, { n: '22px', v: 1.55 }
       ];
       var fbtns = fonts.map(function (o) {
         return '<button type="button" class="st-btn' + ((t.fontFamily || '') === o.v ? ' on' : '') + '" data-st-font="' + encodeURIComponent(o.v) + '">' + o.n + '</button>';
@@ -864,6 +866,11 @@
     if ($('stClose')) $('stClose').addEventListener('click', closeSt);
     mask.addEventListener('click', function (e) { if (e.target === mask) closeSt(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mask.classList.contains('open')) closeSt(); });
+    var nh = $('stNoticeHistoryBtn');
+    if (nh) nh.addEventListener('click', function () {
+      closeSt();
+      if (window.FuyaoNoticeCenter && window.FuyaoNoticeCenter.openList) window.FuyaoNoticeCenter.openList();
+    });
     // 版本更新按钮（若 update-check.js 没接管则自行检查）
     var ck = $('stCheckUpdate');
     if (ck) ck.addEventListener('click', function () {

@@ -51,6 +51,25 @@
 
 ---
 
+## 2026-12-25 · v13.8.8 · 托盘恢复空白/开屏卡顿/字号7档/历史公告 + 更名公告
+
+- 改动：`desktop\FuyaoHotDesktop.cs`
+- 改动：`android\src\com\fuyao\hotreco\Store.java`
+- 改动：`android\src\com\fuyao\hotreco\MainActivity.java`
+- 改动：`public\native.js`
+- 改动：`public\dashboard.html`
+- 改动：`public\shared-theme-ui.js`
+- 改动：`public\shared-settings.js`
+- 改动：`public\shared-notice.js`
+- 改动：`docs\notice.js`
+- 改动：`public\version.js`
+- 改动：`public\sw.js`
+- 改动：`android\AndroidManifest.xml`
+- 验证：dev 壳托盘普通 4 轮+最大化 3 轮恢复页面（content check ratio=0.288/0.363）；native.js mock 新路径 recordsMeta[0] 1 次 record 0 次、旧 Native 回退 record 2 次；字号 7 档 1440/390 无横向溢出；历史公告 dashboard+freq 390 实测 2 条、旧公告不再弹；线上 notice.js 53s 生效 SHA 574c90fa…；APK 签名+dex 含 recordsMeta/recordsMetaJson；EXE/APK 已发 v13.8.8，check-all 与 check-release 全 PASS。无 adb，未做真机开屏耗时对比。
+- 备注：本机 8790 实开自动弹出新更名公告；GitHub 实际改名（DZM520→huuohuo、仓库→fuyao-hot）未执行，version.js 链接仍为旧地址
+
+---
+
 ## 2026-12-25 · v13.8.7 · 修复云端同步后记录列表命中 60 秒缓存迟迟不刷新
 
 - 改动：`public\dashboard.html`

@@ -31,8 +31,8 @@
   var LOAD_TIMEOUT_MS = 6000;
   var Z_INDEX = 100300;
 
-  var items = [];          // 当前清单里有效的公告（保持清单顺序：第一条最新）
-  var state = { open: false, view: 'detail', curId: '' };
+  var items = [];          // 清单里的全部公告（active:false 保留用于历史回看，只不自动弹）
+  var state = { open: false, view: 'detail', curId: '', historyMode: false };
   var memAck = {};         // localStorage 不可用时兜底（至少本次打开内不重复弹）
   var loading = false;
   var lastCheckAt = 0;
@@ -102,7 +102,7 @@
     var out = [];
     var seen = {};
     feed.items.forEach(function (it) {
-      if (!it || typeof it !== 'object' || it.active === false) return;
+      if (!it || typeof it !== 'object') return;
       var id = String(it.id == null ? '' : it.id).trim();
       var title = String(it.title == null ? '' : it.title).trim();
       if (!id || !title || seen[id]) return;
@@ -111,7 +111,8 @@
         id: id,
         title: title,
         date: String(it.date == null ? '' : it.date).trim(),
-        body: normalizeBody(it.body)
+        body: normalizeBody(it.body),
+        active: it.active !== false
       });
     });
     return out;
@@ -190,6 +191,7 @@
       '#fnNoticeMask .fn-notice-li-t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#f0f3f7;line-height:1.45}',
       '#fnNoticeMask .fn-notice-li-d{font-size:12px;color:#99a5b3;margin-top:3px;line-height:1.5}',
       '#fnNoticeMask .fn-notice-unread{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#ff5a4f;display:inline-block}',
+      '#fnNoticeMask .fn-notice-archived{flex:0 0 auto;font-size:11px;font-weight:500;color:#8491a0;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:1px 7px;margin-left:auto;line-height:1.5}',
       '#fnNoticeMask .fn-notice-empty{font-size:13px;color:#99a5b3;padding:8px 0}',
       '#fnNoticeMask .fn-notice-foot{flex:0 0 auto;display:flex;gap:12px;padding:0 18px 18px}',
       '#fnNoticeMask .fn-notice-btn{flex:1 1 0;min-width:0;height:48px;padding:0 12px!important;margin:0!important;border-radius:12px!important;font-family:inherit;font-size:15.5px!important;font-weight:600!important;line-height:1!important;cursor:pointer;box-shadow:none!important;background-image:none!important;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}',
@@ -264,20 +266,28 @@
 
   function render() {
     if (!card) return;
-    var cur = findItem(state.curId) || items[0];
-    if (!cur) return;
     if (state.view === 'list') {
       var h = '';
       items.forEach(function (it) {
-        var unread = !isAcked(it.id);
+        var active = it.active !== false;
+        var unread = active && !isAcked(it.id);
         h += '<button type="button" class="fn-notice-list-item" data-id="' + esc(it.id) + '">' +
-          '<span class="fn-notice-li-t">' + (unread ? '<span class="fn-notice-unread" aria-label="未读"></span>' : '') + esc(it.title) + '</span>' +
+          '<span class="fn-notice-li-t">' + (unread ? '<span class="fn-notice-unread" aria-label="未读"></span>' : '') + esc(it.title) +
+          (!active ? '<span class="fn-notice-archived">已归档</span>' : '') + '</span>' +
           (it.date ? '<span class="fn-notice-li-d">' + esc(formatDate(it.date)) + '</span>' : '') +
           '</button>';
       });
-      card.innerHTML = h || '<div class="fn-notice-empty">暂无公告</div>';
-      if (btnMore) btnMore.textContent = '返回';
-      if (btnOk) btnOk.textContent = '我知道了';
+      if (!h) h = '<div class="fn-notice-empty">' + (loading ? '公告加载中…' : '暂无公告') + '</div>';
+      card.innerHTML = h;
+      if (btnMore) { btnMore.style.display = items.length ? '' : 'none'; btnMore.textContent = '返回'; }
+      if (btnOk) btnOk.textContent = state.historyMode ? '关闭' : '我知道了';
+      return;
+    }
+    var cur = findItem(state.curId) || items[0];
+    if (!cur) {
+      card.innerHTML = '<div class="fn-notice-empty">' + (loading ? '公告加载中…' : '暂无公告') + '</div>';
+      if (btnMore) btnMore.style.display = 'none';
+      if (btnOk) btnOk.textContent = state.historyMode ? '关闭' : '我知道了';
       return;
     }
     var html = '<div class="fn-notice-headline">' + esc(cur.title) + '</div>';
@@ -286,19 +296,33 @@
     html += bodyHtml(cur);
     card.innerHTML = html;
     card.scrollTop = 0;
-    if (btnMore) btnMore.textContent = '更多公告';
-    if (btnOk) btnOk.textContent = '我知道了';
+    if (btnMore) { btnMore.style.display = ''; btnMore.textContent = state.historyMode ? '公告列表' : '更多公告'; }
+    if (btnOk) btnOk.textContent = state.historyMode ? '关闭' : '我知道了';
   }
 
-  function show(id, view) {
+  function show(id, view, historyMode) {
     ensureDom();
     var target = findItem(id) || items[0];
     if (!target) return;
     state.open = true;
+    state.historyMode = !!historyMode;
     state.curId = target.id;
     state.view = view === 'list' ? 'list' : 'detail';
     render();
     mask.classList.add('open');
+  }
+
+  // 设置 → 关于与更新 → 历史公告：打开全部公告列表（含已归档），不自动标记已读
+  function openList() {
+    ensureDom();
+    state.open = true;
+    state.historyMode = true;
+    state.view = 'list';
+    var cur = findItem(state.curId) || items[0];
+    if (cur) state.curId = cur.id;
+    render();
+    mask.classList.add('open');
+    if (!items.length) loadFeed();
   }
 
   function close() {
@@ -309,11 +333,13 @@
   function showNextUnread() {
     if (state.open) return;
     for (var i = 0; i < items.length; i++) {
-      if (!isAcked(items[i].id)) { show(items[i].id, 'detail'); return; }
+      if (items[i].active !== false && !isAcked(items[i].id)) { show(items[i].id, 'detail', false); return; }
     }
   }
 
   function ackAndClose() {
+    // 从设置里打开的历史公告只是回看：关闭不写已读、也不再接着弹
+    if (state.historyMode) { close(); return; }
     var id = state.curId;
     close();
     if (id) ack(id);
@@ -345,7 +371,16 @@
     if (!next) return;
     items = next;
     if (state.open) {
-      if (!items.length) { close(); return; }
+      if (!items.length) {
+        if (state.view === 'list' || state.historyMode) render();
+        else close();
+        return;
+      }
+      if (state.view === 'list') {
+        if (!findItem(state.curId)) state.curId = items[0].id;
+        render();
+        return;
+      }
       if (!findItem(state.curId)) {
         close();
         showNextUnread();
@@ -376,6 +411,7 @@
       try { window.FuyaoNotices = backup; } catch (e) {}
       loading = false;
       if (v) applyFeed(v);
+      else if (state.open && state.view === 'list' && !items.length) render();
     }
     sc.onload = function () {
       var v = null;
@@ -416,13 +452,21 @@
     check: function () { loadFeed(); },
     open: function (id) {
       if (!items.length) return;
-      if (id) show(id, 'detail');
-      else { var first = null; for (var i = 0; i < items.length; i++) { if (!isAcked(items[i].id)) { first = items[i]; break; } } show(first ? first.id : items[0].id, 'detail'); }
+      if (id) show(id, 'detail', false);
+      else {
+        var first = null;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].active !== false && !isAcked(items[i].id)) { first = items[i]; break; }
+        }
+        if (!first) for (var j = 0; j < items.length; j++) { if (items[j].active !== false) { first = items[j]; break; } }
+        show(first ? first.id : items[0].id, 'detail', false);
+      }
     },
-    list: function () { if (items.length) show((findItem(state.curId) || items[0]).id, 'list'); },
+    list: function () { if (items.length) show((findItem(state.curId) || items[0]).id, 'list', false); },
+    openList: function () { openList(); },
     ackAll: function () { items.forEach(function (it) { ack(it.id); }); },
     get items() { return items.slice(); },
-    get state() { return { open: state.open, view: state.view, curId: state.curId }; }
+    get state() { return { open: state.open, view: state.view, curId: state.curId, historyMode: state.historyMode }; }
   };
 
   setTimeout(boot, FIRST_DELAY_MS);

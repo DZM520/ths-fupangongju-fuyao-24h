@@ -84,7 +84,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="热榜">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png?v=13.8.7">
+<link rel="icon" href="/icon-192.png?v=13.8.8">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -1464,6 +1464,14 @@ else if(/\/tool\/[^/]*$/.test(p)){up=true;}
                   </div>
                   <div class="fn-set-row-r"><button type="button" class="ghost" id="openManualBtn" onclick="location.href='manual.html'">查看</button></div>
                 </div>
+                <div class="fn-set-row" id="noticeHistoryRow">
+                  <div class="fn-set-row-ico purple">🔔</div>
+                  <div class="fn-set-row-main">
+                    <div class="fn-set-row-t">历史公告</div>
+                    <div class="fn-set-row-d">回看往期系统公告与更新通知（已归档的公告也保留在这里）</div>
+                  </div>
+                  <div class="fn-set-row-r"><button type="button" class="ghost" id="openNoticeHistoryBtn">查看</button></div>
+                </div>
                 <div class="fn-set-row" id="updateBox">
                   <div class="fn-set-row-ico orange">↻</div>
                   <div class="fn-set-row-main">
@@ -1767,7 +1775,7 @@ async function loadStatus() {
   $('keyPanel').style.display = s.configured ? 'none' : 'block';
   // 徽标显示「页面版本」：更新提示与云端 version.js 比对的就是它，
   // 若取服务端运行时版本，旧进程未重启时会永远误判为有新版本。
-  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.7';
+  var _pv = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.8';
   $('verBadge').textContent = 'v' + _pv;
   $('verBadge').title = '页面 v' + _pv + ' · 服务端 v' + (s.version || '未知');
   $('footerInfo').innerHTML = window.innerWidth < 700
@@ -2809,6 +2817,10 @@ $('setModal').addEventListener('click', (e) => { if (e.target === $('setModal'))
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('setModal').style.display === 'flex') closeSet();
 });
+if ($('openNoticeHistoryBtn')) $('openNoticeHistoryBtn').addEventListener('click', function () {
+  closeSet();
+  if (window.FuyaoNoticeCenter && window.FuyaoNoticeCenter.openList) window.FuyaoNoticeCenter.openList();
+});
 
 if (NATIVE) {
   $('setBtn').style.display = 'none';
@@ -2831,7 +2843,7 @@ if (NATIVE) {
     $('setMsg').textContent = '';
     let st = {};
     try { st = JSON.parse(NATIVE.stats() || '{}'); } catch (e) {}
-    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.7';
+    const appVer = (typeof APP_VERSION !== 'undefined' && APP_VERSION) || '13.8.8';
     $('setInfo').textContent = '本机记录 ' + (st.total || 0) + ' 条 · 占用 ' + (st.sizeKb || 0) + ' KB · 版本 v' + appVer;
     if (window.__setShowPane) window.__setShowPane('conn');
     if ($('setUserVer')) $('setUserVer').textContent = '本地数据 · v' + appVer;
@@ -4058,18 +4070,24 @@ $('refreshBtn').addEventListener('click', () => { loadStatus(); loadLatest(); lo
 recAll = true;
 
 initThemeUI();
-loadStatus();
-loadLatest();
-loadRecords().then(() => {
-  // ?rec=<记录ID> 直接从走势图点列跳过来时，自动预览那一档
-  if (_recParam && _recParam !== 'all' && /^\d{4}-\d{2}-\d{2}_\d{2}/.test(_recParam)) {
-    previewRecord(_recParam, false);
-  }
-  if (_qs.get('manage') === '1') setManage(true);
-  if (_qs.get('kline')) setTimeout(() => openKline(_qs.get('kline'), ''), 700);
-  if (_qs.get('drawer') === '1') setTimeout(() => setDrawer(true), 500);
-});
-setInterval(() => { loadStatus(); }, 30000);
+// 首屏先出框架和主题背景，再开始拉状态/最新记录/记录列表：
+// 手机端 JS 桥是同步调用，若在首帧前读记录列表会卡住第一次绘制
+function bootData() {
+  loadStatus();
+  loadLatest();
+  loadRecords().then(() => {
+    // ?rec=<记录ID> 直接从走势图点列跳过来时，自动预览那一档
+    if (_recParam && _recParam !== 'all' && /^\d{4}-\d{2}-\d{2}_\d{2}/.test(_recParam)) {
+      previewRecord(_recParam, false);
+    }
+    if (_qs.get('manage') === '1') setManage(true);
+    if (_qs.get('kline')) setTimeout(() => openKline(_qs.get('kline'), ''), 700);
+    if (_qs.get('drawer') === '1') setTimeout(() => setDrawer(true), 500);
+  });
+  setInterval(() => { loadStatus(); }, 30000);
+}
+if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(bootData, 0); });
+else setTimeout(bootData, 30);
 </script>
 <script>
 if ('serviceWorker' in navigator) {
