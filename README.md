@@ -112,6 +112,12 @@
 - 版本号以 `public\version.js` 为唯一真源；更新检查使用固定清单 `https://fuyao-hot-update.github.io/version.js` 与本仓库 GitHub Release，公告走固定地址 `https://fuyao-hot-update.github.io/notice.js`。
 - 仓库内置 GitHub Actions 抓取工作流（`.github\workflows\capture.yml`），用于云端抓取并更新 `docs\` 公开数据。
 
+## 内存与功耗
+
+- **内存（Windows 实测）**：桌面壳 + Node 服务 + WebView2 整棵进程树，托盘后台常驻约 1 小时后工作集合计约 **850 MB**（私有内存约 1.0 GB）。其中 WebView2 渲染进程约 416 MB、Node 服务约 85 MB、桌面壳约 48 MB；打开页面、加载历史记录和长时间运行会有波动。
+- **CPU**：同一状态 20 秒采样平均约占整机 CPU **1.3%**（i7-13700HX / 24 线程口径，约 0.3 个逻辑核），主要来自 WebView2；整点抓取和手动刷新时短时上升。
+- **功耗**：采样期间 GPU 利用率为 0，没有持续图形计算；整点抓取时短时占用上升，其余时间按 30 秒（状态）与 5 分钟（榜单）定时刷新。桌面端未接外置功率计，不标具体瓦数；需要 24 小时在线，建议插电并允许关屏不休眠。
+
 ## 本地构建与发布
 
 ```powershell
