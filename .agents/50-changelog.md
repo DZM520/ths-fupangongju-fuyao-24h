@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-26 · v13.8.9 · 腾讯云函数 fuyao-trigger 同步更名后的 GitHub 仓库地址并部署验证
+
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`腾讯云 SCF fuyao-trigger (控制台在线编辑)`
+- 改动：`.agents\50-changelog.md`
+- 验证：SCF 代码 /repos/huuohuo/fuyao-hot/actions/workflows/capture.yml/dispatches；部署成功；控制台测试返回 statusCode=204；Actions 运行 51894150473 workflow_dispatch completed success。
+- 备注：环境变量 GH_TOKEN 未改；本地代码无对应源文件，改的是腾讯云控制台在线代码
+
+---
+
 ## 2026-12-26 · v13.8.9 · 更名后逐字符复核：修复 ios/web-native.js 5 处旧源地址并重建 iOS/Pages
 
 - 改动：`ios\web-native.js`

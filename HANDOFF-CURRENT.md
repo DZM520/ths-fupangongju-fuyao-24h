@@ -32,6 +32,7 @@
 - GitHub Pages 对旧 `dzm520.github.io/...` 不跳转，旧书签/旧帖里的旧下载页会失效；新地址已写入完成公告、README、应用内关于页、下载页与版本清单。
 - `build-setup.ps1` 的已知特性：EXE 内 payload 的 `version.js` 是打包前的 exeSha（自引用无法写入本次包内）；安装/同步后安装目录与线上清单为正确 hash。
 - PATH 无全局 git；可用便携 `_tools\git\cmd\git.exe` 或工作区 `push-whitelist.py`（Git Data API，REPO 已改为 `huuohuo/fuyao-hot`）提交；只提交白名单文件。
+- 腾讯云函数 SCF `fuyao-trigger`（ap-guangzhou，Nodejs 18.15，`index.main_handler`）的 `path` 原写死旧仓库 `DZM520/ths-fupangongju-fuyao-24h`，已改为 `/repos/huuohuo/fuyao-hot/actions/workflows/capture.yml/dispatches` 并部署；测试返回 204，触发 Actions 运行 `51894150473` 成功。环境变量 `GH_TOKEN` 未动；以后再改仓库名需同步改这里。
 - 无 adb/真机，未做 Android 真机开屏耗时对比与真机安装 13.8.9 验收。
 
 ## 下一步建议
