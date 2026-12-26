@@ -788,7 +788,7 @@ document.write('<script src="'+src+'"><\/script>');
 
   // 天梯：本地 lianban-ladder.json 是构建期快照，先读它；再向云端 data/ 增量补齐更新的交易日，
   // 这样桌面端每天传的收盘快照不用等我重新发版也能出现在站上。
-  var CLOUD = 'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/data/';
+  var CLOUD = 'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main/data/';
 
   function dayFromSnapshot(snap, date) {
     var up = (snap && snap.limitUp) || [];

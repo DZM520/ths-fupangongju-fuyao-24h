@@ -17,7 +17,7 @@
 
   var KEY = 'fuyao_dash_theme';
   var VERSION_URL = window.__FUYAO_VERSION_URL__ || 'https://fuyao-hot-update.github.io/version.js';
-  var DOWNLOAD_URL = 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/';
+  var DOWNLOAD_URL = 'https://huuohuo.github.io/fuyao-hot/download/';
   var IS_LOCAL_DESKTOP = false;
   try {
     IS_LOCAL_DESKTOP = /^https?:$/.test(location.protocol) && !/\.github\.io$/i.test(location.hostname);

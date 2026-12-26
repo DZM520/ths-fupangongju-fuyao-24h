@@ -509,10 +509,10 @@ body.on-light footer{color:#5d6f8c}
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!origFetch) return;
   var BASES = [
-    'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://cdn.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://gcore.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main'
+    'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://cdn.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://gcore.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main'
   ];
   function jget(rel) {
     var i = 0;
@@ -1487,7 +1487,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     card.querySelector('#fnFbClose').onclick = function () { mask.style.display = 'none'; };
     mask.onclick = function (e) { if (e.target === mask) mask.style.display = 'none'; };
     card.querySelector('#fnFbDl').onclick = function () {
-      window.open('https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/', '_blank');
+      window.open('https://huuohuo.github.io/fuyao-hot/download/', '_blank');
     };
     card.querySelector('#fnFbUpdate').onclick = function () {
       var msg = card.querySelector('#fnFbMsg');
@@ -5723,14 +5723,14 @@ var state = { data: null, market: null, hot: [], series: [], latest: null, curre
 /* ---- 云端连板历史（GitHub Actions 抓取，jsdelivr 直读，浏览器 CORS 全开） ----
    本机服务可能未重启、或电脑关机期间由 Actions 抓的数据，这里直接从 CDN 补齐，
    只补 series 点（树/曲线用），具体快照在点开时再按 id 拉完整文件。 */
-var LIMIT_CDN = 'https://cdn.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main';
+var LIMIT_CDN = 'https://cdn.jsdelivr.net/gh/huuohuo/fuyao-hot@main';
 /* 多源：raw.githubusercontent 直连无缓存，放第一顺位（jsDelivr 的 @main 会滞后约 1 小时）。
    某一个源 404/超时就自动换下一个，避免「云端同步识别失败」。 */
 var LIMIT_CDN_LIST = [
-  'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',   // 实测 fastly 的 limit-index 最新（主域 jsDelivr 会落后 1 天）
+  'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main',   // 实测 fastly 的 limit-index 最新（主域 jsDelivr 会落后 1 天）
   LIMIT_CDN,
-  'https://gcore.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-  'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main'
+  'https://gcore.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+  'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main'
 ];
 function cloudFetchOne(base, rel, ms) {
   var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;

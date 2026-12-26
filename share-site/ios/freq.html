@@ -52,11 +52,11 @@
   var CLOUD_SOURCES = [
     // 顺序依据实测：fastly 的 @main 缓存最新；主域 jsDelivr 会落后约 1 天；
     // raw.githubusercontent 在浏览器里常被 ERR_ABORTED，只做最后兜底。
-    'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs',
-    'https://cdn.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs',
-    'https://gcore.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs',
-    'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main/docs',
-    'https://dzm520.github.io/ths-fupangongju-fuyao-24h'
+    'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs',
+    'https://cdn.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs',
+    'https://gcore.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs',
+    'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main/docs',
+    'https://huuohuo.github.io/fuyao-hot'
   ];
   var CLOUD_MAX_NEW = 120;
   /* 东财 em 列补全：em 是 2026-12-04 15:00 才上线的，老版本同步的记录缺 emRank 字段。
@@ -2024,7 +2024,7 @@ body.on-light #fnSetBtn{background:rgba(255,255,255,.92);color:#16202e;border-co
     card.querySelector('#fnFbClose').onclick = function () { mask.style.display = 'none'; };
     mask.onclick = function (e) { if (e.target === mask) mask.style.display = 'none'; };
     card.querySelector('#fnFbDl').onclick = function () {
-      window.open('https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/', '_blank');
+      window.open('https://huuohuo.github.io/fuyao-hot/download/', '_blank');
     };
     card.querySelector('#fnFbUpdate').onclick = function () {
       var msg = card.querySelector('#fnFbMsg');

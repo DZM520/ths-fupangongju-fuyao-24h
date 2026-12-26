@@ -14,7 +14,7 @@
   'use strict';
   if (window.FuyaoUpdate) return;
 
-  var REPO = 'DZM520/ths-fupangongju-fuyao-24h';
+  var REPO = 'huuohuo/fuyao-hot';
   var FIXED_VERSION = 'https://fuyao-hot-update.github.io/version.js';
   var DOWNLOAD_PAGE = 'https://github.com/' + REPO + '/releases/latest';
   var API_LATEST = 'https://api.github.com/repos/' + REPO + '/releases/latest';

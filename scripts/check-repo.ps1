@@ -342,8 +342,8 @@ foreach ($pg in @('public\download.html', 'docs\download\index.html')) {
 }
 foreach ($vg in @('public\version.js', 'docs\download\version.js')) {
     $vtxt = Get-Content -LiteralPath (Join-Path $P $vg) -Raw
-    if ($vtxt -notmatch "apk:\s*'https://github\.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotLocal\.apk'") { $bad23 += "$vg 的 apk 字段未指向 GitHub Release 直链" }
-    if ($vtxt -notmatch "exe:\s*'https://github\.com/DZM520/ths-fupangongju-fuyao-24h/releases/latest/download/FuyaoHotSetupCN\.exe'") { $bad23 += "$vg 的 exe 字段未指向 GitHub Release 直链" }
+    if ($vtxt -notmatch "apk:\s*'https://github\.com/huuohuo/fuyao-hot/releases/latest/download/FuyaoHotLocal\.apk'") { $bad23 += "$vg 的 apk 字段未指向 GitHub Release 直链" }
+    if ($vtxt -notmatch "exe:\s*'https://github\.com/huuohuo/fuyao-hot/releases/latest/download/FuyaoHotSetupCN\.exe'") { $bad23 += "$vg 的 exe 字段未指向 GitHub Release 直链" }
 }
 if ($bad23.Count) { $bad23 | ForEach-Object { Fail $_ } } else {
     Pass '安装包走 GitHub Release 云端直链：发版脚本上传资产、文档规则已改、下载页与 version.js 均有 latest/download 直链'

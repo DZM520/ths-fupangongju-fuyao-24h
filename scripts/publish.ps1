@@ -4,7 +4,7 @@
 #   pwsh -File scripts\publish.ps1 -SkipSync         # 不动本机安装目录
 # 按约定：云端 GitHub Release 保留 APK/EXE 安装包，下载页直链 releases/latest/download。云端 GitHub Release 保留安装包。
 #
-# 需要：Windows 凭据管理器里已存 git:https://github.com（存 DZM520 的 PAT/OAuth token）
+# 需要：Windows 凭据管理器里已存 git:https://github.com（存 huuohuo 的 PAT/OAuth token）
 param(
     [string]$Name = '',
     [switch]$SkipBuild,
@@ -17,8 +17,8 @@ $ErrorActionPreference = 'Stop'
 $P = 'E:\AI\FuyaoHot\fuyao247'
 $d = Join-Path $P 'dist-exe'
 $vjsPath = Join-Path $P 'public\version.js'
-$Owner = 'DZM520'
-$Repo = 'ths-fupangongju-fuyao-24h'
+$Owner = 'huuohuo'
+$Repo = 'fuyao-hot'
 $api = ('https://api.github.com/repos/' + $Owner + '/' + $Repo)
 
 function Step([string]$m) { Write-Host ''; Write-Host ('=== ' + $m) }
@@ -137,6 +137,7 @@ if (-not $SkipPage) {
     $dlBase = 'https://github.com/' + $Owner + '/' + $Repo + '/releases/latest/download/'
     $newText = $newText -replace "apk:\s*'[^']*'", ("apk: '" + $dlBase + "FuyaoHotLocal.apk'")
     $newText = $newText -replace "exe:\s*'[^']*'", ("exe: '" + $dlBase + "FuyaoHotSetupCN.exe'")
+    $newText = $newText -replace "url:\s*'[^']*'", ("url: 'https://" + $Owner + ".github.io/" + $Repo + "/download/'")
     if ($newText -match "exeSize:") {
         $newText = $newText -replace "exeSize:\s*'[^']*'", ("exeSize: '" + $exeSize + "'")
     } else {
@@ -279,7 +280,7 @@ if ($SkipRelease) {
     $relLines += '- 安卓：`FuyaoHotLocal.apk`'
     $relLines += '- Windows：`FuyaoHotSetupCN.exe`'
     $relLines += ''
-    $relLines += ('下载页：https://dzm520.github.io/' + $Repo + '/download/')
+    $relLines += ('下载页：https://huuohuo.github.io/' + $Repo + '/download/')
     $relDoc = ($relLines -join "`n")
     $apkPath = 'E:\AI\FuyaoHot\fuyao-build\app\out\FuyaoHotLocal.apk'
     if (-not (Test-Path -LiteralPath $apkPath)) { throw ('找不到本地 APK：' + $apkPath) }
@@ -332,7 +333,7 @@ if ($SkipRelease) {
 Write-Host ''
 Write-Host '发版完成（GitHub Release 云端下载）。验证三点：'
 Write-Host ('   1) Release ' + $tag + ' 含 FuyaoHotLocal.apk / FuyaoHotSetupCN.exe，size 与本地一致')
-Write-Host ('   2) https://dzm520.github.io/' + $Repo + '/download/version.js 返回 ' + $ver)
+Write-Host ('   2) https://huuohuo.github.io/' + $Repo + '/download/version.js 返回 ' + $ver)
 Write-Host ('   3) http://127.0.0.1:8790/version.js 返回 ' + $ver)
 
 if (-not $SkipPage -and -not $SkipRelease) {

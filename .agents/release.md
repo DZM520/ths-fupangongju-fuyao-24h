@@ -12,7 +12,7 @@ pwsh -File E:\AI\FuyaoHot\fuyao247\scripts\publish.ps1 -SkipBuild
 
 作用：用现成 EXE 回写 `public\version.js` → 同步本机安装目录并重启 → 用凭据管理器里的 GitHub token 更新线上 `docs/download/version.js` 与版本信息 → 把 APK/EXE 上传到 `v<版本>` 的 GitHub Release 并校验大小。**会执行 Release 资产上传**；`-SkipRelease` 可跳过上传。
 
-前置：版本号已改好；APK/EXE 已本地生成；Windows 凭据管理器有 `git:https://github.com`（DZM520，40 位）。
+前置：版本号已改好；APK/EXE 已本地生成；Windows 凭据管理器有 `git:https://github.com`（huuohuo，40 位）。
 参数：`-SkipBuild` / `-SkipSync` / `-SkipPage` / `-SkipRelease`（跳过 GitHub Release 上传）。
 
 ## 1. 前置检查 → 升版本号
@@ -67,7 +67,7 @@ python E:\AI\FuyaoHot\fuyao247\scripts\_zip_payload.py         # files=60 zip≈
 - 资产固定名：安卓 `FuyaoHotLocal.apk`、Windows `FuyaoHotSetupCN.exe`，保证 `releases/latest/download/<资产名>` 直链可用。
 - `publish.ps1` 自动复用/创建 tag `v<版本>` 的 Release（`draft=false`、`make_latest=true`），先删同名旧资产，再用 `uploads.github.com` 上传并校验云端 `size` 与本地一致；Release 正文由 `public\version.js` 的 `notes` + `changes` 生成（已有 Release 也 PATCH 更新），不再只写一行下载说明。
 - 只重传 APK：`pwsh -File scripts\upload-apk.ps1`（默认当前版本 tag，也可 `-Tag vX.Y.Z`）；会打印大小 / SHA256 / 直链。
-- 验收：`GET /repos/DZM520/ths-fupangongju-fuyao-24h/releases/tags/v<版本>` 两个资产 `state=uploaded`，`size` 与 `digest`（`sha256:...`）与本地文件一致，`/releases/latest` 指向当前版本。
+- 验收：`GET /repos/huuohuo/fuyao-hot/releases/tags/v<版本>` 两个资产 `state=uploaded`，`size` 与 `digest`（`sha256:...`）与本地文件一致，`/releases/latest` 指向当前版本。
 
 ## 5. 线上下载页 / 版本清单
 
@@ -77,7 +77,7 @@ python E:\AI\FuyaoHot\fuyao247\scripts\_zip_payload.py         # files=60 zip≈
 2. 等 1~3 分钟 Pages 构建后验证（加 `?t=随机数` 绕 CDN）：
 
 ```powershell
-$p='https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/version.js?t=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+$p='https://huuohuo.github.io/fuyao-hot/download/version.js?t=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
 (curl.exe -sL --max-time 60 $p | Select-String -Pattern "version:|apkSha|exeSha").Line
 ```
 

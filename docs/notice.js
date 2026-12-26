@@ -19,12 +19,35 @@
  *     active  可选，false = 不再自动弹窗提醒，但保留在「历史公告」里可回看（默认 true）
  */
 window.FuyaoNotices = {
-  updated: '2026-12-25 21:30',
+  updated: '2026-12-26 11:10',
   items: [
+    {
+      id: '2026-12-26-github-rename-done',
+      title: 'GitHub 更名完成公告',
+      date: '2026-12-26',
+      body: [
+        '# 更名已完成',
+        '聚焦的 GitHub 更名已经完成：个人用户名已由 **DZM520** 改为 **huuohuo**，项目仓库名已由 **ths-fupangongju-fuyao-24h** 改为 **fuyao-hot**。',
+        '# 新地址',
+        '新账号主页：https://github.com/huuohuo',
+        '新仓库地址：https://github.com/huuohuo/fuyao-hot',
+        '新项目主页：https://huuohuo.github.io/fuyao-hot/',
+        '新下载页：https://huuohuo.github.io/fuyao-hot/download/',
+        '旧链接不再保证跳转，请改用上面的新地址，并更新收藏夹书签。',
+        '# 更新与下载',
+        '应用内自动检查更新的固定地址（https://fuyao-hot-update.github.io/version.js）和公告地址（https://fuyao-hot-update.github.io/notice.js）保持不变；已安装的电脑端、安卓端无需重装，仍会正常收到版本更新提示。',
+        '新版 13.8.9 已发布，应用内下载、使用说明和云端同步地址已同步切换到新地址；也可以直接前往新下载页重新下载安装包。',
+        '软件功能、本地历史数据和使用方式均不变。',
+        '# 遇到问题请联系',
+        '如果出现无法更新、无法下载或其他异常，请发邮件至 **2981447643@qq.com**，并附上使用的版本号和问题截图，我们会尽快处理。',
+        '! 感谢大家一直以来的支持，祝大家一路长红！'
+      ]
+    },
     {
       id: '2026-12-25-github-rename-huuohuo',
       title: 'GitHub 更名与地址变更公告',
       date: '2026-12-25',
+      active: false,
       body: [
         '# 更名安排',
         '聚焦计划在近期完成 GitHub 更名：个人用户名由 **DZM520** 改为 **huuohuo**，项目仓库名由 **ths-fupangongju-fuyao-24h** 改为 **fuyao-hot**。改名生效时间以实际操作为准，届时旧链接会切换为新地址。',

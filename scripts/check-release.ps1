@@ -11,9 +11,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $P = Split-Path $PSScriptRoot -Parent
-$Owner = 'DZM520'
-$Repo = 'ths-fupangongju-fuyao-24h'
-$DownloadBase = 'https://dzm520.github.io/' + $Repo + '/download/'
+$Owner = 'huuohuo'
+$Repo = 'fuyao-hot'
+$DownloadBase = 'https://huuohuo.github.io/' + $Repo + '/download/'
 $ApiBase = 'https://api.github.com/repos/' + $Owner + '/' + $Repo
 $script:failures = New-Object System.Collections.ArrayList
 

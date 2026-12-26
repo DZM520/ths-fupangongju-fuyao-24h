@@ -858,7 +858,7 @@
     card.querySelector('#fnFbClose').onclick = function () { mask.style.display = 'none'; };
     mask.onclick = function (e) { if (e.target === mask) mask.style.display = 'none'; };
     card.querySelector('#fnFbDl').onclick = function () {
-      window.open('https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/', '_blank');
+      window.open('https://huuohuo.github.io/fuyao-hot/download/', '_blank');
     };
     card.querySelector('#fnFbUpdate').onclick = function () {
       var msg = card.querySelector('#fnFbMsg');

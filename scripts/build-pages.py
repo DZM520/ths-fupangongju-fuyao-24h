@@ -35,11 +35,11 @@ DESKTOP_VIEW_CSS = ('<style id="fuyao-desktop-view">'
 STATIC_SOURCES = """var CLOUD_SOURCES = [
     // 顺序按实测时效：raw.githubusercontent 每次都拿最新（_t 破缓存）；
     // 站点同源 times.json 跟 Pages 构建（约 1–2 分钟）；jsDelivr 会缓存到几小时前，只做兜底。
-    'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main/docs',
+    'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main/docs',
     (function () { try { return new URL('./', location.href).href.replace(/\\/$/, ''); } catch (e) { return ''; } })(),
-    'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs',
-    'https://cdn.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs',
-    'https://gcore.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main/docs'
+    'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs',
+    'https://cdn.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs',
+    'https://gcore.jsdelivr.net/gh/huuohuo/fuyao-hot@main/docs'
   ];"""
 AUTO_SYNC = """<script>
 /* 公开站：每次打开（以及页面长时间挂着时）主动向云端增量同步，10 分钟冷却。
@@ -138,10 +138,10 @@ STATIC_LIMIT_FETCH = """<script>
   var origFetch = window.fetch ? window.fetch.bind(window) : null;
   if (!origFetch) return;
   var BASES = [
-    'https://fastly.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://cdn.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://gcore.jsdelivr.net/gh/DZM520/ths-fupangongju-fuyao-24h@main',
-    'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main'
+    'https://fastly.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://cdn.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://gcore.jsdelivr.net/gh/huuohuo/fuyao-hot@main',
+    'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main'
   ];
   function jget(rel) {
     var i = 0;
@@ -325,7 +325,7 @@ def build_lianban() -> str:
     return html
 
 
-RAW_CDN = 'https://raw.githubusercontent.com/DZM520/ths-fupangongju-fuyao-24h/main'
+RAW_CDN = 'https://raw.githubusercontent.com/huuohuo/fuyao-hot/main'
 
 
 def http_json(url: str, timeout: int = 25):

@@ -51,6 +51,24 @@
 
 ---
 
+## 2026-12-26 · v13.8.9 · GitHub 更名完成 huuohuo/fuyao-hot，全链路切换新地址
+
+- 改动：`public\version.js`
+- 改动：`public\*.html`
+- 改动：`public\pages\*.js`
+- 改动：`docs\*`
+- 改动：`README.md`
+- 改动：`server.js`
+- 改动：`android\src\com\fuyao\hotreco\CloudSync.java`
+- 改动：`scripts\publish.ps1`
+- 改动：`scripts\check-release.ps1`
+- 改动：`share-site\ios\*`
+- 改动：`docs\notice.js`
+- 验证：GitHub 用户名经设置页改为 huuohuo、仓库 PATCH 改为 fuyao-hot；全项目旧引用扫描仅剩 HANDOFF 旧说明/归档公告/历史 changelog；APK 13.8.9 签名且 dex 无 DZM520、CloudSync 指向 huuohuo/fuyao-hot；Release v13.8.9 两资产 SHA256 与 version.js 一致；固定 version.js 13.8.9、完成公告线上 SHA 99aac234…；8790 返回 13.8.9；check-all 退出 0。
+- 备注：旧 dzm520.github.io 不跳转；publish.ps1 补 url 字段替换；install.cmd 以 GBK 重写并重打包 EXE
+
+---
+
 ## 2026-12-25 · v13.8.8 · 托盘恢复空白/开屏卡顿/字号7档/历史公告 + 更名公告
 
 - 改动：`desktop\FuyaoHotDesktop.cs`
