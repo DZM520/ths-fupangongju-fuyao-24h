@@ -15,7 +15,7 @@ window.FuyaoVersion = {
   exeSha: '6cb5677e45afec282456034e395f0624d5990b9577d12663114f93a1840ef9bd',
   apkSize: '1.6 MB',
   exeSize: '33.5 MB',
-  url: 'https://dzm520.github.io/ths-fupangongju-fuyao-24h/download/'
+  url: 'https://huuohuo.github.io/fuyao-hot/download/'
 };
 // 页面自身版本：所有页面的「当前版本」都以这个文件为唯一来源，不再各处硬编码
 window.APP_VERSION = window.FuyaoVersion.version;
