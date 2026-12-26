@@ -51,6 +51,16 @@
 
 ---
 
+## 2026-12-26 · v13.8.9 · 优化更新 README：精简结构并对齐 13.8.9 现状
+
+- 改动：`README.md`
+- 改动：`HANDOFF-CURRENT.md`
+- 改动：`.agents\50-changelog.md`
+- 验证：README 链接全部使用 huuohuo/fuyao-hot；check-all 退出 0（version + repo + docs）。
+- 备注：修正安卓为 24h+高频、补充网页静态版与 ios/docs 构建步骤、修正服务默认监听 127.0.0.1
+
+---
+
 ## 2026-12-26 · v13.8.9 · 腾讯云函数 fuyao-trigger 同步更名后的 GitHub 仓库地址并部署验证
 
 - 改动：`HANDOFF-CURRENT.md`

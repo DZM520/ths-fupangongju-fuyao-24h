@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/download/icon-512.png" width="112" alt="聚焦应用图标">
   <h1>聚焦 · A 股短线复盘工作台</h1>
-  <p>整点抓取同花顺热榜与东财连板，本机落盘，四端同源。</p>
+  <p>整点抓取同花顺热榜与东财连板，本机落盘，多端同源。</p>
   <p>
     <a href="https://huuohuo.github.io/fuyao-hot/download/"><img alt="下载页" src="https://img.shields.io/badge/下载页-GitHub%20Pages-e8384f?style=flat-square"></a>
     <a href="https://huuohuo.github.io/fuyao-hot/manual/"><img alt="使用说明" src="https://img.shields.io/badge/使用说明-看这一份-e99043?style=flat-square"></a>
@@ -15,7 +15,7 @@
 
 ## 这是什么
 
-**聚焦**是一个跑在本机的 A 股短线复盘工具：每个整点自动抓取同花顺热榜与东财连板数据，落盘成 JSON，提供 **24h 榜单、排名走势、高频、连板、情绪、历史热榜、笔记和个股 K 线**。同一套前端同时供 PC 网页、安卓 App 和 Windows 桌面壳使用，数据默认只存在自己的设备里。
+**聚焦**是一个跑在本机的 A 股短线复盘工具：每个整点自动抓取同花顺热榜与东财连板数据并落盘，提供 **24h 榜单、排名走势、高频、连板、情绪、历史热榜、笔记和个股 K 线**。同一套前端供 PC 网页、Windows 桌面壳、安卓 App 和网页静态版使用，数据默认只存在自己的设备里。
 
 ## 界面预览
 
@@ -26,10 +26,10 @@
 | 端 | 安装包 | 适用 | 说明 |
 | --- | --- | --- | --- |
 | Windows | [FuyaoHotSetupCN.exe](https://github.com/huuohuo/fuyao-hot/releases/latest/download/FuyaoHotSetupCN.exe) | Windows 10 / 11 64 位 | 一键安装，自带运行环境；WebView2 桌面壳 + 托盘常驻，内含 Node 服务 |
-| 安卓 | [FuyaoHotLocal.apk](https://github.com/huuohuo/fuyao-hot/releases/latest/download/FuyaoHotLocal.apk) | Android 6.0 及以上 | 本地独立版：自己抓、自己存、自己定时（只保留 24h 一页） |
+| 安卓 | [FuyaoHotLocal.apk](https://github.com/huuohuo/fuyao-hot/releases/latest/download/FuyaoHotLocal.apk) | Android 6.0 及以上 | 本地独立版：自己抓、自己存、自己定时，内置 24h 与高频页 |
 
-- **下载页**：<https://huuohuo.github.io/fuyao-hot/download/> —— 显示最新版本号、安装包大小、更新说明和 SHA-256，支持在浏览器里校验本地安装包。
-- **使用说明**：<https://huuohuo.github.io/fuyao-hot/manual/> —— 安装前准备、Windows / 安卓安装步骤、首次配置、七个页面与 K 线、数据备份同步和常见问题；安装后也可在应用内「设置 → 关于与更新 → 使用说明」离线查看。
+- **下载页**：<https://huuohuo.github.io/fuyao-hot/download/> —— 最新版本号、安装包大小、更新说明和 SHA-256，支持在浏览器里校验本地安装包。
+- **使用说明**：<https://huuohuo.github.io/fuyao-hot/manual/> —— 安装前准备、Windows / 安卓安装步骤、首次配置、页面与 K 线、数据备份同步和常见问题；安装后也可在应用内「设置 → 关于与更新 → 使用说明」离线查看。
 - **全部版本**：<https://github.com/huuohuo/fuyao-hot/releases>
 - 安装包未签名：Windows 若提示「已保护你的电脑」，点「更多信息」→「仍要运行」；安卓允许「未知来源」安装即可。
 - 包内为纯净副本，不含 API Key 与历史记录。
@@ -53,7 +53,7 @@
 | 连板 | `/lianban.html` | 连板梯队、封单、板型、晋级率 |
 | 情绪 | `/limit` | 情绪温度、周期定位、炸板/跌停、题材主线 |
 | 历史 | `/history.html` | 近 1 年每日热榜 TOP30，点行看当日 K 线 |
-| 笔记 | `/notes.html` | 本地笔记：新建、查看、编辑、复制全文、删除（全新安装默认本地模式，存本机 `data\notes-local.json`，不含图片上传） |
+| 笔记 | `/notes.html` | 本地笔记：新建、查看、编辑、复制全文、删除（存本机 `data\notes-local.json`） |
 
 其他能力：
 
@@ -61,6 +61,7 @@
 - **存储看板与历史分时归档**：近 60 交易日保留 1 分钟明细，更早自动并月压缩；数据体检缓存、盘前缺档口径、备份一键恢复（预览 → 恢复前快照 → 合并覆盖）。
 - **自定义保留天数**、设置页 CSV 分时导入。
 - **云同步**：把本机数据同步到云端 / 与电脑端同步。
+- **系统公告与历史公告**：启动时推送最新公告；设置 → 关于与更新 → 历史公告可回看；字号 10–22px 可调。
 
 ## K 线
 
@@ -70,16 +71,16 @@
 - 指标读数跟随光标：指到哪天（哪分钟）显示哪天的 MA、量均、DIF/DEA/MACD、K/D/J。
 - 涨跌停按代码前缀取 10% / 20% / 30% 限制，用前一日收盘算封板价。
 
-## 四端说明
+## 各端说明
 
 | 端 | 入口 | 说明 |
 | --- | --- | --- |
 | PC 网页 | <http://127.0.0.1:8790/> | Node 常驻服务，零 npm 依赖 |
+| Windows | `FuyaoHotSetupCN.exe` | WebView2 桌面壳 + 托盘常驻；安装到 `%LOCALAPPDATA%\聚焦`，写 HKCU 卸载项、App Paths、开机自启与快捷方式，保留已有配置和记录 |
 | 安卓 App | `FuyaoHotLocal.apk` | 本地独立版，数据存 App 私有目录，卸载才会清空；右下角「⋯」是菜单入口 |
-| Windows | `FuyaoHotSetupCN.exe` | WebView2 桌面壳 + 托盘常驻；解压到 `%LOCALAPPDATA%\聚焦`，写 HKCU 卸载项、App Paths、开机自启与快捷方式，保留已有配置和记录 |
-| 下载页 | GitHub Pages | 版本、大小、SHA-256、更新说明 |
+| 网页静态版 | <https://huuohuo.github.io/fuyao-hot/> | GitHub Pages 在线查看 24h / 排名 / 高频 / 情绪，数据来自仓库公开快照 |
 
-安卓端与电脑端差异：导出 CSV（不是多工作表 xlsx）、没有 `/history.html` 等电脑端页面、覆盖率从装 App 当天算。
+安卓端与电脑端差异：安卓端内置 24h 与高频页，导出 CSV（不是多工作表 xlsx），不含排名 / 连板 / 情绪 / 历史 / 笔记等电脑端页面；覆盖率从安装当天起算。
 
 ## 数据、备份与接口
 
@@ -108,7 +109,8 @@
 - Windows 登录后桌面壳静默启动并拉起服务（`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，`FuyaoHot.exe --min`），不需要管理员权限。
 - 重启自愈：`POST /api/restart` 退出前先派生新进程。
 - 关机 / 断电期间的空档补不回来（接口只给实时榜）；开机后当前整点会补抓一次。
-- 版本号以 `public\version.js` 为唯一真源。
+- 版本号以 `public\version.js` 为唯一真源；更新检查使用固定清单 `https://fuyao-hot-update.github.io/version.js` 与本仓库 GitHub Release，公告走固定地址 `https://fuyao-hot-update.github.io/notice.js`。
+- 仓库内置 GitHub Actions 抓取工作流（`.github\workflows\capture.yml`），用于云端抓取并更新 `docs\` 公开数据。
 
 ## 本地构建与发布
 
@@ -116,14 +118,18 @@
 # 1) 改完 public/*.html 后重建 SPA 页面快照（切页读取 pages/*.js）
 node _build-pages.js
 
-# 2) 安卓安装包
+# 2) 重建 iOS / 网页静态站与 GitHub Pages（docs/）
+python ios\build-ios.py
+python scripts\build-pages.py
+
+# 3) 安卓安装包
 _sync-assets.ps1
 android\build-local.ps1
 
-# 3) Windows 安装包（壳 → payload → zip → sed → iexpress → 回写 version.js）
+# 4) Windows 安装包（壳 → payload → zip → sed → iexpress → 回写 version.js）
 pwsh -File dist-exe\build-setup.ps1
 
-# 4) 发版收尾：更新线上版本清单 + 同步本机 + 上传 GitHub Release 安装包
+# 5) 发版收尾：更新线上版本清单 + 同步本机 + 上传 GitHub Release 安装包
 pwsh -File scripts\publish.ps1
 ```
 
@@ -142,6 +148,7 @@ fuyao247\
 ├─ android\               安卓工程 + build-local.ps1
 ├─ desktop\               WebView2 桌面壳
 ├─ dist-exe\              IExpress 安装包工程
+├─ ios\ + share-site\     iOS / 网页静态站构建与产物
 ├─ docs\                  GitHub Pages 静态站（含 download\ 下载页）
 ├─ data\                  records / limit / config.json / 日志（不提交密钥）
 └─ scripts\               发版、同步、检查与维护脚本
@@ -149,7 +156,7 @@ fuyao247\
 
 ## 安全与声明
 
-- 服务默认 `host=0.0.0.0`（供手机同 Wi-Fi 同步/访问）；接口没有登录鉴权，公用网络建议改回 `127.0.0.1` 或加一层带密码的反代。
+- 服务默认只监听 `127.0.0.1`；如需手机同 Wi-Fi 访问，可在 `data\config.json` 将 `host` 改为 `0.0.0.0`（或使用 USB 反向映射）。接口没有登录鉴权，公用网络不要开放 `0.0.0.0`，或加一层带密码的反向代理。
 - API Key 只存在 `data\config.json`，接口响应只返回掩码。
 - 安装包通过 GitHub Release 云端直链分发（下载页核对版本号与 SHA-256）；不要从非官方第三方来源安装。
 - 本项目仅供学习研究，不构成投资建议。
