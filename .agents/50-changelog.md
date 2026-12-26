@@ -51,6 +51,23 @@
 
 ---
 
+## 2026-12-26 · v13.8.9 · 更名后逐字符复核：修复 ios/web-native.js 5 处旧源地址并重建 iOS/Pages
+
+- 改动：`ios\web-native.js`
+- 改动：`share-site\ios\index.html`
+- 改动：`share-site\ios\trend.html`
+- 改动：`share-site\ios\freq.html`
+- 改动：`share-site\ios\limit.html`
+- 改动：`share-site\ios\history.html`
+- 改动：`docs\index.html`
+- 改动：`docs\trend.html`
+- 改动：`docs\freq.html`
+- 改动：`docs\limit.html`
+- 验证：全项目文本逐文件扫描旧名仅剩 HANDOFF/历史 changelog/归档公告/version.js 更名说明（均为有意保留）；ios/web-native.js 5 条云端源改 huuohuo/fuyao-hot；APK dex 无 DZM520 且含 huuohuo/fuyao-hot 与 huuohuo.github.io/fuyao-hot；APK 仅 assets/www/version.js 更名说明含旧名；重建 share-site/ios 与 docs 后 check-all 退出 0。
+- 备注：此前批量替换遗漏根目录 ios/web-native.js（iOS 网页版本地服务端源）；现已同步加入推送白名单
+
+---
+
 ## 2026-12-26 · v13.8.9 · GitHub 更名完成 huuohuo/fuyao-hot，全链路切换新地址
 
 - 改动：`public\version.js`

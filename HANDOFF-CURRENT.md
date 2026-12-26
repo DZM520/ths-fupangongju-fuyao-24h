@@ -15,6 +15,7 @@
   - 固定 `https://fuyao-hot-update.github.io/version.js` 已更新为 13.8.9；本机安装目录 `E:\AppStoreDownload\聚焦` 已同步 13.8.9 并重启，8790 `/version.js` 返回 13.8.9。
   - 全项目文本引用已从 `DZM520` / `ths-fupangongju-fuyao-24h` 批量替换为 `huuohuo` / `fuyao-hot`：`public\*`、`docs\*`、`server.js`、`android\CloudSync.java`、`scripts\*`、`share-site\ios\*`、`README.md`、`.agents\release.md`、`dist-exe\install.cmd`。历史归档公告 `docs\notice.js` 旧公告与 `.agents\50-changelog.md` 历史条目保留旧名。
   - 顺手修复：`scripts\publish.ps1` 步骤 4a 原来只改 apk/exe，不改 `url` 字段，导致新仓库下载页 `version.js` 的 `url` 校验失败；已补 `url` 替换。`dist-exe\install.cmd` 批量替换时曾丢失 GBK 编码，已按 GBK 重写并通过 check-repo 编码检查（EXE 已重打包）。
+  - 逐字符复核补漏：`ios\web-native.js` 的 5 条云端源仍是旧 `DZM520/ths-fupangongju-fuyao-24h` 地址（此前批量替换范围遗漏根目录 `ios\`），已改为 `huuohuo/fuyao-hot` 并重新生成 `share-site\ios\*` 与 `docs\*`；`ios\web-native.js` 已加入推送白名单。
 - **公告（最新）**：`2026-12-26-github-rename-done`「GitHub 更名完成公告」（2026-12-26）为唯一 active；`2026-12-25-github-rename-huuohuo` 与 `2026-12-24-github-rename` 均为 `active:false` 归档保留。已通过 `scripts\publish-notice.ps1` 推送固定组织仓库 commit `d85e0e7b1337a7c39af792107de5e11a2149aeaf`，线上 `notice.js` 48 秒生效，SHA256 `99aac2343e1de40fa47e588b080c5644b57ac719e551bfe7cd6dac3c54006773` 与本地一致。
 - **13.8.8 已有改动（保留）**：桌面托盘恢复空白修复（`desktop\FuyaoHotDesktop.cs` 去重、不设 `_web.Visible=false`、恢复 `Refresh()` + `VerifyShownContent()` 空白检测 reload）；手机开屏优化（`Store.recordsMetaJson` 流式摘要 + `MainActivity.Bridge.recordsMeta` + `native.js listRecords` 优先摘要 + `onCreate` 延迟 800ms + `dashboard` 首帧后 rAF 加载）；字号 7 档（10/12/14/16/18/20/22px）；设置→关于与更新→历史公告。
 
@@ -35,6 +36,6 @@
 
 ## 下一步建议
 
-1. 去 GitHub 仓库 About 把 Website 改为 `https://huuohuo.github.io/fuyao-hot/download/`（如尚未改），并检查新 Pages 是否已生效。
+1. `main` 已推送 180efdad（47 文件），`check-release -WaitSeconds 240` 全 PASS；仓库 About 的 Website 已改 `https://huuohuo.github.io/fuyao-hot/download/`。
 2. 发版直接跑 `pwsh -File scripts\publish.ps1`：步骤 4d 自动同步固定 `version.js`，末尾自动 `check-release.ps1 -WaitSeconds 240`（脚本 Owner/Repo 已改为 `huuohuo/fuyao-hot`）。
 3. 后续新增下载页静态内容时，`publish.ps1` 只更新线上 `version.js` / 静态版号，不会推整份 `docs/download/index.html`，需通过 main 提交（`push-whitelist.py`）带到 Pages。
